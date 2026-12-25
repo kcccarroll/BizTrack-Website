@@ -13,19 +13,20 @@ const yearly = plans.some((p) => p.yearly !== null);
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
 <Base title="Pricing" description={`CredTech plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]}>
-  <section class="top wash"><div class="wrap">
+  <section class="top wash"><div class="wrap wide">
     <div class="head"><h1>Pick a plan and <span class="hue">get going</span></h1><p class="lede">One platform for credit repair and business funding. Start where you are and move up as you grow.</p></div>
     {yearly && <fieldset class="sw" data-period><legend class="sr">Billing period</legend><label><input type="radio" name="period" value="monthly" checked /><span>Monthly</span></label><label><input type="radio" name="period" value="yearly" /><span>Yearly</span></label></fieldset>}
     <div class="plans">{plans.map((p) => (
       <article class:list={['plan', { featured: p.featured }]}>
-        <h2>{p.name}</h2><p class="muted">{p.line}</p>
-        <div class="price">
-          <p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>
-          {p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}
+        <div class="hd"><div><h2>{p.name}</h2><p class="muted">{p.line}</p></div>
+          <div class="price"><p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>{p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}</div></div>
+        <ul class="lim">{p.limits.map((x) => <li>{x}</li>)}</ul>
+        <div class="halves">
+          <div class="cr"><h3><Icon name="dispute" size={24} />Credit Repair</h3><ul class="inc">{p.credit.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="fu"><h3><Icon name="deal" size={24} />Funding</h3><ul class="inc">{p.funding.map((x) => <li>{x}</li>)}</ul></div>
         </div>
-        <a class:list={['btn', { outline: !p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a>
-        {p.limits.length > 0 && <div class="lim"><p class="u">{p.limits[0]}</p>{p.limits.slice(1).map((x) => <p>{x}</p>)}{p.extra && <p class="ex">{p.extra}</p>}</div>}
-        {p.includes.length > 0 ? <ul class="inc">{p.includes.map((x) => <li>{x}</li>)}</ul> : <p class="lim ex">Plan details coming soon</p>}
+        <div class="bo"><h3>Included with both</h3><ul class="inc">{p.both.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="ft"><a class:list={['btn', { outline: !p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a><p>{p.extra}</p></div>
       </article>))}
     </div>
     <div class="pnote"><PlannedNote /></div>
@@ -45,21 +46,22 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
 <style>
   .top { padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .top .head { margin-bottom: clamp(2rem,4vw,3.25rem); }
   .sw { display: flex; width: fit-content; margin: -1rem auto 2.25rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
-  .plans { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); justify-content: center; gap: 1.5rem; align-items: stretch; } .plan { position: relative; background: var(--cool) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.4rem clamp(1.35rem,1.9vw,1.75rem) 2.2rem; }
-  .plan.featured { padding: calc(2.4rem - 3px) calc(clamp(1.35rem,1.9vw,1.75rem) - 3px) calc(2.2rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
-  .plan h2 { font-size: 1.65rem; } .plan h2 + p { margin-top: .4rem; } .price { min-height: 3.6rem; display: flex; align-items: center; margin: 1.1rem 0; } .price p { font-size: 1.1875rem; color: var(--ink-2); } .price strong { font: 780 3.5rem/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
-  .plan .btn { width: 100%; min-height: 3.25rem; }
-  .pnote { display: grid; justify-items: center; gap: .5rem; text-align: center; margin-top: 2.25rem; font-weight: 600; } .pnote :global(.pn) { justify-content: center; font-weight: 400; }
-  .cmp { width: 100%; min-width: 40rem; border-collapse: collapse; } .cmp th, .cmp td { padding: .9rem .75rem; border-bottom: 1px solid var(--line); text-align: center; } .cmp th:first-child { text-align: left; font-weight: 550; width: 37%; } .cmp thead th { font: 740 1.0625rem/1.25 var(--display); border-bottom: 3px solid; border-image: var(--rainbow) 1; vertical-align: bottom; } .cmp .grp th { font: 740 1.1875rem var(--display); padding-top: 2rem; border-bottom-color: var(--line-2); }
-  .cmp td:nth-child(3) { background: #f8f4ff; } .yes::before { content: ''; display: block; width: .55rem; height: 1rem; margin: 0 auto; border: solid var(--action); border-width: 0 3px 3px 0; transform: rotate(42deg); } .no::before { content: ''; display: block; width: .8rem; height: 2px; margin: auto; background: var(--line-2); }
-  .shrt { display: none; } @media (max-width: 44rem) { .cmp { min-width: 0; font-size: .9375rem; } .cmp th, .cmp td { padding: .8rem .3rem; } .cmp th:first-child { width: 46%; } .lg { display: none; } .shrt { display: inline; } }
-  .plan h2 + p { min-height: 3.2em; }
-  .lim { margin-top: 1.5rem; padding-top: 1.3rem; border-top: 1px solid var(--line); text-align: center; } .lim p { margin: 0; font-weight: 650; } .lim .u { font: 780 1.5rem/1.2 var(--display); margin-bottom: .25rem; } .lim .ex, p.ex { margin-top: .5rem; color: var(--ink-2); font-weight: 500; font-size: .9375rem; }
-  .inc { margin-top: 1.4rem; } .inc li { position: relative; padding-left: 2.1rem; font-weight: 600; line-height: 1.4rem; } .inc li + li { margin-top: .7rem; }
+  .wide { max-width: 112rem; } .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; } .plan { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: var(--cool) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.2rem 1.75rem 1.75rem; }
+  .plan.featured { padding: calc(2.2rem - 3px) calc(1.75rem - 3px) calc(1.75rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
+  .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; } .hd h2 { font-size: 1.85rem; } .hd h2 + p { margin-top: .35rem; font-size: 1rem; line-height: 1.4; min-height: 2.8em; } .price { flex: none; } .price p { font-size: 1.125rem; color: var(--ink-2); white-space: nowrap; } .price strong { font: 780 3rem/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
+  .lim { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 1.25rem; } .lim li { padding: .35rem .8rem; border-radius: 99px; background: var(--ground-2); font-weight: 650; font-size: .9375rem; }
+  .halves { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } .halves > div { padding: 1.35rem 1.2rem 1.5rem; } .cr { background: var(--credit-tint); border-radius: 14px 0 0 14px; } .fu { background: var(--funding-tint); border-radius: 0 14px 14px 0; }
+  .halves h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; font-weight: 760; margin-bottom: 1.1rem; } .cr h3 { color: var(--credit-deep); } .fu h3 { color: var(--funding-deep); }
+  .bo { padding: 1.35rem 1.2rem .25rem; } .bo h3 { font-size: 1.0625rem; font-weight: 740; margin-bottom: .9rem; } .bo .inc { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem 1.2rem; }
+  .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { width: 100%; min-height: 3.25rem; } .ft p { margin-top: .8rem; font-size: .9375rem; color: var(--ink-2); }
+  .pnote { display: grid; justify-items: center; margin-top: 2.25rem; } .pnote :global(.pn) { justify-content: center; text-align: center; }
+  .inc li { position: relative; padding-left: 2.05rem; font-weight: 600; line-height: 1.4rem; } .halves .inc li + li { margin-top: .75rem; }
   /* Green circle with a white x, by request, in place of a check mark. */
   .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68rem .68rem no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68rem .68rem no-repeat, #0f9d4f; }
-  @media (max-width: 68rem) { .plans { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 48rem; margin-inline: auto; } }
-  @media (max-width: 40rem) { .plan h2 + p { min-height: 0; } .plans { grid-template-columns: minmax(0,1fr); max-width: 30rem; } }
+  @media (max-width: 96rem) { .plan { padding-inline: 1.15rem; } .plan.featured { padding-inline: calc(1.15rem - 3px); } }
+  @media (max-width: 70rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } .hd h2 + p { min-height: 0; } }
+  /* Compact card contents, by card width rather than screen width. */
+  @container (max-width: 27rem) { .halves > div { padding: 1.1rem .7rem 1.25rem; } .halves h3 { font-size: 1.0625rem; gap: .35rem; } .halves h3 :global(svg) { width: 20px; } .inc li { padding-left: 1.75rem; font-size: .9375rem; } .hd { flex-direction: column; gap: .6rem; } .bo { padding-inline: .7rem; } .bo .inc { gap: .7rem .6rem; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {
