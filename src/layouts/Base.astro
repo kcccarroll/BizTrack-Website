@@ -19,8 +19,10 @@ interface Props {
   noindex?: boolean;
   /** Focused pages (enrollment): logo only on top, no tabs or footer links. */
   focus?: boolean;
+  /** Set false to leave the footer off a page. */
+  footer?: boolean;
 }
-const { title, description, crumbs = [], schema = [], type = 'website', noindex = false, focus = false } = Astro.props;
+const { title, description, crumbs = [], schema = [], type = 'website', noindex = false, focus = false, footer = true } = Astro.props;
 const fullTitle = Astro.url.pathname === u('/') ? title : `${title} | ${site.name}`;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const canonical = abs(Astro.url.pathname);
@@ -70,7 +72,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <a class="skip" href="#main">Skip to content</a>
     {focus ? <header class="mini"><a href={u('/')} aria-label={`${site.name} home`}><Logo /></a><p><span class="pre">Already a customer? </span><a href={u('/login/')}>Log In</a></p></header> : <Header />}
     <main id="main" tabindex="-1"><slot /></main>
-    {focus ? <footer class="mini"><p>© {new Date().getFullYear()} {site.legalName}</p><p><a href={u('/legal/privacy/')}>Privacy Policy</a> <a href={u('/legal/terms/')}>Terms of Service</a> <a href={u('/contact/')}>Contact us</a></p></footer> : <Footer />}
+    {focus ? <footer class="mini"><p>© {new Date().getFullYear()} {site.legalName}</p><p><a href={u('/legal/privacy/')}>Privacy Policy</a> <a href={u('/legal/terms/')}>Terms of Service</a> <a href={u('/contact/')}>Contact us</a></p></footer> : footer && <Footer />}
   </body>
 </html>
 <style is:global>

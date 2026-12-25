@@ -7,7 +7,7 @@ import { u } from '~/config/site';
 const yearly = plans.some((p) => p.yearly !== null);
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
-<Base title="Pricing" description={`CredTech plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]}>
+<Base title="Pricing" description={`CredTech plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]} footer={false}>
   <section class="top wash"><div class="wrap wide">
     <div class="head"><h1>Pick a plan and <span class="hue">get going</span></h1><p class="lede">One platform for credit repair and business funding. Start where you are and move up as you grow.</p></div>
     {yearly && <fieldset class="sw" data-period><legend class="sr">Billing period</legend><label><input type="radio" name="period" value="monthly" checked /><span>Monthly</span></label><label><input type="radio" name="period" value="yearly" /><span>Yearly</span></label></fieldset>}
@@ -28,7 +28,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   </div></section>
 </Base>
 <style>
-  .top { padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .top .head { margin-bottom: clamp(2rem,4vw,3.25rem); }
+  .top { min-height: calc(100dvh - var(--header)); padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .top .head { margin-bottom: clamp(2rem,4vw,3.25rem); }
   .sw { display: flex; width: fit-content; margin: -1rem auto 2.25rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
   .wide { max-width: 112rem; } .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; } .plan { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: var(--cool) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.2rem 1.75rem 1.75rem; }
   .plan.featured { padding: calc(2.2rem - 3px) calc(1.75rem - 3px) calc(1.75rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
