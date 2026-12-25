@@ -77,17 +77,13 @@ export const menus: NavMenu[] = [
 
 /** The tabs in the top bar. On narrower screens some move into "More": see Header.astro. */
 export const tabs: NavLink[] = [
-  { label: 'Tour', href: '/tour/' },
-  { label: 'All features', href: '/features/' },
   { label: 'Credit Repair', href: '/credit-repair-crm/' },
   { label: 'Business Funding', href: '/business-funding-crm/' },
   { label: 'Disputes', href: '/features/dispute-management/' },
-  { label: 'Print & Mail', href: '/features/printing-and-mailing/' },
   { label: 'Client Portals', href: '/features/client-portals/' },
   { label: 'AI', href: '/ai/' },
   { label: 'Automation', href: '/automation/' },
   { label: 'Integrations', href: '/integrations/' },
-  { label: 'Switch to Us', href: '/resources/migration/' },
   { label: 'Pricing', href: '/pricing/' },
 ];
 
