@@ -1,17 +1,17 @@
 ---
 import { features } from '~/data/features';
 import { u } from '~/config/site';
-import Icon from './Icon.astro';
+import Tile, { type TileColor, type TileName } from './Tile.astro';
+const cycle: TileColor[] = ['blue', 'coral', 'green', 'purple', 'orange', 'teal', 'pink', 'gold'];
 ---
-<ul class="grid">{features.map((f) => (
-  <li><a href={u(`/features/${f.slug}/`)}><Icon name={f.icon} size={30} /><strong>{f.name}</strong><span>{f.summary}</span></a></li>
+<ul class="grid">{features.map((f, i) => (
+  <li><a href={u(`/features/${f.slug}/`)}><Tile name={f.icon as TileName} color={cycle[(i + (i > 7 ? 3 : 0)) % 8]} size={58} /><strong>{f.name}</strong><span class="tx">{f.summary}</span></a></li>
 ))}</ul>
 <style>
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
   li { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r3); overflow: hidden; }
   a { display: block; height: 100%; padding: 1.5rem 1.4rem 1.75rem; text-decoration: none; transition: background .15s; } a:hover { background: var(--ground-2); }
-  li :global(svg) { color: var(--h1); } li:nth-child(8n+2) :global(svg) { color: var(--h2); } li:nth-child(8n+3) :global(svg) { color: var(--h3); } li:nth-child(8n+4) :global(svg) { color: var(--h4); } li:nth-child(8n+5) :global(svg) { color: var(--h5); } li:nth-child(8n+6) :global(svg) { color: var(--h6); } li:nth-child(8n+7) :global(svg) { color: var(--h7); } li:nth-child(8n) :global(svg) { color: var(--h8); }
-  strong { display: block; font: 620 1.125rem/1.25 var(--display); margin: 1rem 0 .4rem; } span { color: var(--ink-2); font-size: 1rem; line-height: 1.45; display: block; }
+    strong { display: block; font: 620 1.125rem/1.25 var(--display); margin: 1rem 0 .4rem; } .tx { color: var(--ink-2); font-size: 1rem; line-height: 1.45; display: block; }
   @media (max-width: 64rem) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (max-width: 34rem) { .grid { grid-template-columns: minmax(0,1fr); } a { display: grid; grid-template-columns: 2.5rem minmax(0,1fr); padding: 1.1rem 1rem; } strong { margin: 0 0 .2rem; } span { grid-column: 2; } }
+  @media (max-width: 34rem) { .grid { grid-template-columns: minmax(0,1fr); } a { display: grid; grid-template-columns: 4.25rem minmax(0,1fr); padding: 1.1rem 1rem; } strong { margin: 0 0 .2rem; } a :global(.tile) { grid-row: span 2; } }
 </style>

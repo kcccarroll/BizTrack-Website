@@ -40,21 +40,23 @@ const tabs = [
     </div>); })}
 </div>
 <style>
-  .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-bottom: clamp(2rem,4vw,3.25rem); }
-  .tl button { min-height: 3.35rem; padding: .5rem 1.5rem; border-radius: 12px; border: 2px solid #8cc4ff; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
+  /* Sizes follow the panel, not the screen: the showcase sits beside another panel on wide windows. */
+  [data-tabs] { container-type: inline-size; }
+  .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 1.75rem; }
+  .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 12px; border: 2px solid #8cc4ff; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
   .tl button:not([aria-selected='true']):hover { border-color: var(--credit); } .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; color: var(--credit-deep); box-shadow: 0 10px 24px -10px rgb(0 104 255 / .6); }
-  .pnl { display: grid; grid-template-columns: 45rem minmax(0,1fr); gap: 2.75rem; align-items: center; } .pnl[hidden] { display: none; }
+  .pnl { display: grid; gap: 1.5rem; justify-items: center; } .pnl[hidden] { display: none; }
   figure { margin: 0; } figcaption { font-size: .8125rem; color: var(--ink-3); text-align: center; margin-top: .75rem; }
   .col { position: relative; width: 720px; height: 500px; }
   .win { position: absolute; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; box-shadow: 0 26px 54px -22px rgb(20 30 90 / .45); } .win .mock { border: 0; border-radius: 0; box-shadow: none; }
   .back { left: 56px; top: 0; width: 600px; height: 400px; } .back .mock { zoom: .68; }
   .nav { display: flex; align-items: center; gap: .85rem; padding: .5rem .8rem; border-bottom: 3px solid; border-image: var(--rainbow) 1; font-size: .6875rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; } .nav img { width: auto; height: 20px; margin-right: .3rem; } .nav .cur { color: var(--credit-deep); font-weight: 750; }
   .front { right: 0; bottom: 0; width: 430px; } .front .mock { zoom: .76; } .hand { position: absolute; left: 0; bottom: 8px; width: 158px; }
-  .cp h3 { font-size: clamp(1.6rem,2.4vw,2.15rem); font-weight: 780; } .sub { font: 650 1.1875rem/1.35 var(--display); color: var(--credit-deep); margin: .35rem 0 .8rem; } .cp .ticks { margin: 1.1rem 0 1.6rem; font-weight: 650; } .cp .ticks > li + li { margin-top: .5rem; }
-  @media (max-width: 80rem) { .pnl { grid-template-columns: 36rem minmax(0,1fr); gap: 2rem; } .col { zoom: .8; } }
-  @media (max-width: 64rem) { .pnl { grid-template-columns: minmax(0,1fr); } figure { width: fit-content; margin-inline: auto; } .cp { max-width: 40rem; margin-inline: auto; } }
-  @media (max-width: 44rem) {
-    .tl { gap: .6rem; } .tl button { flex: 1 1 45%; padding-inline: .5rem; min-height: 3rem; }
+  .cp { width: 100%; } .cp h3 { font-size: clamp(1.6rem,2.2vw,2.15rem); font-weight: 780; } .sub { font: 650 1.1875rem/1.35 var(--display); color: var(--credit-deep); margin: .3rem 0 .6rem; }
+  .cp .ticks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem 1.25rem; margin: 1rem 0 1.4rem; font-weight: 650; } .cp .ticks > li + li { margin-top: 0; }
+  @container (max-width: 45.5rem) { .col { zoom: .9; } } @container (max-width: 40.75rem) { .col { zoom: .84; } } @container (max-width: 38rem) { .col { zoom: .74; } } @container (max-width: 33.5rem) { .col { zoom: .63; } }
+  @container (max-width: 28.5rem) {
+    .tl button { flex: 1 1 45%; padding-inline: .5rem; } .cp .ticks { grid-template-columns: minmax(0,1fr); }
     figure { width: 100%; } .col { zoom: 1; width: 100%; height: auto; padding-bottom: 1.5rem; } .back { display: none; } .front { position: relative; right: auto; bottom: auto; width: 100%; } .front .mock { zoom: .9; } .hand { position: relative; left: auto; bottom: auto; margin: -2.5rem .5rem 0 auto; width: 158px; }
   }
 </style>

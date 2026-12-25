@@ -2,6 +2,7 @@
 import Base from '~/layouts/Base.astro';
 import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
+import Tile from '~/components/Tile.astro';
 import { site, u } from '~/config/site';
 import { plans, usd } from '~/data/pricing';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
@@ -15,9 +16,9 @@ const steps = [
   { id: 'review', nav: 'Review', h: 'Does this look right?', p: 'Check your details, then send them in.' },
 ];
 const services = [
-  ['credit-repair', 'Credit Repair', 'dispute', ['Reports and disputes', 'Letters and mailing', 'Client portal']],
-  ['business-funding', 'Business Funding', 'deal', ['Applications and documents', 'Deals and offers', 'Commissions']],
-  ['both', 'Both together', 'client', ['One client record', 'Shared inbox and team', 'Combined reporting']],
+  ['credit-repair', 'Credit Repair', 'report', 'blue', ['Reports and disputes', 'Letters and mailing', 'Client portal']],
+  ['business-funding', 'Business Funding', 'dollar', 'pink', ['Applications and documents', 'Deals and offers', 'Commissions']],
+  ['both', 'Both together', 'bolt', 'purple', ['One client record', 'Shared inbox and team', 'Combined reporting']],
 ] as const;
 const sel = (o: string[]) => o;
 ---
@@ -48,8 +49,8 @@ const sel = (o: string[]) => o;
             <div class="fld"><label for="e-stage">Where are you today?</label><select id="e-stage" name="stage" required><option value="">Choose one</option>{sel(['Just getting started', 'Open less than a year', 'Open 1 to 3 years', 'Open more than 3 years']).map((x) => <option>{x}</option>)}</select></div>
             <div class="fld full"><label for="e-website">Website <i>(optional)</i></label><input id="e-website" name="site" inputmode="url" autocomplete="url" maxlength="160" placeholder="yourcompany.com" /></div>
           </div>}
-          {s.id === 'services' && <fieldset class="fld" data-group="service"><legend class="sr">Services</legend><div class="cards">{services.map(([v, n, ic, l]) => (
-            <label class="pick"><input type="radio" name="service" value={v} /><Icon name={ic} size={32} /><strong>{n}</strong><ul class="ticks">{l.map((x) => <li>{x}</li>)}</ul></label>))}</div></fieldset>}
+          {s.id === 'services' && <fieldset class="fld" data-group="service"><legend class="sr">Services</legend><div class="cards">{services.map(([v, n, ic, co, l]) => (
+            <label class="pick"><input type="radio" name="service" value={v} /><Tile name={ic} color={co} size={52} /><strong>{n}</strong><ul class="ticks">{l.map((x) => <li>{x}</li>)}</ul></label>))}</div></fieldset>}
           {s.id === 'setup' && <div class="flds">
             <div class="fld"><label for="e-teamSize">Team size</label><select id="e-teamSize" name="teamSize" required><option value="">Choose one</option>{sel(['Just me', '2 to 5', '6 to 20', '21 to 100', 'More than 100']).map((x) => <option>{x}</option>)}</select></div>
             <div class="fld"><label for="e-clients">Active clients</label><select id="e-clients" name="clients" required><option value="">Choose one</option>{sel(['None yet', '1 to 50', '51 to 200', '201 to 1,000', 'More than 1,000']).map((x) => <option>{x}</option>)}</select></div>
@@ -84,7 +85,7 @@ const sel = (o: string[]) => o;
   fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .55rem; }
   .fld input:not([type=checkbox],[type=radio]), select { width: 100%; min-height: 3.25rem; padding: .65rem .85rem; border: 1px solid var(--ink-3); border-radius: var(--r2); background: #fff; }
   input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--action); flex: none; margin: 0; }
-  .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; } .pick { position: relative; display: block; padding: 1.25rem 1.1rem; border: 2px solid var(--line-2); border-radius: 14px; cursor: pointer; font-weight: 400; } .pick:hover { border-color: var(--action); } .pick input { position: absolute; top: 1.1rem; right: 1rem; width: 1.25rem; height: 1.25rem; accent-color: var(--action); margin: 0; } .pick :global(svg) { color: var(--action); }
+  .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; } .pick { position: relative; display: block; padding: 1.25rem 1.1rem; border: 2px solid var(--line-2); border-radius: 14px; cursor: pointer; font-weight: 400; } .pick:hover { border-color: var(--action); } .pick input { position: absolute; top: 1.1rem; right: 1rem; width: 1.25rem; height: 1.25rem; accent-color: var(--action); margin: 0; }
   .amt { display: block; margin-bottom: .6rem; } .amt b { font: 780 2.25rem/1 var(--display); letter-spacing: -.02em; } .amts .pick strong { margin-top: 0; padding-right: 1.5rem; font-size: 1.1875rem; }
   .pick strong { display: block; font: 740 1.1875rem/1.2 var(--display); margin: .7rem 0; } .pick .ticks { font-size: .9375rem; line-height: 1.35; } .pick .ticks > li + li { margin-top: .35rem; } .pick .ticks > li::before { top: .1em; } .pick:has(:checked) { border-color: transparent; background: linear-gradient(#fbf9ff,#fbf9ff) padding-box, var(--rainbow) border-box; box-shadow: 0 12px 28px -16px rgb(106 43 224 / .7); } .pick:has(:focus-visible) { outline: 3px solid var(--credit); outline-offset: 2px; }
   .opts { display: flex; flex-wrap: wrap; gap: .5rem; } .opts label { display: flex; align-items: center; gap: .55rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--line-2); border-radius: var(--r2); font-weight: 500; cursor: pointer; } .opts label:has(:checked) { border-color: var(--action); background: #f4eeff; }

@@ -1,0 +1,40 @@
+---
+/** Funding side of the homepage pair: one deal's progress, what just happened, and the messages that go out. Sample data. */
+import Tile, { type TileColor, type TileName } from './Tile.astro';
+import Tone from './Tone.astro';
+const steps = [['Submitted', 'd'], ['In Review', 'd'], ['Approved', 'n'], ['Funded', '']];
+const events: [TileName, TileColor, string, string][] = [
+  ['sign', 'coral', 'Agreement Signed', 'Your client signed the final agreement'],
+  ['dollar', 'green', 'Offer Received', 'Two offers are ready to compare'],
+  ['report', 'blue', 'Documents Received', 'The file is complete and on its way'],
+];
+const messages: [TileName, TileColor, string, string][] = [
+  ['mail', 'blue', 'Email to Your Client, With You Copied', 'We have your application. To keep things moving, please upload your last three bank statements.'],
+  ['chat', 'coral', 'Text to You', 'Two offers came in for Kapoor Dental. Open your pipeline to compare them.'],
+  ['portal', 'green', 'Text to Your Client', 'Good news, an offer just arrived. We will send it over to you shortly.'],
+];
+---
+<div class="dt">
+  <h3 class="ttl"><Tone text="Complete Deal Transparency" words={1} /></h3>
+  <p class="sub">Every step, from application to funded</p>
+  <div class="deal">
+    <span class="fl a"><Tile name="eye" color="gold" size={64} tilt={8} /></span><span class="fl b"><Tile name="check" color="orange" size={56} tilt={-7} /></span>
+    <div class="top"><span class="mk" aria-hidden="true">K</span><b>Kapoor Dental PLLC</b><span class="amt">Term Loan, $150,000</span></div>
+    <ol>{steps.map(([t, s]) => <li class={s}><i aria-hidden="true"></i>{t}{s === 'n' && <span class="sr"> (current step)</span>}</li>)}</ol>
+    <ul>{events.map(([i, c, t, d]) => <li class={c}><Tile name={i} color={c} size={44} tilt={-4} /><span><b>{t}</b>{d}</span></li>)}</ul>
+  </div>
+  <ul class="ms">{messages.map(([i, c, t, d]) => <li><Tile name={i} color={c} size={36} /><div><b>{t}</b><p>“{d}”</p></div></li>)}</ul>
+</div>
+<style>
+  .dt { height: 100%; display: flex; flex-direction: column; } .ms { flex: 1; } .ms li { align-items: center; }
+  .ttl { font-size: clamp(1.6rem,2.2vw,2.15rem); font-weight: 780; text-align: center; } .sub { text-align: center; color: var(--ink-2); font-weight: 600; margin: .5rem 0 1.75rem; }
+  .deal { position: relative; background: #fff; border-radius: 22px; padding: 1.5rem 1.6rem 1.6rem; box-shadow: 0 24px 50px -26px rgb(160 20 90 / .5); }
+  .fl { position: absolute; z-index: 1; } .fl.a { top: -1.7rem; right: -.9rem; } .fl.b { bottom: -1.1rem; left: -1.2rem; }
+  .top { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; } .top b { font: 740 1.125rem var(--display); margin-right: auto; } .mk { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 10px; background: #1f6fe0; color: #fff; font: 760 1.2rem var(--display); } .amt { background: #fff0bf; color: #6b4a00; font-weight: 650; font-size: .9375rem; padding: .3rem .85rem; border-radius: 99px; margin-right: 2rem; }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); text-align: center; font-weight: 650; font-size: .9875rem; margin: 1.4rem 0; padding-bottom: 1.3rem; border-bottom: 1px solid var(--line); }
+  ol li { position: relative; color: var(--ink-2); } ol li i { position: relative; z-index: 1; display: block; width: 28px; height: 28px; margin: 0 auto .5rem; border-radius: 50%; background: #fff; border: 4px solid var(--line-2); } ol li + li::before { content: ''; position: absolute; top: 12px; right: 50%; width: 100%; height: 4px; background: var(--line-2); }
+  ol .d, ol .n { color: var(--ink); } ol .d i { background: #128f4e; border-color: #128f4e; } ol .d i::after { content: ''; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); } ol li.d + li.d::before { background: #128f4e; } ol .n i { border: 8px solid #ee7a12; } ol li + li.n::before { background: linear-gradient(90deg, #128f4e, #ee7a12); }
+  .deal ul { display: grid; gap: .7rem; } .deal ul li { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem; border-radius: 14px; line-height: 1.35; } .deal ul b { display: block; font-weight: 700; } .coral { background: #ffe9e6; } .green { background: #e0f6e9; } .blue { background: #e4effd; }
+  .ms { display: grid; gap: .8rem; margin-top: 1.6rem; } .ms li { display: flex; gap: .9rem; background: #fff; border-radius: 16px; padding: 1rem 1.2rem; box-shadow: 0 14px 30px -22px rgb(160 20 90 / .55); } .ms b { font-weight: 700; } .ms p { margin: .2rem 0 0; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 40rem) { .deal { padding: 1.25rem 1rem; } .amt { margin-right: 0; } .fl.a { right: -.5rem; } .fl.b { left: -.6rem; } ol { font-size: .875rem; } }
+</style>

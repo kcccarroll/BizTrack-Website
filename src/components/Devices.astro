@@ -1,10 +1,12 @@
 ---
 /** Opening picture: dashboard on a laptop with the client portal on a phone. One labelled image. */
 import Dashboard from './mocks/Dashboard.astro';
+import Tile from './Tile.astro';
 ---
 <figure class="dev">
   <div role="img" aria-label="Illustrative preview. A laptop shows a dashboard with credit repair and business funding work side by side. A phone shows a client portal.">
     <div class="lap"><div class="mock"><Dashboard /></div></div><div class="deck"></div>
+    <span class="fl a"><Tile name="bolt" color="purple" size={78} tilt={8} /></span><span class="fl b"><Tile name="dollar" color="green" size={66} tilt={-7} /></span>
     <div class="ph mock">
       <div class="h">Hello, Maria</div>
       <div class="pad stack"><div class="box"><div class="dim">Credit repair</div><b>Round 2 mailed</b><div class="meter" style="margin-top:.4rem"><i style="width:55%"></i></div></div>
@@ -19,5 +21,6 @@ import Dashboard from './mocks/Dashboard.astro';
   .deck { height: 13px; margin: 0 -1.6rem; border-radius: 2px 2px 14px 14px; background: linear-gradient(#fbfbfe, #cfd3e4); }
   .ph { position: absolute; right: 0; bottom: -1.75rem; width: 10.25rem; border: 6px solid #fff; border-radius: 22px; box-shadow: 0 0 0 1px var(--line-2), 0 22px 44px -14px rgb(60 40 140 / .5); font-size: .72rem; }
   .ph .h { background: var(--rainbow-button); color: #fff; font: 680 .9rem var(--display); padding: 1.1rem .8rem .8rem; } .ph .pad { padding: .6rem; } .ph .box { padding: .55rem .6rem; } .up { background: var(--action); color: #fff; text-align: center; font-weight: 640; padding: .4rem; border-radius: 6px; }
-  @media (max-width: 40rem) { .dev > div { padding-right: 0; } .lap .mock { zoom: .8; } .lap { max-height: 24rem; } .deck { margin: 0 -.6rem; } .ph { width: 8.6rem; right: -.25rem; } }
+  .fl { position: absolute; z-index: 2; } .fl.a { top: -1.9rem; right: .4rem; } .fl.b { left: -1.6rem; bottom: -1.9rem; }
+  @media (max-width: 40rem) { .fl.a { top: -1.4rem; right: -.35rem; } .fl.b { left: -.3rem; bottom: -1.6rem; } .fl :global(.tile) { font-size: 54px !important; } .dev > div { padding-right: 0; } .lap .mock { zoom: .8; } .lap { max-height: 24rem; } .deck { margin: 0 -.6rem; } .ph { width: 8.6rem; right: -.25rem; } }
 </style>

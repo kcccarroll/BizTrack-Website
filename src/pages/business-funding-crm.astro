@@ -1,25 +1,87 @@
 ---
-import ProductPage from '~/components/ProductPage.astro';
-import { group } from '~/data/capabilities';
+/** Content supplied by the owner from the Bolt partner page, restyled for this site. */
+import Base from '~/layouts/Base.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import Icon from '~/components/Icon.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import { site, u } from '~/config/site';
+const apply = u('/get-started/?service=business-funding');
+const steps = ['Submitted', 'In Review', 'Approved', 'Funded'];
+const why: [TileName, TileColor, string, string][] = [
+  ['live', 'green', 'Complete Transparency', 'Monitor every deal action in real time, including Deal Notes, Live-Chat With Our Team and Automated SMS Messaging on every deal update.'],
+  ['ai', 'blue', 'True AI-Powered Analysis', 'Our AI instantly analyzes funding applications, merchant statements, and key financial metrics to deliver a comprehensive, precise deal analysis in seconds.'],
+  ['rep', 'coral', 'Dedicated Partner Rep', 'Your dedicated partner representative is available every step of the way, from initial application submission through funding and commission payouts.'],
+  ['fast', 'orange', 'Speed to Market', 'Once approved, onboard instantly and gain immediate access to all the tools you need to start collecting applications, funding deals, and earning industry-leading commissions.'],
+  ['coins', 'purple', 'Revenue Stream', 'Leverage our advanced technology to turn your funding services into a lucrative revenue stream and start earning substantial commissions in as little as 1–2 days.'],
+  ['bond', 'pink', 'Strong Client Relationships', 'Build lasting client relationships by delivering fast funding solutions, transparent communication, and a seamless experience that keeps clients coming back for their future financing needs.'],
+];
+const track = ['Submit Deals by Link, Email or Form', 'See Every Status in Real Time', 'Read Detailed Notes on Each Deal', 'LiveChat With Our Team', 'Automated Text and Email Updates', 'AI-Powered Deal Analysis', 'Track Your Commissions'];
+const pipeline = [['R', '#1f6fe0', 'Riverside Auto Repair', 'SBA Loan', 'Approved', 'gold'], ['N', '#c93632', 'Northgate Dental Group', 'Term Loan', 'In Review', 'orange'], ['H', '#0f7f45', 'Harborline Movers', 'Revenue-Based Funding', 'Funded', 'green'], ['C', '#6a2be0', 'Cedar Street Cafe', 'Line of Credit', 'Submitted', 'blue']];
+const start: [TileName, TileColor, string, string][] = [
+  ['report', 'orange', 'Apply', 'Complete a brief application detailing your company name, industry specialty and funding objective.'],
+  ['eye', 'gold', 'Review', 'Our team reviews each Partner Application to ensure the quality of our Partners meets the standards we require.'],
+  ['key', 'blue', 'Receive Portal Access', 'If approved, you will formally be invited to set up your access credentials for your custom Partner Portal.'],
+  ['dollar', 'green', 'Submit, Track & Earn', 'Your personal Partner Portal allows you to submit deals in various ways and track them all in real time.'],
+];
+const funding: [TileName, TileColor, string, string][] = [
+  ['seed', 'green', 'Startup Funding', '0% Startup Funding Based on Personal Credit'], ['home', 'coral', 'Business HELOC', 'Standard Bank Rate Loans, 10\u201330\u00a0Years'],
+  ['bank', 'orange', 'Term Loans', 'Lump Sum Amounts With Set Repayment Schedules'], ['billing', 'teal', 'Lines of Credit', 'Revolving Credit Lines Available for Usage as Needed'],
+  ['shield', 'purple', 'SBA Loans', 'Government-Backed Financing'], ['trend', 'pink', 'Revenue-Based Funding', 'Lending Based Solely on the Business Cash Flow'],
+  ['report', 'blue', 'Invoice Factoring', 'Advance Amounts Based Upon Future Receivables'], ['wallet', 'gold', 'Merchant Cash Advance', 'An Advance Repaid From Future Sales'],
+];
 ---
-<ProductPage side="funding" name="Business Funding CRM" href="/business-funding-crm/" title="Business Funding CRM for Brokers" hero="deals"
-  description="A planned CRM for business funding brokers: applications, documents, provider submissions, offer comparison, commissions and renewals in one deal record."
-  h1="A funding CRM that runs the whole deal" intro="Applications, documents, provider submissions, offers, commissions and renewals, all held in one deal record. Built as a complete product for funding brokers, with or without credit repair."
-  flow={{ h: 'From inquiry to renewal', steps: [['Qualify', 'Capture the request, the business and the reason for funding.'], ['Collect', 'Send one application and a clear document list.'], ['Submit', 'Choose programs, then send a complete file to each provider.'], ['Compare', 'Line up offers and share them with the applicant.'], ['Renew', 'Record the commission and set the next conversation.']] }}
-  chapters={[
-    { h: 'Start with a complete file', p: ['Applicants see what is missing and upload it from a phone. Reminders name the exact document and stop when it arrives.'], points: ['Several owners and entities per application', 'Different document lists by program', 'Signatures collected in the same place'], mock: 'application', link: ['Funding applications', '/features/funding-applications/'] },
-    { h: 'Choose programs with the criteria in view', p: ['Record what each provider asks for. The system compares an application with those criteria and shows the gaps, so your broker can decide where it belongs.'], points: ['Your own provider database', 'Guidelines and contacts beside each program', 'Broker review before submission'], mock: 'matching', link: ['Funding deal management', '/features/funding-deal-management/'] },
-    { h: 'Put offers in the same terms', p: ['Different providers describe similar offers in different ways. Enter the terms once and give your client a fair comparison.'], points: ['Payment, term, guarantee and expiry together', 'Declines recorded with reasons', 'Shared through the applicant portal'], mock: 'offers', link: ['Client portals', '/features/client-portals/'] },
-    { h: 'Know what your pipeline is worth', p: ['See volume by stage, provider response times and commission due. Find the deals that have gone quiet before the client does.'], points: ['Approval rate and average deal size', 'Commission by broker and partner', 'Renewal dates on the calendar'], mock: 'analytics', link: ['Analytics and reporting', '/features/analytics-and-reporting/'] },
-  ]}
-  care={{ h: 'You make the recommendation', p: ['Program suggestions compare an application with criteria your team entered. They are not credit decisions, approvals or offers, and funding providers set their own terms.', 'Several states require licensing or disclosures for commercial financing brokers. Check which apply to your business.'] }}
-  groups={['applications', 'deals', 'providers', 'portal-funding']} features={['funding-applications', 'funding-deal-management', 'communications-center', 'forms-and-e-signatures', 'affiliate-management']}
-  other={{ h: 'When an applicant’s credit is the obstacle', p: 'Refer them to credit repair, with their agreement, and keep the business details for a later conversation.', link: ['See Credit Repair CRM', '/credit-repair-crm/'] }}>
-  <section class="section"><div class="wrap pg"><h2>A workflow for each type of funding</h2><div><p class="lede">An SBA file and a revenue-based deal should not share a checklist. Set stages, documents and questions for each program you offer.</p>
-    <ul>{group('programs').items.map((i) => <li>{i.name}</li>)}</ul></div></div></section>
-</ProductPage>
+<Base title="Business Funding Partner Program" description={`Offer business funding with the ${site.name} Partner Program: real-time deal tracking, AI-powered analysis, a partner portal and a full range of funding solutions.`} crumbs={[{ label: 'Business Funding', href: '/business-funding-crm/' }]}>
+  <section class="hero wash"><div class="wrap">
+    <div><h1>Grow Your Business With the <span class="hue">{site.name} Partner Program</span></h1>
+      <p class="lede">{site.name} Partners are independent financial services businesses that use our technology, infrastructure and team to offer business funding and earn commissions on qualifying transactions.</p>
+      <a class="btn" href={apply}>Complete Partner Application<Icon name="arrow" size={20} /></a><PlannedNote /></div>
+    <div class="art">
+      <div class="card one"><span class="fl a"><Tile name="live" color="green" size={72} tilt={7} /></span><h2>Real-Time Deal Tracking</h2>
+        <div class="dl"><span><b>Riverside Auto Repair</b><small>SBA Loan</small></span><span class="pill gold">Approved</span></div>
+        <ol class="st">{steps.map((s, i) => <li class={i < 3 ? 'on' : undefined}><i aria-hidden="true"></i>{s}</li>)}</ol></div>
+      <div class="card two"><span class="fl b"><Tile name="chat" color="blue" size={72} tilt={-7} /></span><h2>LiveChat With Our Team</h2>
+        <p class="q">Any update on Riverside Auto Repair?</p><p class="an">Yes! It was just approved. The offer is in your portal.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap"><div class="head"><h2>The Most Superior and <span class="hue">Technologically Advanced</span> Funding System Available</h2></div>
+    <ul class="why">{why.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={82} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+
+  <section class="section wash"><div class="wrap"><div class="head"><h2>Every Deal Managed & Tracked With <span class="hue">Cutting-Edge Communications</span> and Insights</h2></div>
+    <div class="tk"><ul class="ck">{track.map((t) => <li>{t}</li>)}</ul>
+      <div class="win"><span class="fl a"><Tile name="eye" color="gold" size={72} tilt={7} /></span><span class="fl b"><Tile name="chat" color="blue" size={66} tilt={-7} /></span>
+        <div class="bar"><i></i><i></i><i></i><span>Partner Portal</span></div><h3>My Pipeline</h3>
+        <ul>{pipeline.map(([l, bg, n, k, s, c]) => <li><span class="mk" aria-hidden="true" style={`background:${bg}`}>{l}</span><span><b>{n}</b><small>{k}</small></span><span class={`pill ${c}`}>{s}</span></li>)}</ul></div></div>
+  </div></section>
+
+  <section class="section"><div class="wrap"><div class="head"><h2>To Get Started, You Must First <span class="hue">Apply and Be Accepted</span></h2></div>
+    <ol class="go4">{start.map(([n, c, t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><Tile name={n} color={c} size={82} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
+
+  <section class="section wash"><div class="wrap"><div class="head"><h2>A Full Range of <span class="hue">Funding Solutions</span></h2></div>
+    <ul class="fs">{funding.map(([n, c, t, d], i) => <li><Tile name={n} color={c} size={66} tilt={i % 2 ? 4 : -4} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+
+  <section class="section"><div class="wrap"><div class="rdy"><h2>Ready to Get Started?</h2>
+    <div class="tri" aria-hidden="true"><Tile name="trend" color="green" size={84} tilt={-14} /><Tile name="bolt" color="purple" size={116} tilt={-4} /><Tile name="dollar" color="gold" size={84} tilt={10} /></div>
+    <a class="btn" href={apply}>Complete Partner Application<Icon name="arrow" size={20} /></a></div></div></section>
+</Base>
 <style>
-  .pg { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 1.5rem clamp(2rem,5vw,5rem); }
-  ul { margin-top: 1.75rem; columns: 2; column-gap: 2rem; } li { break-inside: avoid; padding: .7rem 0; border-top: 1px solid var(--line-2); font: 600 1.125rem/1.3 var(--display); }
-  @media (max-width: 54rem) { .pg { grid-template-columns: minmax(0,1fr); } } @media (max-width: 30rem) { ul { columns: 1; } }
+  .section + .section { padding-top: var(--section) !important; } .head { max-width: 58rem; } .btn { min-height: 3.4rem; font-size: 1.0625rem; }
+  .hero { padding-block: clamp(2.75rem,5.5vw,5rem) clamp(3.5rem,6vw,5.5rem); } .hero .wrap { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3rem clamp(2rem,5vw,5rem); align-items: center; } h1 { font-size: clamp(2.35rem,4.4vw,3.6rem); } .hero .lede { margin: 1.4rem 0 1.8rem; } .hero .btn { margin-bottom: 1.3rem; }
+  .card, .win { position: relative; background: #fff; border-radius: 22px; box-shadow: 0 28px 56px -28px rgb(60 40 140 / .5); } .card { padding: 1.6rem 1.7rem 1.7rem; } .card h2 { font-size: 1.3rem; text-align: center; margin-bottom: 1.1rem; } .one { margin-right: 2.5rem; } .two { margin: 1.4rem 0 0 2.75rem; }
+  .fl { position: absolute; z-index: 1; } .fl.a { top: -1.8rem; right: -1.4rem; } .fl.b { bottom: -1.3rem; left: -1.9rem; }
+  .dl { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } b { display: block; font-weight: 720; } small { display: block; font-size: .9375rem; color: var(--ink-2); } .pill { flex: none; padding: .3rem .85rem; border-radius: 99px; font-weight: 650; font-size: .9375rem; } .pill.gold { background: #fff0bf; color: #6b4a00; } .pill.orange { background: #ffe9d3; color: #8a4200; } .pill.green { background: #dcf5e7; color: #0a5c33; } .pill.blue { background: #dfecfd; color: #154a99; }
+  .st { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); text-align: center; font-weight: 650; font-size: .9375rem; margin-top: 1.4rem; } .st li { position: relative; } .st i { position: relative; z-index: 1; display: block; width: 30px; height: 30px; margin: 0 auto .45rem; border-radius: 50%; background: #fff; border: 4px solid #128f4e; }
+  .st li:nth-child(1) i { background: #1f6fe0; border-color: #1f6fe0; } .st li:nth-child(2) i { background: #d6177f; border-color: #d6177f; } .st li:nth-child(3) i { background: #ee7a12; border-color: #ee7a12; } .st .on i::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  .st li + li::before { content: ''; position: absolute; top: 13px; right: 50%; width: 100%; height: 4px; background: linear-gradient(90deg,#1f6fe0,#d6177f); } .st li + li:nth-child(3)::before { background: linear-gradient(90deg,#d6177f,#ee7a12); } .st li + li:nth-child(4)::before { background: var(--line-2); }
+  .q, .an { padding: .75rem 1.05rem; border-radius: 14px; font-weight: 550; line-height: 1.4; width: fit-content; } .q { background: #f1e9ff; margin-left: auto; border-bottom-right-radius: 3px; } .an { background: #e0eeff; margin-top: .7rem; border-bottom-left-radius: 3px; }
+  .why { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.25rem 1.5rem; padding-top: 2.5rem; } .why li { text-align: center; padding: 0 1.5rem 1.9rem; border-radius: 22px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); } .why :global(.tile), .go4 :global(.tile) { margin-top: -.5em; } h3 { font-size: 1.3125rem; font-weight: 750; } .why h3, .go4 h3 { margin: 1rem 0 .55rem; } .why p, .go4 p, .fs p { color: var(--ink-2); line-height: 1.5; }
+  .green { --bg: #e3f8ec; --dot: #bfe9d0; } .blue { --bg: #e3effe; --dot: #bfd8fb; } .coral { --bg: #ffebe8; --dot: #ffcfc9; } .orange { --bg: #fff0df; --dot: #ffd9b0; } .purple { --bg: #f0e9ff; --dot: #d6c5ff; } .pink { --bg: #ffe8f4; --dot: #ffc4e1; }
+  .tk { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 3rem clamp(2rem,5vw,5rem); align-items: center; } .ck li { position: relative; padding-left: 2.5rem; font-weight: 650; font-size: 1.1875rem; line-height: 1.7rem; } .ck li + li { margin-top: 1.15rem; } .ck li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #0f9d4f; } .ck li::after { content: ''; position: absolute; left: .64rem; top: .36rem; width: .38rem; height: .72rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  .bar { display: flex; align-items: center; gap: .45rem; padding: .85rem 1.2rem; background: var(--ground-2); border-radius: 22px 22px 0 0; } .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ea4a45; } .bar i:nth-child(2) { background: #f0a312; } .bar i:nth-child(3) { background: #128f4e; } .bar span { margin-left: .6rem; background: #fff; padding: .2rem 1rem; border-radius: 99px; font-size: .9375rem; color: var(--ink-2); } .win h3 { padding: 1.2rem 1.6rem .6rem; } .win ul { padding: 0 1.6rem 1.3rem; } .win li { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); } .win .pill { margin-left: auto; } .mk { display: grid; place-items: center; flex: none; width: 2.7rem; height: 2.7rem; border-radius: 10px; color: #fff; font: 760 1.15rem var(--display); }
+  .go4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.25rem; padding-top: 2.5rem; } .go4 li { position: relative; text-align: center; padding: 0 1.25rem 1.75rem; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 22px 44px -30px rgb(60 40 140 / .5); } .num { position: absolute; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--action); color: #fff; font: 740 1rem var(--display); } .go4 li + li::before { content: ''; position: absolute; top: -4px; left: calc(-50% + 3.4rem); width: calc(100% - 5.6rem); border-top: 4px dotted #c3a9f5; }
+  .fs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.1rem; } .fs li { text-align: center; background: #fff; border-radius: 20px; padding: 1.75rem 1.1rem 1.6rem; box-shadow: 0 20px 40px -30px rgb(60 40 140 / .55); } .fs h3 { font-size: 1.1875rem; margin: 1.1rem 0 .4rem; }
+  .rdy { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 2.5rem clamp(1.5rem,4vw,3.25rem); border-radius: 28px; background: radial-gradient(#c9bdf5 1.6px, transparent 1.8px) 0 0 / 20px 20px, linear-gradient(100deg, #e3edff, #f3e9ff 50%, #ffe8f3); } .tri { display: flex; align-items: center; margin-block: -4rem; } .tri :global(.tile + .tile) { margin-left: -.12em; } .tri :global(.tile:not(:nth-child(2))) { margin-top: 3.5rem; } .tri :global(.tile:nth-child(2)) { margin-bottom: 1.5rem; z-index: 1; }
+  @media (max-width: 64rem) { .go4, .fs { grid-template-columns: repeat(2, minmax(0,1fr)); } .go4 { row-gap: 4rem; } .go4 li + li::before { display: none; } .why { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 58rem) { .hero .wrap, .tk { grid-template-columns: minmax(0,1fr); } .art { max-width: 38rem; } .rdy { flex-direction: column; text-align: center; } .tri { margin-block: 0; } }
+  @media (max-width: 38rem) { .why, .go4 { grid-template-columns: minmax(0,1fr); } .fs { gap: .75rem; } .fs li { padding: 1.35rem .7rem 1.25rem; } .fs h3 { font-size: 1.0625rem; } .fs p { font-size: .9375rem; } .one { margin-right: 0; } .two { margin-left: 0; margin-top: 2.25rem; } .card { padding-inline: 1.1rem; } .fl.a { right: -.5rem; } .fl.b { left: -.4rem; } .fl :global(.tile) { font-size: 54px !important; } .win ul, .win h3 { padding-inline: 1.1rem; } .win li { gap: .7rem; } .st { font-size: .8125rem; } .btn { width: 100%; } }
 </style>

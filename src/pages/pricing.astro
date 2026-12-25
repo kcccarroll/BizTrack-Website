@@ -1,6 +1,7 @@
 ---
 import Base from '~/layouts/Base.astro';
 import Icon from '~/components/Icon.astro';
+import Tile from '~/components/Tile.astro';
 import { plans, usd } from '~/data/pricing';
 import { u } from '~/config/site';
 const yearly = plans.some((p) => p.yearly !== null);
@@ -16,8 +17,8 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
           <div class="price"><p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>{p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}</div></div>
         <ul class="lim">{p.limits.map((x) => <li>{x}</li>)}</ul>
         <div class="halves">
-          <div class="cr"><h3><Icon name="dispute" size={24} />Credit Repair</h3><ul class="inc">{p.credit.map((x) => <li>{x}</li>)}</ul></div>
-          <div class="fu"><h3><Icon name="deal" size={24} />Funding</h3><ul class="inc">{p.funding.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="cr"><h3><Tile name="report" color="blue" size={36} />Credit Repair</h3><ul class="inc">{p.credit.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="fu"><h3><Tile name="dollar" color="pink" size={36} />Funding</h3><ul class="inc">{p.funding.map((x) => <li>{x}</li>)}</ul></div>
         </div>
         <div class="bo"><h3>Included with both</h3><ul class="inc">{p.both.map((x) => <li>{x}</li>)}</ul></div>
         <div class="ft"><a class:list={['btn', { outline: !p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a></div>
@@ -42,7 +43,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   @media (max-width: 96rem) { .plan { padding-inline: 1.15rem; } .plan.featured { padding-inline: calc(1.15rem - 3px); } }
   @media (max-width: 70rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
   /* Compact card contents, by card width rather than screen width. */
-  @container (max-width: 27rem) { .halves > div { padding: 1.1rem .7rem 1.25rem; } .halves h3 { font-size: 1.0625rem; gap: .35rem; } .halves h3 :global(svg) { width: 20px; } .inc li { padding-left: 1.75rem; font-size: .9375rem; } .hd h2 { font-size: 1.5rem; } .price strong { font-size: 2.5rem; } .bo { padding-inline: .7rem; } .bo .inc { gap: .7rem .6rem; } }
+  @container (max-width: 27rem) { .halves > div { padding: 1.1rem .7rem 1.25rem; } .halves h3 { font-size: 1.0625rem; gap: .35rem; } .halves h3 :global(.tile) { font-size: 28px !important; } .inc li { padding-left: 1.75rem; font-size: .9375rem; } .hd h2 { font-size: 1.5rem; } .price strong { font-size: 2.5rem; } .bo { padding-inline: .7rem; } .bo .inc { gap: .7rem .6rem; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {

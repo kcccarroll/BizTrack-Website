@@ -3,6 +3,7 @@ import Base from '~/layouts/Base.astro';
 import Mock from '~/components/Mock.astro';
 import Devices from '~/components/Devices.astro';
 import Showcase from '~/components/Showcase.astro';
+import DealTrack from '~/components/DealTrack.astro';
 import ProductTabs from '~/components/ProductTabs.astro';
 import Tracks from '~/components/Tracks.astro';
 import MailSteps from '~/components/MailSteps.astro';
@@ -17,6 +18,7 @@ import { areas, highlightCount } from '~/data/highlights';
 import { screens } from '~/data/screens';
 import FaqList from '~/components/FaqList.astro';
 import Icon from '~/components/Icon.astro';
+import Tile from '~/components/Tile.astro';
 import Go from '~/components/Go.astro';
 import { faqs } from '~/data/faqs';
 import { solutions } from '~/data/solutions';
@@ -39,19 +41,19 @@ const stageText = ['Start with one service and a process you can follow from the
 
   <section class="section"><div class="wrap">
     <div class="head one"><h2>Two Industries - <span class="hue">One Exclusive Platform - Endless Possibilities</span></h2></div>
-    <Showcase />
-  </div></section>
+  </div>
+  <div class="wrap pair"><div class="pa l"><Showcase /></div><div class="pa r"><DealTrack /></div></div></section>
 
   <section class="section"><div class="wrap">
     <div class="head"><h2>Two Big Industries&nbsp;- <span class="hue">One Exclusive CRM</span></h2></div>
     <div class="prod">
       <article>
-        <h3>Credit Repair</h3><p>Everything you need to manage, automate and scale your credit repair business.</p>
+        <h3><Tile name="report" color="blue" size={68} tilt={-5} />Credit Repair</h3><p>Everything you need to manage, automate and scale your credit repair business.</p>
         <ul class="ticks"><li>Compare three-bureau reports line by line</li><li>Run dispute rounds with evidence attached</li><li>Mail letters and track each response window</li><li>Show clients progress under your brand</li></ul>
         <Go href="/credit-repair-crm/">Explore Credit Repair CRM</Go>
       </article>
       <article class="fu">
-        <h3>Business Funding</h3><p>Everything you need to manage funding applications, track deals and grow your business funding operations.</p>
+        <h3><Tile name="dollar" color="pink" size={68} tilt={5} />Business Funding</h3><p>Everything you need to manage funding applications, track deals and grow your business funding operations.</p>
         <ul class="ticks funding"><li>Collect complete applications and documents</li><li>Submit one deal to several providers</li><li>Compare offers in the same terms</li><li>Track commissions and renewal dates</li></ul>
         <Go href="/business-funding-crm/">Explore Business Funding CRM</Go>
       </article>
@@ -145,10 +147,12 @@ const stageText = ['Start with one service and a process you can follow from the
   .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }
+  .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
+  @media (max-width: 70rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 52rem; } }
   .one { max-width: none; } @media (min-width: 60rem) { .one h2 { white-space: nowrap; font-size: min(2.45rem, 3vw); } }
   .prod { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
   article { box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 1rem; background: var(--cool) top / 100% 8px no-repeat, var(--ground); border-radius: var(--r3); padding: clamp(1.25rem, 3vw, 2.25rem); } article.fu { background: var(--warm) top / 100% 8px no-repeat, var(--ground); }
-  article h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); } article h3 { text-align: center; }
+  article h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); } article h3 { display: grid; justify-items: center; gap: 1rem; text-align: center; }
   .ai td { width: 50%; }
   .bi { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 4rem; align-items: end; margin-bottom: 2.5rem; }
   @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } .prod { grid-auto-rows: 1fr; } article { grid-template-rows: none; grid-row: auto; align-content: start; } }
