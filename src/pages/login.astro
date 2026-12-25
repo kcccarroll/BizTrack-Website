@@ -25,9 +25,10 @@ const earned: [TileName, TileColor, string, string, string][] = [
       {site.appUrl ? (<><p class="sub">Continue to your {site.name} account.</p><a class="btn fill wide" href={site.appUrl}>Log In<Icon name="arrow" size={20} /></a></>) : (<>
         <form data-login novalidate>
           <div class="fld"><label for="l-email">Email</label><div class="in"><Tile name="mail" color="blue" size={32} /><input id="l-email" type="email" autocomplete="username" placeholder="you@company.com" /></div></div>
-          <div class="fld"><div class="row"><label for="l-pass">Password</label><button type="button" class="lk" data-forgot>Forgot password?</button></div>
+          <div class="fld"><label for="l-pass">Password</label>
             <div class="in"><Tile name="key" color="orange" size={32} /><input id="l-pass" type="password" autocomplete="current-password" /><button type="button" class="lk eye" aria-pressed="false" aria-label="Show password" data-eye>Show</button></div></div>
           <button type="submit" class="btn fill wide">Log In<Icon name="arrow" size={20} /></button>
+          <button type="button" class="lk fg" data-forgot>Forgot password?</button>
           <p class="msg" role="status" data-msg></p>
         </form></>)}
       <p class="new">New to {site.name}? <a href={u('/get-started/')}>Create your account</a></p>
@@ -48,9 +49,9 @@ const earned: [TileName, TileColor, string, string, string][] = [
   .earn { margin-top: -1.15rem; padding: 1.15rem 1.1rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); } .eh { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; } .eh b { font-size: 1.25rem; }
   dl { display: grid; gap: .7rem; margin: 0; } dl > div { display: flex; align-items: center; gap: 1rem; padding: .8rem .95rem; border-radius: 14px; line-height: 1.4; } dl .green { background: #e0f6e9; } dl .purple { background: #f0e9ff; } dt { flex: 1; } dd { margin: 0; font: 760 1.5rem/1 var(--display); color: #0a5c33; }
   .card { padding: clamp(1.75rem,4vw,3.25rem); } .top { display: grid; justify-items: center; margin-bottom: 1.2rem; } h1 { font-size: clamp(2rem,3.4vw,2.6rem); text-align: center; } .sub { text-align: center; color: var(--ink-2); margin: .6rem 0 1.75rem; }
-  form { display: grid; gap: 1.2rem; margin-top: 1.75rem; } label { font-weight: 650; } .fld { display: grid; gap: .45rem; } .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  form { display: grid; gap: 1.2rem; margin-top: 1.75rem; } label { font-weight: 650; } .fld { display: grid; gap: .45rem; }
   .in { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: 0 .9rem 0 .75rem; border: 1px solid var(--ink-3); border-radius: 14px; background: #fff; } .in:focus-within { border-color: var(--action); box-shadow: 0 0 0 3px rgb(106 43 224 / .28); } .in input { flex: 1; width: 100%; min-height: 3.25rem; border: 0; background: none; outline: none; } .in input::placeholder { color: var(--ink-3); }
-  .lk { border: 0; background: none; padding: .35rem 0; color: var(--credit-deep); font-weight: 600; font-size: .9375rem; } .lk:hover { text-decoration: underline; } .eye { flex: none; min-width: 2.9rem; text-align: right; }
+  .lk { border: 0; background: none; padding: .35rem 0; color: var(--credit-deep); font-weight: 600; font-size: .9375rem; } .lk:hover { text-decoration: underline; } .fg { justify-self: center; font-size: 1rem; margin-top: -.35rem; } .eye { flex: none; min-width: 2.9rem; text-align: right; }
   .wide { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; margin-top: .3rem; } .msg { text-align: center; font-size: .9375rem; color: var(--ink-2); } .msg:empty { margin-top: -1.2rem; } .msg.on { padding: .85rem 1rem; border-radius: 14px; background: #f0e8ff; color: var(--ink); font-weight: 550; }
   .new { text-align: center; margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--line); color: var(--ink-2); } .new a { color: var(--credit-deep); font-weight: 650; }
   @media (max-width: 30rem) { dl > div { flex-wrap: wrap; gap: .4rem .85rem; } dt { flex: 1 1 55%; } dd { width: 100%; text-align: right; } }
