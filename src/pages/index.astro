@@ -26,7 +26,7 @@ const stages = solutions.filter((s) => ['entrepreneurs-and-startups', 'growing-b
   .sort((a, b) => ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].indexOf(a.slug) - ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].indexOf(b.slug));
 const stageText = ['Start with one service and a process you can follow from the first client.', 'Share queues, hand off follow-up and stop building the weekly report by hand.', 'Run several services with separate teams and one view of the client.', 'Set policy across offices, with roles, approvals and a full audit history.'];
 ---
-<Base title={`${site.name}: CRM for Credit Repair and Business Funding`} description={site.description}
+<Base title={`${site.tabName}: CRM for Credit Repair and Business Funding`} description={site.description}
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
   <section class="hero wash"><div class="wrap">

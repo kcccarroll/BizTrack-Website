@@ -5,6 +5,8 @@
 export const site = {
   /** PLACEHOLDER. Working name only: not cleared for trademark or domain use. */
   name: 'Twofold',
+  /** Name shown in the browser tab, after the page title. */
+  tabName: 'CredTech',
   legalName: 'Twofold (working name)',
   tagline: 'Two industries. One powerful platform.',
   description:

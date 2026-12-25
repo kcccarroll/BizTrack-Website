@@ -22,7 +22,7 @@ Settings are listed in `.env.example`.
 |---|---|
 | Name, contact details, app address, launch switch | `src/config/site.ts` |
 | Colors, fonts, spacing | `src/styles/tokens.css` |
-| Logo and favicon | `src/components/Logo.astro`, `public/favicon.svg` |
+| Logo and favicon | `src/components/Logo.astro`, `public/favicon*`, `apple-touch-icon.png` |
 | What the site says is available or planned | `src/data/capabilities.ts` |
 | Feature, solution and FAQ copy | `src/data/features.ts`, `solutions.ts`, `faqs.ts` |
 | Tab row, product tabs, highlight cards | `src/data/nav.ts`, `screens.ts`, `highlights.ts` |
