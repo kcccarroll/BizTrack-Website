@@ -29,7 +29,7 @@ const stageText = ['Start with one service and a process you can follow from the
 <Base title={`${site.name}: CRM for Credit Repair and Business Funding`} description={site.description}
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
-  <section class="hero dark"><div class="wrap">
+  <section class="hero wash"><div class="wrap">
     <div><h1>Two industries. <span class="hue">One&nbsp;powerful platform.</span></h1>
       <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p>
       <CtaButtons />
@@ -77,7 +77,7 @@ const stageText = ['Start with one service and a process you can follow from the
     <Tracks />
   </div></section>
 
-  <section class="section dark"><div class="wrap">
+  <section class="section wash"><div class="wrap">
     <div class="head"><h2>Follow one client <span class="hue">through both services</span></h2><p class="lede">Each service keeps its own team, stages and rules. The client stays one person, with one history.</p></div>
     <Journey />
     <p style="margin-top:2rem"><Go href="/unified-crm/">How the unified CRM works</Go></p>
@@ -133,9 +133,9 @@ const stageText = ['Start with one service and a process you can follow from the
 </Base>
 <style>
   .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
-  .hero::before { content: ''; position: absolute; inset: 0 -25% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
+  .hero::before { content: ''; position: absolute; inset: 0 -12% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; } .hero h1 + .lede { margin-top: 1.4rem; }
-  .hero :global(figcaption) { width: fit-content; background: var(--dark); color: #fff; padding: .3rem .7rem; border-radius: var(--r1); }
+  .hero :global(figcaption) { width: fit-content; background: #fff; color: var(--ink); padding: .3rem .7rem; border-radius: var(--r1); }
   .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }

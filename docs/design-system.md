@@ -14,7 +14,7 @@ The future application can start from `src/styles/tokens.css`.
 | `--rainbow-text` | The last words of large headings, through `Tone`. Large text only |
 | `--h1` to `--h8` | Icon and rule accents, in spectrum order |
 | `--ink`, `--ink-2`, `--ink-3` | Text, secondary text, form borders |
-| `--ground-2`, `--dark` | Alternate section, dark section |
+| `--ground-2`, `--wash` | Alternate section, page openings |
 
 The blue and pink pair passes the separation checks for color-blind readers. Always add a label as well.
 
@@ -26,6 +26,6 @@ The blue and pink pair passes the separation checks for color-blind readers. Alw
 
 **Copy.** Plain and specific. Write for the business owner. Never promise score increases, deletions, approvals or legal compliance.
 
-**Page rhythm.** Dark opening, white and pale sections, one `.bright` band of white cards, dark close. Section headings are centered and two-tone.
+**Page rhythm.** No dark backgrounds. Openings use `.wash` (pale rainbow), sections are white or pale, and `.bright` (full color) is for the feature cards and the closing banner. Section headings are centered and two-tone.
 
 **Tabs and highlights.** The tab row under the menu is `tabs` in `src/data/nav.ts`. Homepage and tour tabs come from `src/data/screens.ts`. Highlight cards come from `src/data/highlights.ts` and appear on `/features/` and each feature page.

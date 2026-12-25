@@ -18,7 +18,7 @@ const hl = areaFor(`/features/${f.slug}/`);
 const crumbs = [{ label: 'Features', href: '/features/' }, { label: f.name, href: `/features/${f.slug}/` }];
 ---
 <Base title={f.title} description={f.description} crumbs={crumbs}>
-  <section class="fh dark"><div class="wrap"><Crumbs items={crumbs} />
+  <section class="fh wash"><div class="wrap"><Crumbs items={crumbs} />
     <div class="split"><div class="split-copy"><h1><Tone text={f.h1} /></h1><p class="lede">{f.intro}</p><CtaButtons /><PlannedNote /></div><Mock name={f.mock} /></div></div></section>
   {hl && <section class="section"><div class="wrap"><div class="head"><h2>{f.name} <span class="hue">highlights</span></h2><p class="lede">{hl.line}</p></div><HighlightCards items={hl.items} /></div></section>}
   <Blocks blocks={f.blocks} />

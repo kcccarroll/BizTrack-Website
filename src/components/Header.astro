@@ -58,9 +58,9 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
   .top-item :global(svg) { transition: transform .15s; }
   .top-item[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
   .burger { display: none; }
-  .tabs { background: var(--dark); } .tabs ul { display: flex; justify-content: space-between; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
-  .tabs li { flex: none; } .tabs a { position: relative; display: grid; place-items: center; min-height: 3rem; padding: 0 .65rem; color: #fff; font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
-  .tabs a::after { content: ''; position: absolute; inset: auto .4rem 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--rainbow); opacity: 0; transition: opacity .15s; } .tabs a:hover::after, .tabs a[aria-current]::after { opacity: 1; } .tabs a:focus-visible { outline-color: #fff; outline-offset: -3px; }
+  .tabs { background: #fff; border-top: 1px solid var(--line); } .tabs ul { display: flex; justify-content: space-between; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
+  .tabs li { flex: none; } .tabs a { position: relative; display: grid; place-items: center; min-height: 3rem; padding: 0 .65rem; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+  .tabs a::after { content: ''; position: absolute; inset: auto .4rem 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--rainbow); opacity: 0; transition: opacity .15s; } .tabs a:hover::after, .tabs a[aria-current]::after { opacity: 1; } .tabs a:focus-visible { outline-offset: -3px; } .tabs a:hover, .tabs a[aria-current] { color: var(--credit-deep); }
   .panel { display: none; }
   .col-h { font-size: .875rem; color: var(--ink-3); padding: 0 .75rem; margin-bottom: .35rem; }
   .panel a { display: block; padding: .55rem .75rem; border-radius: var(--r2); text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1.35; }

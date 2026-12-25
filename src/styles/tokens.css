@@ -15,7 +15,6 @@
   /* Button: white text stays above 4.5:1. Text: large headlines only, above 3:1 on white. */
   --rainbow-button: linear-gradient(100deg, #1a5cff, #8a2bff 34%, #d1009a 68%, #e60039);
   --rainbow-text: linear-gradient(100deg, #0a84ff, #8f3dff 34%, #f0179f 66%, #ff3b3b);
-  --rainbow-on-dark: linear-gradient(100deg, #3dd6ff, #a98bff 34%, #ff6fd0 66%, #ffb52e);
   --h1: #0099c2; --h2: #1f6bff; --h3: #7a3dff; --h4: #b52bf0; --h5: #f0179f; --h6: #ff2f4f; --h7: #e87400; --h8: #00a07a;
 
   --ink: #14162b;
@@ -25,11 +24,8 @@
   --line-2: #c7cad9;
   --ground: #ffffff;
   --ground-2: #f5f6fb;
-  --dark: #14152c;
-  --dark-2: #26284a;
-  --dark-line: #3a3d63;
-  --on-dark: #f5f6ff;
-  --on-dark-2: #b6b9d6;
+  --wash: linear-gradient(100deg, #e2fbf6, #e4f1ff 30%, #f1eaff 55%, #ffeaf5 78%, #fff5dc); /* pale rainbow, safe behind text */
+  --action: #6a2be0;        /* primary actions inside product previews */
 
   --warn: #8a5a00;
   --warn-tint: #fdf1d3;
