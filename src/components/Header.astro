@@ -9,7 +9,7 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
  * One bar. When the window is too narrow for every tab, the later ones move into "More".
  * Tier 1 leaves the bar first. The breakpoints below were measured: re-check them if tabs change.
  */
-const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Automation: 1, AI: 2, 'Print & Mail': 2, Disputes: 3, 'Client Portals': 3 };
+const tier: Record<string, number> = { Automation: 1, Integrations: 1, 'Client Portals': 2 };
 ---
 <header class="site-header" data-header>
   <div class="bar">
@@ -37,9 +37,9 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--ground); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; gap: 1.25rem; min-height: var(--header); max-width: 118rem; margin-inline: auto; padding-inline: var(--gutter); }
   .home { text-decoration: none; flex: none; }
-  #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; }
+  #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; }
   .tabs, .acts { display: flex; align-items: center; flex: none; }
-  .tabs { flex: 1; justify-content: space-between; margin-inline: clamp(.5rem, 2vw, 2.5rem); } .tabs > li { flex: none; } .acts { gap: .5rem; }
+  .tabs { flex: 1; justify-content: space-evenly; } .tabs > li { flex: none; } .acts { gap: .5rem; }
   .tabs a, .more > button { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 500; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
   .tabs a:hover, .tabs a[aria-current], .more > button:hover { color: var(--credit-deep); }
   .tabs > li > a::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--blue-pink); opacity: 0; transition: opacity .15s; }
@@ -50,10 +50,9 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
   .burger { display: none; }
 
   @media (min-width: 67.01rem) {
-    .m2, .m3 { display: none; }
-    @media (max-width: 102rem) { .t1 { display: none; } .more { display: block; } }
-    @media (max-width: 87.5rem) { .t2 { display: none; } .m2 { display: block; } }
-    @media (max-width: 77.5rem) { .t3 { display: none; } .m3 { display: block; } }
+    .m2 { display: none; }
+    @media (max-width: 82rem) { .t1 { display: none; } .more { display: block; } }
+    @media (max-width: 72rem) { .t2 { display: none; } .m2 { display: block; } }
   }
   @media (max-width: 67rem) {
     .bar { justify-content: space-between; }
