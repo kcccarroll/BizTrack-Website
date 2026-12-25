@@ -1,0 +1,25 @@
+---
+interface Props { kind: 'scores' | 'funding' | 'chat' | 'portal' }
+const { kind } = Astro.props;
+const cols = ['#ff1f3d', '#ff7a00', '#ffd800', '#12cf52', '#017ff9'];
+const pt = (a: number) => `${(50 - 40 * Math.cos(a)).toFixed(1)} ${(50 - 40 * Math.sin(a)).toFixed(1)}`;
+const seg = (i: number) => `M${pt(Math.PI * (i / 5) + 0.03)}A40 40 0 0 1 ${pt(Math.PI * ((i + 1) / 5) - 0.03)}`;
+const head = { scores: 'Hi, Maria', funding: 'Your application', chat: 'Messages', portal: 'To do' }[kind];
+---
+<div class="ph mock">
+  <div class="hd">{head}</div>
+  <div class="bd">
+    {kind === 'scores' && [['Equifax', 612], ['Experian', 627]].map(([n, v]) => { const a = Math.PI * ((+v - 300) / 550); return (
+      <div class="box dl"><svg viewBox="0 0 100 56">{cols.map((c, i) => <path d={seg(i)} stroke={c} stroke-width="10" fill="none" />)}<circle cx={50 - 40 * Math.cos(a)} cy={50 - 40 * Math.sin(a)} r="5.5" fill="#fff" stroke="var(--ink)" stroke-width="3" /></svg><b>{v}</b><span class="dim">{n}</span></div>); })}
+    {kind === 'funding' && <><div class="box"><span class="dim">Equipment financing</span><b>$85,000 requested</b></div><ol><li class="d">Application</li><li class="d">Documents</li><li class="n">Submitted</li><li>Offers</li><li>Funded</li></ol></>}
+    {kind === 'chat' && <><p class="i">Hi Maria, your round 2 letters went out today.</p><p class="o">Great, thank you!</p><p class="i">We will message you when a reply arrives.</p><p class="o">Can I still upload my ID?</p><p class="i">Yes, right here in the portal.</p></>}
+    {kind === 'portal' && <><div class="box"><b>Approve your letter</b><span class="dim">Round 2</span></div><div class="box"><b>Upload statement</b><span class="dim">November</span></div><div class="box"><b>Sign agreement</b><span class="dim">Done Dec 22</span></div></>}
+    <div class="ac">{{ scores: 'View report', funding: 'Upload file', chat: 'Write a message', portal: 'Take a photo' }[kind]}</div>
+  </div>
+</div>
+<style>
+  .ph { width: 100%; border: 6px solid #fff; border-radius: 26px; box-shadow: 0 0 0 1px var(--line-2), 0 24px 46px -14px rgb(20 30 90 / .5); font-size: .75rem; } .hd { background: var(--rainbow-button); color: #fff; font: 760 .95rem var(--display); padding: 1.2rem .8rem .8rem; }
+  .bd { padding: .6rem; } .bd > * + * { margin-top: .5rem; } .bd .box { padding: .55rem .6rem; } .bd .box > * { display: block; } .dl { text-align: center; } .dl b { font: 760 1.3rem/1 var(--display); margin-top: -1.2rem; } .ac { background: var(--action); color: #fff; font-weight: 650; text-align: center; border-radius: 7px; padding: .5rem; }
+  p { margin: 0; padding: .45rem .55rem; border-radius: 9px; width: fit-content; max-width: 90%; } .i { background: #e8f1ff; } .o { background: #d6006f; color: #fff; margin-left: auto; }
+  li { position: relative; padding: .28rem 0 .28rem 1.2rem; color: var(--ink-2); } li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-2); } .d::before { background: #0c9c40; border-color: #0c9c40; } .n { color: var(--ink); font-weight: 650; } .n::before { border-color: #f0047f; }
+</style>

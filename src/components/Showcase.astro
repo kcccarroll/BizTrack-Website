@@ -1,0 +1,64 @@
+---
+/** Homepage feature showcase: tabs on top, a collage of product screens, and a checklist. */
+import Master from './mocks/Master.astro';
+import Reports from './mocks/Reports.astro';
+import Disputes from './mocks/Disputes.astro';
+import Deals from './mocks/Deals.astro';
+import Offers from './mocks/Offers.astro';
+import Inbox from './mocks/Inbox.astro';
+import Assistant from './mocks/Assistant.astro';
+import Forms from './mocks/Forms.astro';
+import Portals from './mocks/Portals.astro';
+import Workflow from './mocks/Workflow.astro';
+import Mailing from './mocks/Mailing.astro';
+import Phone from './mocks/Phone.astro';
+import { u } from '~/config/site';
+const menu = ['Dashboard', 'Clients', 'Disputes', 'Deals', 'Messages', 'Portals', 'Automations', 'Billing'];
+const tabs = [
+  { t: 'All-in-One System', back: Master, front: Disputes, phone: 'scores', on: 0, h: 'The whole business, one screen', s: 'Credit repair and funding, side by side', p: 'Start the day knowing what came in, what is due and who needs a call.', l: ['One client file for both services', 'Leads, tasks and reminders', 'Dispute rounds with evidence attached', 'Funding deals, offers and commissions', 'Texts, emails and calls together', 'Branded client and partner portals', 'Billing that follows the work'], alt: 'a business dashboard, a dispute round and a client’s score screen on a phone' },
+  { t: 'Reports & Disputes', back: Reports, front: Disputes, phone: 'scores', on: 2, h: 'From report to letter, faster', s: 'Three bureaus, one clear view', p: 'See where the bureaus disagree, confirm the facts and move the round forward.', l: ['Three-bureau report import', 'Side-by-side comparison', 'Reasons and evidence on every item', 'AI drafts your team approves', 'Metro 2 field checks', 'Print and mail with tracking', 'Response dates set for you'], alt: 'a bureau comparison, a dispute round and a score screen on a phone' },
+  { t: 'Funding Deals', back: Deals, front: Offers, phone: 'funding', on: 3, h: 'Every deal in plain sight', s: 'Applications, offers and commissions', p: 'Collect a complete file, send it to several providers and compare what comes back.', l: ['Digital applications with e-signature', 'Document checklists by program', 'Deal board with your own stages', 'Provider criteria in one database', 'Offers compared in the same terms', 'Commission and split tracking', 'Renewal reminders'], alt: 'a funding deal board, an offer comparison and an application status on a phone' },
+  { t: 'Email & Texting', back: Inbox, front: Assistant, phone: 'chat', on: 4, h: 'One conversation, every channel', s: 'Your team always has the full story', p: 'Texts, emails, calls and portal messages land in one shared inbox.', l: ['Two-way texting', 'Gmail and Outlook connection', 'Shared inbox for the whole team', 'Templates and campaigns', 'Consent and opt-outs recorded', 'Conversation summaries', 'Tasks suggested from messages'], alt: 'a shared inbox, an assistant answer and a chat on a phone' },
+  { t: 'Client Portal', back: Forms, front: Portals, phone: 'portal', on: 5, h: 'Your brand, in their pocket', s: 'Fewer calls asking for an update', p: 'Clients check progress, sign, upload and message you from any device.', l: ['Your logo, colors and web address', 'Progress for both services', 'Photo uploads from a phone', 'Agreements signed on screen', 'Letters to read and approve', 'Invoices and payments', 'Private messages'], alt: 'an intake form, two client portal screens and a to-do list on a phone' },
+  { t: 'Automation', back: Workflow, front: Mailing, phone: 'chat', on: 6, h: 'Follow-up that never forgets', s: 'Build it once and let it run', p: 'Reminders, assignments and updates go out on time and stop when the client responds.', l: ['Visual workflow builder', 'Email and text campaigns', 'Document reminders', 'Automatic task assignment', 'Ready-made templates', 'Test mode before you publish', 'History of every step'], alt: 'a workflow, a mailing list with delivery status and a chat on a phone' },
+] as const;
+---
+<div data-tabs>
+  <div class="tl" role="tablist" aria-label="Feature areas">{tabs.map((x, i) => <button type="button" role="tab" id={`sc-t${i}`} aria-controls={`sc-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.t}</button>)}</div>
+  {tabs.map((x, i) => { const Back = x.back, Front = x.front; return (
+    <div class="pnl" role="tabpanel" id={`sc-p${i}`} aria-labelledby={`sc-t${i}`} hidden={i !== 0}>
+      <figure>
+        <div class="col" role="img" aria-label={`Product preview with sample data: ${x.alt}.`}>
+          <div class="win back"><div class="nav"><img src={u('/logo.png')} width="111" height="26" alt="" />{menu.map((m, k) => <span class={k === x.on ? 'cur' : undefined}>{m}</span>)}</div><div class="mock"><Back /></div></div>
+          <div class="win front"><div class="mock"><Front /></div></div>
+          <div class="hand"><Phone kind={x.phone} /></div>
+        </div>
+        <figcaption>Product preview with sample data</figcaption>
+      </figure>
+      <div class="cp"><h3>{x.h}</h3><p class="sub">{x.s}</p><p class="muted">{x.p}</p><ul class="ticks">{x.l.map((y) => <li>{y}</li>)}</ul>
+        <div class="btns"><a class="btn" href={u('/tour/')}>Take the tour</a><a class="btn quiet" href={u('/pricing/')}>See pricing</a></div></div>
+    </div>); })}
+</div>
+<style>
+  .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .85rem; margin-bottom: clamp(2rem,4vw,3.25rem); }
+  .tl button { min-height: 3.35rem; padding: .5rem 1.5rem; border-radius: 12px; border: 2px solid #8cc4ff; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
+  .tl button:not([aria-selected='true']):hover { border-color: var(--credit); } .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; color: var(--credit-deep); box-shadow: 0 10px 24px -10px rgb(0 104 255 / .6); }
+  .pnl { display: grid; grid-template-columns: 45rem minmax(0,1fr); gap: 2.75rem; align-items: center; } .pnl[hidden] { display: none; }
+  figure { margin: 0; } figcaption { font-size: .8125rem; color: var(--ink-3); text-align: center; margin-top: .75rem; }
+  .col { position: relative; width: 720px; height: 500px; }
+  .win { position: absolute; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; box-shadow: 0 26px 54px -22px rgb(20 30 90 / .45); } .win .mock { border: 0; border-radius: 0; box-shadow: none; }
+  .back { left: 56px; top: 0; width: 600px; height: 400px; } .back .mock { zoom: .68; }
+  .nav { display: flex; align-items: center; gap: .85rem; padding: .5rem .8rem; border-bottom: 3px solid; border-image: var(--rainbow) 1; font-size: .6875rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; } .nav img { width: auto; height: 20px; margin-right: .3rem; } .nav .cur { color: var(--credit-deep); font-weight: 750; }
+  .front { right: 0; bottom: 0; width: 430px; } .front .mock { zoom: .76; } .hand { position: absolute; left: 0; bottom: 8px; width: 158px; }
+  .cp h3 { font-size: clamp(1.6rem,2.4vw,2.15rem); font-weight: 780; } .sub { font: 650 1.1875rem/1.35 var(--display); color: var(--credit-deep); margin: .35rem 0 .8rem; } .cp .ticks { margin: 1.1rem 0 1.6rem; font-weight: 650; } .cp .ticks > li + li { margin-top: .5rem; }
+  @media (max-width: 80rem) { .pnl { grid-template-columns: 36rem minmax(0,1fr); gap: 2rem; } .col { zoom: .8; } }
+  @media (max-width: 64rem) { .pnl { grid-template-columns: minmax(0,1fr); } figure { width: fit-content; margin-inline: auto; } .cp { max-width: 40rem; margin-inline: auto; } }
+  @media (max-width: 44rem) {
+    .tl { gap: .6rem; } .tl button { flex: 1 1 45%; padding-inline: .5rem; min-height: 3rem; }
+    figure { width: 100%; } .col { zoom: 1; width: 100%; height: auto; padding-bottom: 1.5rem; } .back { display: none; } .front { position: static; width: 100%; } .front .mock { zoom: .9; } .hand { position: relative; left: auto; bottom: auto; margin: -2.5rem .5rem 0 auto; width: 158px; }
+  }
+</style>
+<script>
+  import { initTabs } from '~/scripts/tabs';
+  initTabs();
+</script>

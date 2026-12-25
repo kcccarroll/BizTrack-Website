@@ -2,6 +2,7 @@
 import Base from '~/layouts/Base.astro';
 import Mock from '~/components/Mock.astro';
 import Devices from '~/components/Devices.astro';
+import Showcase from '~/components/Showcase.astro';
 import ProductTabs from '~/components/ProductTabs.astro';
 import Tracks from '~/components/Tracks.astro';
 import MailSteps from '~/components/MailSteps.astro';
@@ -33,6 +34,11 @@ const stageText = ['Start with one service and a process you can follow from the
       <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p>
       <a class="btn outline" href={u('/get-started/')}><span>Get started</span></a></div>
     <Devices />
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="head"><h2>One login for <span class="hue">the whole job</span></h2><p class="lede">Pick a feature to see how it looks inside CredTech.</p></div>
+    <Showcase />
   </div></section>
 
   <section class="section"><div class="wrap">
