@@ -9,7 +9,6 @@ import { faqs } from '~/data/faqs';
 import { plans, compare, usd } from '~/data/pricing';
 import { u } from '~/config/site';
 const columns = ['Credit Repair', 'Both', 'Business Funding'];
-const detailed = plans.every((p) => p.includes.length);
 const yearly = plans.some((p) => p.yearly !== null);
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
@@ -25,10 +24,11 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
           {p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}
         </div>
         <a class:list={['btn', { outline: !p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a>
-        {p.includes.length > 0 && <ul class="ticks">{p.includes.map((x) => <li>{x}</li>)}</ul>}
+        {p.limits.length > 0 && <div class="lim"><p class="u">{p.limits[0]}</p>{p.limits.slice(1).map((x) => <p>{x}</p>)}{p.extra && <p class="ex">{p.extra}</p>}</div>}
+        {p.includes.length > 0 ? <ul class="inc">{p.includes.map((x) => <li>{x}</li>)}</ul> : <p class="lim ex">Plan details coming soon</p>}
       </article>))}
     </div>
-    <div class="pnote">{!detailed && <p>Full details of what each plan includes are on the way.</p>}<PlannedNote /></div>
+    <div class="pnote"><PlannedNote /></div>
   </div></section>
 
   <section class="section"><div class="wrap">
@@ -48,14 +48,18 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   .plans { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); justify-content: center; gap: 1.5rem; align-items: stretch; } .plan { position: relative; background: var(--cool) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.4rem clamp(1.35rem,1.9vw,1.75rem) 2.2rem; }
   .plan.featured { padding: calc(2.4rem - 3px) calc(clamp(1.35rem,1.9vw,1.75rem) - 3px) calc(2.2rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
   .plan h2 { font-size: 1.65rem; } .plan h2 + p { margin-top: .4rem; } .price { min-height: 3.6rem; display: flex; align-items: center; margin: 1.1rem 0; } .price p { font-size: 1.1875rem; color: var(--ink-2); } .price strong { font: 780 3.5rem/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
-  .plan .btn { width: 100%; min-height: 3.25rem; } .plan .ticks { margin-top: 1.6rem; } .plan.featured .ticks > li::before { border-color: var(--action); }
+  .plan .btn { width: 100%; min-height: 3.25rem; }
   .pnote { display: grid; justify-items: center; gap: .5rem; text-align: center; margin-top: 2.25rem; font-weight: 600; } .pnote :global(.pn) { justify-content: center; font-weight: 400; }
   .cmp { width: 100%; min-width: 40rem; border-collapse: collapse; } .cmp th, .cmp td { padding: .9rem .75rem; border-bottom: 1px solid var(--line); text-align: center; } .cmp th:first-child { text-align: left; font-weight: 550; width: 37%; } .cmp thead th { font: 740 1.0625rem/1.25 var(--display); border-bottom: 3px solid; border-image: var(--rainbow) 1; vertical-align: bottom; } .cmp .grp th { font: 740 1.1875rem var(--display); padding-top: 2rem; border-bottom-color: var(--line-2); }
   .cmp td:nth-child(3) { background: #f8f4ff; } .yes::before { content: ''; display: block; width: .55rem; height: 1rem; margin: 0 auto; border: solid var(--action); border-width: 0 3px 3px 0; transform: rotate(42deg); } .no::before { content: ''; display: block; width: .8rem; height: 2px; margin: auto; background: var(--line-2); }
   .shrt { display: none; } @media (max-width: 44rem) { .cmp { min-width: 0; font-size: .9375rem; } .cmp th, .cmp td { padding: .8rem .3rem; } .cmp th:first-child { width: 46%; } .lg { display: none; } .shrt { display: inline; } }
-  .plan { display: flex; flex-direction: column; } .plan .price { margin-top: auto; padding-top: 1.1rem; }
+  .plan h2 + p { min-height: 3.2em; }
+  .lim { margin-top: 1.5rem; padding-top: 1.3rem; border-top: 1px solid var(--line); text-align: center; } .lim p { margin: 0; font-weight: 650; } .lim .u { font: 780 1.5rem/1.2 var(--display); margin-bottom: .25rem; } .lim .ex, p.ex { margin-top: .5rem; color: var(--ink-2); font-weight: 500; font-size: .9375rem; }
+  .inc { margin-top: 1.4rem; } .inc li { position: relative; padding-left: 2.1rem; font-weight: 600; line-height: 1.4rem; } .inc li + li { margin-top: .7rem; }
+  /* Green circle with a white x, by request, in place of a check mark. */
+  .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68rem .68rem no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68rem .68rem no-repeat, #0f9d4f; }
   @media (max-width: 68rem) { .plans { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 48rem; margin-inline: auto; } }
-  @media (max-width: 40rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 30rem; } }
+  @media (max-width: 40rem) { .plan h2 + p { min-height: 0; } .plans { grid-template-columns: minmax(0,1fr); max-width: 30rem; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {

@@ -1,13 +1,19 @@
 /**
  * Plans, in US dollars. Everything that shows a plan or price reads from here: the pricing page, the enrollment funnel and the FAQ.
- * yearly: null hides the monthly/yearly switch. includes: leave empty until the contents are decided.
+ * yearly: null hides the monthly/yearly switch. limits, extra and includes: leave empty until decided; the card then says details are coming.
  */
-export type Plan = { id: string; name: string; line: string; monthly: number; yearly: number | null; featured?: boolean; includes: string[] };
+export type Plan = { id: string; name: string; line: string; monthly: number; yearly: number | null; featured?: boolean; limits: string[]; extra?: string; includes: string[] };
+const baseDetails = {
+  limits: ['1 User', 'Up to 150 Clients', 'Up to 500 Leads'],
+  extra: 'Additional users $49 / mo',
+  includes: ['Up to 150 Clients', 'Custom Credit Analysis', 'Integrated Billing', 'AI Marketing Suite', 'Automated Workflows', 'Auto Mail Service', 'Unlimited Integrations', 'Funding Workspace', 'Much More!'],
+};
+/** STAND-IN: Growth, Pro and White-Label repeat the Base details until their own are decided. */
 export const plans: Plan[] = [
-  { id: 'base', name: 'Base', line: 'For getting your business up and running', monthly: 99, yearly: null, includes: [] },
-  { id: 'growth', name: 'Growth', line: 'For teams that are adding clients and staff', monthly: 299, yearly: null, featured: true, includes: [] },
-  { id: 'pro', name: 'Pro', line: 'For established, busy operations', monthly: 399, yearly: null, includes: [] },
-  { id: 'white-label', name: 'White-Label', line: 'For companies that want it under their own brand', monthly: 499, yearly: null, includes: [] },
+  { id: 'base', name: 'Base', line: 'For getting your business up and running', monthly: 99, yearly: null, ...baseDetails },
+  { id: 'growth', name: 'Growth', line: 'For teams that are adding clients and staff', monthly: 299, yearly: null, featured: true, ...baseDetails },
+  { id: 'pro', name: 'Pro', line: 'For established, busy operations', monthly: 399, yearly: null, ...baseDetails },
+  { id: 'white-label', name: 'White-Label', line: 'For companies that want it under their own brand', monthly: 499, yearly: null, ...baseDetails },
 ];
 export const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 /** "Base is $99 a month, Growth is $299 a month, and ..." */
