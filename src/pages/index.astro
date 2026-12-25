@@ -43,12 +43,12 @@ const stageText = ['Start with one service and a process you can follow from the
       <article>
         <h3>Credit Repair CRM</h3><p>Everything you need to manage, automate and scale your credit repair business.</p>
         <ul class="ticks"><li>Compare three-bureau reports line by line</li><li>Run dispute rounds with evidence attached</li><li>Mail letters and track each response window</li><li>Show clients progress under your brand</li></ul>
-        <Go href="/credit-repair-crm/">Explore Credit Repair CRM</Go><Mock name="disputes" caption="Illustrative preview, sample data." />
+        <Go href="/credit-repair-crm/">Explore Credit Repair CRM</Go>
       </article>
       <article class="fu">
         <h3>Business Funding CRM</h3><p>Everything you need to manage funding applications, track deals and grow your business funding operations.</p>
         <ul class="ticks funding"><li>Collect complete applications and documents</li><li>Submit one deal to several providers</li><li>Compare offers in the same terms</li><li>Track commissions and renewal dates</li></ul>
-        <Go href="/business-funding-crm/">Explore Business Funding CRM</Go><Mock name="offers" caption="Illustrative preview, sample data." />
+        <Go href="/business-funding-crm/">Explore Business Funding CRM</Go>
       </article>
     </div>
   </div></section>
@@ -140,9 +140,9 @@ const stageText = ['Start with one service and a process you can follow from the
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }
   .prod { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
-  article { box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 1rem; background: var(--cool) top / 100% 8px no-repeat, var(--ground); border-radius: var(--r3); padding: clamp(1.25rem, 3vw, 2.25rem); } article.fu { background: var(--warm) top / 100% 8px no-repeat, var(--ground); }
-  article h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); } article .preview { margin-top: .75rem; }
+  article { box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 1rem; background: var(--cool) top / 100% 8px no-repeat, var(--ground); border-radius: var(--r3); padding: clamp(1.25rem, 3vw, 2.25rem); } article.fu { background: var(--warm) top / 100% 8px no-repeat, var(--ground); }
+  article h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); } article h3 { text-align: center; }
   .ai td { width: 50%; }
   .bi { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 4rem; align-items: end; margin-bottom: 2.5rem; }
-  @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } article { grid-template-rows: none; grid-row: auto; } }
+  @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } .prod { grid-auto-rows: 1fr; } article { grid-template-rows: none; grid-row: auto; align-content: start; } }
 </style>
