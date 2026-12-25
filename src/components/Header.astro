@@ -39,7 +39,7 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
   .home { text-decoration: none; flex: none; }
   #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; }
   .tabs, .acts { display: flex; align-items: center; flex: none; }
-  .tabs > li { flex: none; } .acts { gap: .5rem; }
+  .tabs { flex: 1; justify-content: space-between; margin-inline: clamp(.5rem, 2vw, 2.5rem); } .tabs > li { flex: none; } .acts { gap: .5rem; }
   .tabs a, .more > button { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
   .tabs a:hover, .tabs a[aria-current], .more > button:hover { color: var(--credit-deep); }
   .tabs > li > a::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--rainbow); opacity: 0; transition: opacity .15s; }
@@ -61,7 +61,7 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
     .when-open, .burger[aria-expanded='true'] .when-closed { display: none; } .burger[aria-expanded='true'] .when-open { display: block; }
     #site-nav { display: none; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; background: var(--ground); padding: 1rem var(--gutter) 3rem; }
     .open #site-nav { display: flex; }
-    .tabs { flex-direction: column; align-items: stretch; } .tabs > li { border-bottom: 1px solid var(--line); } .tabs > li > a { min-height: 3.25rem; padding: 0; font: 650 1.1875rem var(--display); } .tabs > li > a::after { display: none; }
+    .tabs { flex: none; margin: 0; flex-direction: column; align-items: stretch; } .tabs > li { border-bottom: 1px solid var(--line); } .tabs > li > a { min-height: 3.25rem; padding: 0; font: 650 1.1875rem var(--display); } .tabs > li > a::after { display: none; }
     .acts { flex-direction: column; align-items: stretch; margin-top: 1rem; } .acts .btn:not(.quiet) { order: -1; }
   }
 </style>
