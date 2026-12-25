@@ -1,0 +1,26 @@
+---
+import Tone from '~/components/Tone.astro';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import Stage from '~/components/Stage.astro';
+import Mock from '~/components/Mock.astro';
+import FeatureLinks from '~/components/FeatureLinks.astro';
+import { solutions, type Solution } from '~/data/solutions';
+export const getStaticPaths = () => solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Solution };
+const side = s.slug === 'credit-repair-companies' ? 'credit' : s.slug === 'business-funding-brokers' ? 'funding' : 'both';
+const crumbs = [{ label: 'Solutions', href: '/solutions/' }, { label: s.name, href: `/solutions/${s.slug}/` }];
+---
+<Base title={s.title} description={s.description} crumbs={crumbs}>
+  <PageHero title={s.h1} intro={s.intro} crumbs={crumbs}><CtaButtons /><PlannedNote /></PageHero>
+  <Stage side={side}><Mock name={s.mock} /></Stage>
+  <section class="section"><div class="wrap two"><h2><Tone text={s.situation.h} /></h2><div class="lg">{s.situation.p.map((t) => <p>{t}</p>)}</div></div></section>
+  <section class="section alt"><div class="wrap"><div class="head"><h2><Tone text={s.days.h} /></h2></div><ol class="steps">{s.days.items.map(([t, d]) => <li><h3>{t}</h3><p class="muted">{d}</p></li>)}</ol></div></section>
+  <section class="section"><div class="wrap split"><div class="split-copy"><h2><Tone text={s.second.h} /></h2>{s.second.p.map((t) => <p class="muted">{t}</p>)}<ul class:list={['ticks', { funding: side === 'funding' }]}>{s.second.points.map((t) => <li>{t}</li>)}</ul></div><Mock name={s.second.mock} /></div></section>
+  <FeatureLinks slugs={s.features} title="Where to look next" />
+  <CtaBand title={s.start.h} text={s.start.p} />
+</Base>
+<style> .two { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 1.5rem clamp(2rem,5vw,5rem); } .lg { font-size: 1.1875rem; } @media (max-width: 54rem) { .two { grid-template-columns: minmax(0,1fr); } } </style>

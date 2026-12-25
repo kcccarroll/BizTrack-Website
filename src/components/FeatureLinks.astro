@@ -1,0 +1,12 @@
+---
+import Tone from '~/components/Tone.astro';
+import { features } from '~/data/features';
+import { u } from '~/config/site';
+import Icon from './Icon.astro';
+interface Props { slugs: string[]; title?: string }
+const { slugs, title = 'Related features' } = Astro.props;
+const list = slugs.map((s) => { const f = features.find((x) => x.slug === s); if (!f) throw new Error(`Unknown feature: ${s}`); return f; });
+---
+<section class="section"><div class="wrap"><div class="head" style="margin-bottom:1.75rem"><h2><Tone text={title} /></h2></div>
+  <div class="linklist">{list.map((f) => <a href={u(`/features/${f.slug}/`)}><strong>{f.name}</strong><span class="muted">{f.summary}</span><Icon name="arrow" size={20} /></a>)}</div>
+</div></section>

@@ -1,0 +1,14 @@
+---
+import Tone from '~/components/Tone.astro';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import TwoSystems from '~/components/TwoSystems.astro';
+import { site } from '~/config/site';
+---
+<Base title="About Us" description={`${site.name} is a software company building one CRM for credit repair companies and business funding brokers. Read why, and how we work.`} crumbs={[{ label: 'About us', href: '/about/' }]}>
+  <PageHero title="We build software for people who do two jobs with one client list" intro={`${site.name} is a technology company. We do not repair credit, lend money or arrange financing. We make tools for the businesses that do.`} />
+  <section class="section alt"><div class="wrap split"><div class="split-copy"><h2><Tone text="Why we started here" /></h2><p>Many credit repair companies also help clients find business funding. Their software treats those as two unrelated companies: two subscriptions, two databases and a lot of copying between them.</p><p>We think the client should come first in the design, and that both services deserve tools of the same depth.</p></div><TwoSystems /></div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2><Tone text="How we work" /></h2></div><ol class="steps"><li><h3>Say what is real</h3><p class="muted">Planned features are labeled as planned. Sample data is labeled as sample data.</p></li><li><h3>Keep people in charge</h3><p class="muted">Software can prepare a decision about someone’s credit or business. It should not make it.</p></li><li><h3>Respect the rules</h3><p class="muted">Both industries are regulated for good reasons. We design for the careful operator.</p></li><li><h3>Make leaving possible</h3><p class="muted">Your records belong to your company, and you should be able to take them with you.</p></li></ol></div></section>
+  <CtaBand title="Help shape it" text="We are looking for credit repair companies and funding brokers who will tell us what gets in their way." />
+</Base>

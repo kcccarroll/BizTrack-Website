@@ -1,0 +1,16 @@
+---
+import type { Faq } from '~/data/faqs';
+interface Props { items: Faq[] }
+---
+<div class="faq">{Astro.props.items.map((f) => (
+  <details data-faq><summary><span>{f.q}</span></summary><p>{f.a}</p></details>
+))}</div>
+<style>
+  .faq { border-top: 1px solid var(--line-2); } details { border-bottom: 1px solid var(--line-2); }
+  summary { display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding: 1.15rem 0; cursor: pointer; list-style: none; font: 600 1.125rem/1.35 var(--display); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: .6rem; height: .6rem; margin-right: .3rem; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-2px,-2px); transition: transform .15s; }
+  details[open] summary::after { transform: rotate(-135deg) translate(-2px,-2px); }
+  summary:hover span { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  p { padding: 0 2.5rem 1.4rem 0; color: var(--ink-2); max-width: 44rem; }
+</style>

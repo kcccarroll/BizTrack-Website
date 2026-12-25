@@ -1,0 +1,9 @@
+---
+const rows = [['Amount', '$150,000', '$125,000'], ['Term', '60 months', '36 months'], ['Payment', 'Monthly', 'Weekly'], ['Personal guarantee', 'Required', 'Required'], ['Early payoff', 'No fee stated', 'See clause 9'], ['Expires', 'Jan 9', 'Jan 3']] as const;
+---
+<div class="top"><span><span class="t">Offers for Kapoor Dental PLLC</span><br /><span class="dim">4 submissions, 1 declined, 1 pending</span></span><span class="mbtn on">Share with client</span></div>
+<div class="rows" style="--c:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)">
+  <div class="h"><span></span><span>Provider A</span><span>Provider B</span></div>
+  {rows.map(([k, a, b]) => <div><span class="dim">{k}</span><b>{a}</b><b>{b}</b></div>)}
+</div>
+<div class="pad" style="border-top:1px solid var(--line)"><span class="dim">Terms as entered from each provider's offer document. The client chooses.</span></div>

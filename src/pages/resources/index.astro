@@ -1,0 +1,16 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import Icon from '~/components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { u } from '~/config/site';
+const posts = await getCollection('blog');
+const guides = [['Software comparisons', 'Work out which tools one platform can replace, and which to keep.', '/resources/comparisons/'], ['Migration assistance', 'What to export, clean and decide before you switch.', '/resources/migration/'], ['Frequently asked questions', 'Availability, pricing, AI, data and compliance.', '/resources/faq/'], ['Help center', 'Where product guides will live, and answers available now.', '/help-center/'], ['Product updates', 'The status of every capability on this site.', '/resources/product-updates/']];
+---
+<Base title="Resource Center" description="Guides for credit repair and business funding companies: comparing software, preparing a migration, common questions and product status." crumbs={[{ label: 'Resources', href: '/resources/' }]}>
+  <PageHero title="Resources for running a credit repair or funding business" intro="Practical reading for owners and managers, whether or not you ever use our software." />
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="head" style="margin-bottom:1.5rem"><h2>Guides and answers</h2></div><div class="linklist">{guides.map(([a, b, h]) => <a href={u(h)}><strong>{a}</strong><span class="muted">{b}</span><Icon name="arrow" size={20} /></a>)}</div></div></section>
+  <section class="section alt"><div class="wrap"><div class="head" style="margin-bottom:1.5rem"><h2>From the blog</h2></div><div class="linklist">{posts.map((p) => <a href={u(`/blog/${p.id}/`)}><strong>{p.data.title}</strong><span class="muted">{p.data.description}</span><Icon name="arrow" size={20} /></a>)}</div></div></section>
+  <CtaBand />
+</Base>

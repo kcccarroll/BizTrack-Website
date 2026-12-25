@@ -1,0 +1,42 @@
+---
+import Tone from '~/components/Tone.astro';
+/** Shared structure for the two product pages, so both get equal depth. */
+import Base from '~/layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import PlannedNote from './PlannedNote.astro';
+import CtaButtons from './CtaButtons.astro';
+import CtaBand from './CtaBand.astro';
+import Stage from './Stage.astro';
+import Mock from './Mock.astro';
+import Capabilities from './Capabilities.astro';
+import FeatureLinks from './FeatureLinks.astro';
+import Go from './Go.astro';
+import type { MockName } from '~/data/types';
+interface Props {
+  side: 'credit' | 'funding'; name: string; href: string; title: string; description: string; h1: string; intro: string; hero: MockName;
+  flow: { h: string; steps: [string, string][] };
+  chapters: { h: string; p: string[]; points: string[]; mock: MockName; link: [string, string] }[];
+  care: { h: string; p: string[] }; groups: string[]; features: string[];
+  other: { h: string; p: string; link: [string, string] };
+}
+const p = Astro.props;
+const crumbs = [{ label: 'Platform', href: '/platform/' }, { label: p.name, href: p.href }];
+---
+<Base title={p.title} description={p.description} crumbs={crumbs}>
+  <PageHero title={p.h1} intro={p.intro} crumbs={crumbs}><CtaButtons /><PlannedNote /></PageHero>
+  <Stage side={p.side}><Mock name={p.hero} /></Stage>
+  <section class="section"><div class="wrap"><div class="head"><h2><Tone text={p.flow.h} /></h2></div><ol class="steps">{p.flow.steps.map(([t, d]) => <li><h3>{t}</h3><p class="muted">{d}</p></li>)}</ol></div></section>
+  <section class="section alt"><div class="wrap stack-split">{p.chapters.map((c, i) => (
+    <div class:list={['split', { flip: i % 2 }]}><div class="split-copy"><h2><Tone text={c.h} /></h2>{c.p.map((t) => <p class="muted">{t}</p>)}<ul class:list={['ticks', { funding: p.side === 'funding' }]}>{c.points.map((t) => <li>{t}</li>)}</ul><Go href={c.link[1]}>{c.link[0]}</Go></div><Mock name={c.mock} /></div>
+  ))}</div></section>
+  <slot />
+  <section class="section"><div class="wrap"><div class="note"><h2 style="font-size:1.5rem">{p.care.h}</h2><div>{p.care.p.map((t) => <p>{t}</p>)}</div></div></div></section>
+  <Capabilities ids={p.groups} />
+  <FeatureLinks slugs={p.features} title="Look closer" />
+  <section class="section" style="padding-top:0"><div class="wrap"><div class={`oth ${p.side === 'credit' ? 'f' : 'c'}`}><h2>{p.other.h}</h2><div><p>{p.other.p}</p><Go href={p.other.link[1]}>{p.other.link[0]}</Go></div></div></div></section>
+  <CtaBand />
+</Base>
+<style>
+  .oth { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 3rem; padding: clamp(1.5rem,4vw,3rem); border-radius: var(--r3); } .oth.f { background: var(--funding-tint); } .oth.c { background: var(--credit-tint); } .oth h2 { font-size: clamp(1.5rem,2.6vw,2rem); }
+  @media (max-width: 46rem) { .oth { grid-template-columns: minmax(0,1fr); } }
+</style>

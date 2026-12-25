@@ -1,0 +1,16 @@
+---
+import ProductPage from '~/components/ProductPage.astro';
+---
+<ProductPage side="credit" name="Credit Repair CRM" href="/credit-repair-crm/" title="Credit Repair CRM Software" hero="reports"
+  description="A planned credit repair CRM for businesses: three-bureau reports, factual disputes, letter approval, mailing, client portals and billing rules."
+  h1="A credit repair CRM that keeps the facts attached" intro="From the first report to the last response, every dispute carries its reason, its evidence and its history. Your team moves faster because nobody has to go looking."
+  flow={{ h: 'From consultation to completed round', steps: [['Enroll', 'Capture the lead, sign the agreement and collect identification.'], ['Review', 'Compare what the three bureaus report and confirm the facts with the client.'], ['Dispute', 'Prepare, approve and mail letters with support attached.'], ['Track', 'Follow response windows and record what changed.'], ['Report', 'Show the client what was done, and what comes next.']] }}
+  chapters={[
+    { h: 'Handle a round as a unit', p: ['Work through items by status instead of by client folder. You can see at a glance what is waiting on evidence, on approval or on a bureau.'], points: ['Bureau, creditor and furnisher disputes', 'Reasons and instructions you write', 'Batch actions with a review step'], mock: 'disputes', link: ['Dispute management', '/features/dispute-management/'] },
+    { h: 'Review letters, not blank pages', p: ['The assistant prepares a draft from facts on file and marks its sources. A reviewer edits, approves or sends it back.'], points: ['Your own template library', 'Sources visible beside each draft', 'No mailing without approval'], mock: 'letter', link: ['How we approach AI', '/ai/'] },
+    { h: 'Know when every letter arrived', p: ['Send through a mail partner or your own printer. Delivery dates set the follow-up, so response windows do not depend on memory.'], points: ['Standard and certified options', 'Address problems caught early', 'Every mailed document archived'], mock: 'mailing', link: ['Printing and mailing', '/features/printing-and-mailing/'] },
+    { h: 'Give clients their own view', p: ['Clients see each round, approve letters and read plain explanations. Your staff spend less time answering the same question.'], points: ['Your logo, colors and domain', 'Uploads and signatures from a phone', 'Educational content you choose'], mock: 'portals', link: ['Client portals', '/features/client-portals/'] },
+  ]}
+  care={{ h: 'Accuracy is part of the workflow', p: ['Disputes should rest on facts the client has confirmed. The software is designed to ask for a reason and support before a letter can be approved, and it will not generate false identity theft claims.', 'Billing rules are designed to hold a charge until work is recorded as complete. Your company remains responsible for following CROA, the Telemarketing Sales Rule and state law.'] }}
+  groups={['reports', 'disputes', 'mailing', 'portal-credit']} features={['credit-report-management', 'dispute-management', 'printing-and-mailing', 'billing-and-payments', 'affiliate-management']}
+  other={{ h: 'Some of your clients own businesses', p: 'Add business funding when you are ready. Their record is already there.', link: ['See Business Funding CRM', '/business-funding-crm/'] }} />

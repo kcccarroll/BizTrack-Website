@@ -1,0 +1,29 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import FaqList from '~/components/FaqList.astro';
+import { faqs } from '~/data/faqs';
+import { plans } from '~/data/pricing';
+import { site } from '~/config/site';
+const live = site.pricingPublished && plans.length > 0;
+const ask = [['Which services you offer', 'Credit repair, business funding or both.'], ['How many people need access', 'Staff today, and roughly where you expect to be in a year.'], ['Your monthly volume', 'Active clients, letters mailed and funding applications.'], ['What you use now', 'Systems you would like to replace, and ones you want to keep.'], ['What has to move', 'Clients, documents and history to bring across.']];
+---
+<Base title="Pricing" description="Pricing for the credit repair and business funding CRM has not been set. See what will shape it and register to hear when plans are published." crumbs={[{ label: 'Pricing', href: '/pricing/' }]}>
+  {live ? (<>
+    <PageHero title="Plans and pricing" intro="Choose the plan that fits your team."><CtaButtons /></PageHero>
+    <section class="section" style="padding-top:0"><div class="wrap plans">{plans.map((p) => <article><h2>{p.name}</h2><p class="muted">{p.summary}</p><p class="price"><strong>{p.price}</strong> {p.period}</p><ul class="ticks">{p.includes.map((i) => <li>{i}</li>)}</ul></article>)}</div></section>
+  </>) : (<>
+    <PageHero title="Pricing is not set yet" intro="The platform is still in development, and we would rather say so than show you a number that will change. Plans will be published here before anyone is asked to pay."><CtaButtons /></PageHero>
+    <section class="section alt"><div class="wrap split"><div class="split-copy" style="align-self:start"><h2>What helps us get it right</h2><p class="muted">Tell us about these when you register. Your answers shape the plans, and give us a head start on a quote when there is one to give.</p></div>
+      <dl>{ask.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></div></section>
+  </>)}
+  <section class="section"><div class="wrap split"><div class="split-copy" style="align-self:start"><h2>Pricing and access questions</h2></div><FaqList items={faqs.filter((f) => f.topic === 'Pricing and access')} /></div></section>
+  <CtaBand title="Hear about pricing first" text="Register for early access and we will write when plans are ready." />
+</Base>
+<style>
+  dl { margin: 0; border-top: 1px solid var(--line-2); } dl > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: .25rem 2rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line-2); } dt { font: 600 1.125rem/1.35 var(--display); } dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 40rem) { dl > div { grid-template-columns: minmax(0,1fr); } }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem,1fr)); gap: 1.25rem; } article { border: 1px solid var(--line-2); border-radius: var(--r3); padding: 2rem; } article h2 { font-size: 1.5rem; } .price { margin: 1.25rem 0; } .price strong { font: 640 2.25rem var(--display); }
+</style>

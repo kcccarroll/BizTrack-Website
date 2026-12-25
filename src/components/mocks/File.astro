@@ -1,0 +1,27 @@
+---
+const stages = [['Agreement', 'done'], ['Report', 'done'], ['Round 1', 'done'], ['Round 2', 'now'], ['Round 3', ''], ['Review', '']];
+const dials = [['Equifax', 612], ['Experian', 627], ['TransUnion', 604]] as const;
+const arc = (a0: number, a1: number) => { const p = (a: number) => [50 - 40 * Math.cos(a), 50 - 40 * Math.sin(a)].map((v) => v.toFixed(1)).join(' '); return `M${p(a0)}A40 40 0 0 1 ${p(a1)}`; };
+const cols = ['#ff2f74', '#ff8a1f', '#ffc61a', '#00bdff', '#2f7bff'];
+---
+<div class="top"><span class="fx"><span class="av">MD</span><span><span class="t">Maria Delgado</span><br /><span class="dim">Client since August</span></span></span><span class="fx"><span class="tag c">Credit repair</span><span class="tag f">Funding</span></span></div>
+<div class="pad st">{stages.map(([n, s]) => <div class={s}><i></i><span>{n}</span></div>)}</div>
+<div class="ds">
+  {dials.map(([n, v]) => { const k = (v - 300) / 550, a = Math.PI * k; return (
+    <div><svg viewBox="0 0 100 58">
+      {cols.map((c, i) => <path d={arc(Math.PI * (i / 5) + (i ? 0.03 : 0), Math.PI * ((i + 1) / 5) - (i < 4 ? 0.03 : 0))} stroke={c} stroke-width="9" fill="none" />)}
+      <circle cx={50 - 40 * Math.cos(a)} cy={50 - 40 * Math.sin(a)} r="5.5" fill="#fff" stroke="var(--ink)" stroke-width="3" />
+    </svg><b class="big">{v}</b><span class="dim">{n}</span></div>); })}
+</div>
+<div class="pad g2 n1 lo">
+  <div class="box stack"><b>Documents</b><div class="ok">Signed agreement</div><div class="ok">Government ID</div><div class="ok">Credit report, Dec 12</div><div class="no">November statement</div></div>
+  <div class="box stack"><b>Next steps</b><div>Approve two round 2 letters</div><div>Ask about funding for Delgado Catering</div><div class="dim">Sample scores, one model, same date</div></div>
+</div>
+<style>
+  .st { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); text-align: center; font-size: .75rem; border-bottom: 1px solid var(--line); }
+  .st > div { position: relative; color: var(--ink-2); } .st i { display: block; width: 18px; height: 18px; border-radius: 50%; margin: 0 auto .35rem; background: #fff; border: 3px solid var(--line-2); position: relative; z-index: 1; }
+  .st > div + div::before { content: ''; position: absolute; top: 8px; right: 50%; width: 100%; height: 3px; background: var(--line-2); }
+  .st .done i { background: var(--h3); border-color: var(--h3); } .st .now i { border-color: var(--h5); box-shadow: 0 0 0 4px var(--funding-tint); } .st .done + .done::before { background: var(--h3); } .st > .now::before { background: linear-gradient(90deg, var(--h3), var(--h5)); } .st .now { color: var(--ink); font-weight: 640; }
+  .ds { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; padding: 1.1rem 1.25rem .4rem; text-align: center; } .ds svg { width: 100%; max-width: 9.5rem; margin-inline: auto; } .ds .big { display: block; margin-top: -1.55rem; } .ds .dim { display: block; }
+  .ok, .no { position: relative; padding-left: 1.3rem; } .ok::before { content: ''; position: absolute; left: .15rem; top: .15em; width: 5px; height: 9px; border: solid var(--h3); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); } .no::before { content: ''; position: absolute; left: 0; top: .25em; width: 9px; height: 9px; border: 2px solid var(--h5); border-radius: 50%; }
+</style>

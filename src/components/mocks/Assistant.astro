@@ -1,0 +1,14 @@
+---
+const rows = [['Reyes Landscaping', 'Submitted 9 days ago', 'Call Provider C'], ['Mbeki Imports', 'Submitted 8 days ago', 'Send missing aging report'], ['Harlan Print Co.', 'Offer expires Jan 3', 'Confirm with owner']] as const;
+---
+<div class="top"><span class="t">Ask about your business</span><span class="tag">Answers from your records</span></div>
+<div class="pad stack">
+  <div class="ask">Which funding deals have gone quiet this week?</div>
+  <div>Three deals have had no activity for more than seven days. Two are waiting on a provider and one is waiting on the client.</div>
+  <div class="rows tbl" style="--c:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr)">
+    <div class="h"><span>Deal</span><span>Why</span><span>Suggested step</span></div>
+    {rows.map(([a, b, c]) => <div><b>{a}</b><span class="dim">{b}</span><span>{c}</span></div>)}
+  </div>
+  <div class="fx" style="flex-wrap:wrap"><span class="mbtn on">Create 3 tasks</span><span class="mbtn">Show the records used</span></div>
+</div>
+<style>.ask { background: var(--ink); color: #fff; padding: .65rem .9rem; border-radius: 10px 10px 2px 10px; width: fit-content; margin-left: auto; font-weight: 600; } .tbl { border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; }</style>

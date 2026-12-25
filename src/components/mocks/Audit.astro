@@ -1,0 +1,8 @@
+---
+const rows = [['10:14', 'Renee Hale', 'Approved letter', 'Delgado, TransUnion round 2'], ['10:02', 'Paul Imani', 'Viewed document', 'Boyd Freight, bank statement'], ['9:51', 'Automation', 'Sent reminder', 'Boyd Freight, missing statement'], ['9:47', 'Paul Imani', 'Access denied', 'Delgado, full credit report'], ['9:30', 'Dana Quist', 'Signed in', 'Second factor confirmed']] as const;
+---
+<div class="top"><span class="t">Audit history</span><span class="fx"><span class="mbtn">All staff</span><span class="mbtn xn">Export</span></span></div>
+<div class="rows" style="--c:3.2rem minmax(0,1fr) minmax(0,1fr) minmax(0,1.7fr);--cn:3rem minmax(0,1fr) minmax(0,1.1fr)">
+  <div class="h"><span>Time</span><span>Who</span><span>Action</span><span class="x">Record</span></div>
+  {rows.map(([t, w, a, r]) => <div><span class="dim">{t}</span><b>{w}</b><span><span class={`tag ${a === 'Access denied' ? 'b' : ''}`}>{a}</span></span><span class="x dim">{r}</span></div>)}
+</div>

@@ -1,0 +1,148 @@
+---
+import Base from '~/layouts/Base.astro';
+import Mock from '~/components/Mock.astro';
+import Devices from '~/components/Devices.astro';
+import ProductTabs from '~/components/ProductTabs.astro';
+import Tracks from '~/components/Tracks.astro';
+import MailSteps from '~/components/MailSteps.astro';
+import Tone from '~/components/Tone.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import TwoSystems from '~/components/TwoSystems.astro';
+import Journey from '~/components/Journey.astro';
+import FeatureGrid from '~/components/FeatureGrid.astro';
+import Replace from '~/components/Replace.astro';
+import HighlightCards from '~/components/HighlightCards.astro';
+import { areas, highlightCount } from '~/data/highlights';
+import { screens } from '~/data/screens';
+import FaqList from '~/components/FaqList.astro';
+import Go from '~/components/Go.astro';
+import { faqs } from '~/data/faqs';
+import { solutions } from '~/data/solutions';
+import { site, u } from '~/config/site';
+const picks = [['reports', 1], ['disputes', 3], ['mailing', 0], ['deals', 4], ['applications', 3], ['unified', 1], ['portals', 0], ['billing', 1], ['messages', 1], ['affiliates', 0], ['automation', 2], ['ai', 0]] as const;
+const spot = picks.map(([id, i]) => areas.find((a) => a.id === id)!.items[i]);
+const stages = solutions.filter((s) => ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].includes(s.slug))
+  .sort((a, b) => ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].indexOf(a.slug) - ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].indexOf(b.slug));
+const stageText = ['Start with one service and a process you can follow from the first client.', 'Share queues, hand off follow-up and stop building the weekly report by hand.', 'Run several services with separate teams and one view of the client.', 'Set policy across offices, with roles, approvals and a full audit history.'];
+---
+<Base title={`${site.name}: CRM for Credit Repair and Business Funding`} description={site.description}
+  schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
+
+  <section class="hero dark"><div class="wrap">
+    <div><h1>Two industries. <span class="hue">One&nbsp;powerful platform.</span></h1>
+      <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p>
+      <CtaButtons />
+      <p class="small muted">In development. Early access registration is open.</p></div>
+    <Devices />
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="head"><h2>See the work, <span class="hue">not the software</span></h2><p class="lede">{screens.length} screens to explore. Pick any tab.</p></div>
+    <ProductTabs />
+  </div></section>
+
+  <section class="section alt"><div class="wrap split">
+    <div class="split-copy">
+      <h2><Tone text="Two systems, two versions of every client" /></h2>
+      <p class="lede">Offering both services usually means paying for two platforms and keeping them in step by hand.</p>
+      <ul class="pains">
+        <li><strong>Duplicate records.</strong> Someone updates a phone number in one place and not the other.</li>
+        <li><strong>Broken conversations.</strong> Texts sit in one app, emails in another, and nobody has the whole story.</li>
+        <li><strong>Manual work.</strong> Staff copy documents, chase signatures and join reports together.</li>
+        <li><strong>Missed opportunities.</strong> A credit repair client who owns a business never hears that you offer funding.</li>
+      </ul>
+    </div>
+    <TwoSystems />
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="head"><h2>Two complete products, <span class="hue">equal in depth</span></h2><p class="lede">Neither one is an add-on. Use one, or run both together.</p></div>
+    <div class="prod">
+      <article>
+        <h3>Credit Repair CRM</h3><p>Everything you need to manage, automate and scale your credit repair business.</p>
+        <ul class="ticks"><li>Compare three-bureau reports line by line</li><li>Run dispute rounds with evidence attached</li><li>Mail letters and track each response window</li><li>Show clients progress under your brand</li></ul>
+        <Go href="/credit-repair-crm/">Explore Credit Repair CRM</Go><Mock name="disputes" caption="Illustrative preview, sample data." />
+      </article>
+      <article class="fu">
+        <h3>Business Funding CRM</h3><p>Everything you need to manage funding applications, track deals and grow your business funding operations.</p>
+        <ul class="ticks funding"><li>Collect complete applications and documents</li><li>Submit one deal to several providers</li><li>Compare offers in the same terms</li><li>Track commissions and renewal dates</li></ul>
+        <Go href="/business-funding-crm/">Explore Business Funding CRM</Go><Mock name="offers" caption="Illustrative preview, sample data." />
+      </article>
+    </div>
+  </div></section>
+
+  <section class="section alt"><div class="wrap">
+    <div class="head"><h2>Every stage, <span class="hue">from hello to done</span></h2><p class="lede">Each service follows its own path. Your team always knows which step comes next.</p></div>
+    <Tracks />
+  </div></section>
+
+  <section class="section dark"><div class="wrap">
+    <div class="head"><h2>Follow one client <span class="hue">through both services</span></h2><p class="lede">Each service keeps its own team, stages and rules. The client stays one person, with one history.</p></div>
+    <Journey />
+    <p style="margin-top:2rem"><Go href="/unified-crm/">How the unified CRM works</Go></p>
+  </div></section>
+
+  <section class="section"><div class="wrap split flip">
+    <div class="split-copy"><h2><Tone text="AI prepares the work. Your team makes the call." /></h2>
+      <p class="muted">Reading reports, chasing documents and writing the same update for the fifth time today take hours that clients never see. That is the work we want to take off your desk.</p>
+      <table class="data ai"><thead><tr><th scope="col">Assistant prepares</th><th scope="col">Person decides</th></tr></thead><tbody>
+        <tr><td>A draft letter with sources marked</td><td>Whether it is accurate and goes out</td></tr><tr><td>Programs whose criteria seem to fit</td><td>Which ones to discuss with the client</td></tr><tr><td>A summary of a long conversation</td><td>What to promise next</td></tr></tbody></table>
+      <Go href="/ai/">What the AI will and will not do</Go></div>
+    <Mock name="letter" />
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="head"><h2>Letters out the door, <span class="hue">without the post office</span></h2><p class="lede">Built-in mailing is planned through a print and mail partner.</p></div><MailSteps /></div></section>
+
+  <section class="section alt"><div class="wrap"><div class="head"><h2>Feature <span class="hue">highlights</span></h2><p class="lede">A dozen of the {highlightCount} we have planned.</p></div><HighlightCards items={spot} /><p style="text-align:center;margin-top:2rem"><Go href="/features/">See all {highlightCount} highlights</Go></p></div></section>
+
+  <section class="section bright"><div class="wrap">
+    <div class="head"><h2>The tools behind both services</h2><p class="lede">Shared where sharing helps, separate where the work is different.</p></div>
+    <FeatureGrid />
+  </div></section>
+
+  <section class="section alt"><div class="wrap split">
+    <div class="split-copy"><h2><Tone text="Clients can see progress without calling you" /></h2>
+      <p class="muted">A portal in your brand shows where a dispute or application stands, what you still need and how to send it safely.</p>
+      <ul class="ticks"><li>Plain status for every round and application</li><li>Uploads from a phone, straight to the right file</li><li>Agreements signed and stored in one place</li><li>Private messages with your team</li></ul>
+      <Go href="/features/client-portals/">See client portals</Go></div>
+    <Mock name="portals" />
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="bi"><h2><Tone text="One set of numbers for the whole business" /></h2><div><p class="lede">Total revenue, revenue by service, stalled deals, retention and team results come from the same records your staff work in.</p><Go href="/features/analytics-and-reporting/">See analytics and reporting</Go></div></div>
+    <Mock name="analytics" />
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="head"><h2><Tone text="Built for every stage of growth" /></h2></div>
+    <ul class="steps">{stages.map((s, i) => <li><h3>{s.name}</h3><p class="muted">{stageText[i]}</p><Go href={`/solutions/${s.slug}/`}><span class="sr">{s.name}: </span>Learn more</Go></li>)}</ul>
+  </div></section>
+
+  <section class="section alt"><div class="wrap split">
+    <div class="split-copy" style="align-self:start"><h2><Tone text="Replace your disconnected software" /></h2><p class="muted">Count the subscriptions, logins and exports it takes to serve one client. This is where we plan to bring each job together.</p><p class="muted">Some tools are worth keeping. The comparison guide helps you decide which.</p><Go href="/resources/comparisons/">Read the comparison guide</Go></div>
+    <Replace />
+  </div></section>
+
+  <section class="section"><div class="wrap split">
+    <div class="split-copy" style="align-self:start"><h2><Tone text="Questions people ask first" /></h2><p class="muted">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p><Go href="/resources/faq/">All questions</Go></div>
+    <FaqList items={faqs.filter((f) => f.home)} />
+  </div></section>
+
+  <CtaBand title="Everything your business needs." accent="Finally, in one place." text="Look around the platform, book a demonstration or register for early access." />
+</Base>
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0 -25% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; } .hero h1 + .lede { margin-top: 1.4rem; }
+  .hero :global(figcaption) { width: fit-content; background: var(--dark); color: #fff; padding: .3rem .7rem; border-radius: var(--r1); }
+  .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+  .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
+  .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }
+  .prod { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
+  article { box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; display: grid; grid-template-rows: subgrid; grid-row: span 5; gap: 1rem; background: var(--cool) top / 100% 8px no-repeat, var(--ground); border-radius: var(--r3); padding: clamp(1.25rem, 3vw, 2.25rem); } article.fu { background: var(--warm) top / 100% 8px no-repeat, var(--ground); }
+  article h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); } article .preview { margin-top: .75rem; }
+  .ai td { width: 50%; }
+  .bi { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 4rem; align-items: end; margin-bottom: 2.5rem; }
+  @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } article { grid-template-rows: none; grid-row: auto; } }
+</style>

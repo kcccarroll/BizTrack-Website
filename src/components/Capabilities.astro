@@ -1,0 +1,26 @@
+---
+/** Renders groups from the capability registry, with status. */
+import { group, statusLabel } from '~/data/capabilities';
+import { u } from '~/config/site';
+interface Props { ids: string[]; title?: string }
+const { ids, title = 'Planned capabilities' } = Astro.props;
+const list = ids.map(group);
+const used = [...new Set(list.flatMap((g) => g.items.map((i) => i.status)))];
+---
+<section class="section alt" id="capabilities"><div class="wrap">
+  <div class="top"><h2>{title}</h2><ul class="key">{used.map((s) => <li class={`status ${s}`}>{statusLabel[s]}</li>)}</ul></div>
+  {list.map((g) => (
+    <div class="grp"><h3>{g.title}</h3>
+      <ul>{g.items.map((i) => <li class={`status ${i.status}`}>{i.name}{i.status !== 'planned' && <span class="sr">({statusLabel[i.status]})</span>}</li>)}</ul></div>
+  ))}
+  <p class="muted small foot">Plans can change as we build. <a href={u('/resources/product-updates/')}>Full status list</a></p>
+</div></section>
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 2rem; margin-bottom: 2rem; }
+  .key { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .grp { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,3fr); gap: 1rem 2rem; padding: 1.75rem 0; border-top: 1px solid var(--line-2); }
+  .grp ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem,100%), 1fr)); gap: .7rem 1.5rem; }
+  .grp li { font: 500 1rem/1.4 var(--body); color: var(--ink); white-space: normal; align-items: baseline; }
+  .foot { padding-top: 1.25rem; border-top: 1px solid var(--line-2); }
+  @media (max-width: 52rem) { .grp { grid-template-columns: minmax(0,1fr); } }
+</style>

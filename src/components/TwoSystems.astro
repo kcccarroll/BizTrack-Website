@@ -1,0 +1,17 @@
+---
+/** The same client held in two disconnected systems. Mismatches are marked. */
+const rows = [['Name', 'Maria Delgado', 'Delgado, M.'], ['Phone', '(555) 010-0142', '(555) 010-0199'], ['Last contact', 'Dec 19, by text', 'Nov 4, by email'], ['Address', 'Updated in October', 'Old address'], ['Open question', 'None', 'Waiting for ID']] as const;
+---
+<figure class="preview"><div class="tw" role="img" aria-label="The same client in two systems. The phone number, address and last contact do not match, and one system is waiting for an ID the other already has.">
+  <div class="card"><b class="h">Credit repair software</b>{rows.map(([k, a]) => <div><span>{k}</span><strong>{a}</strong></div>)}</div>
+  <div class="card f"><b class="h">Funding software</b>{rows.map(([k, , b]) => <div><span>{k}</span><strong class="x">{b}</strong></div>)}</div>
+</div><figcaption>One client in two systems. Sample data.</figcaption></figure>
+<style>
+  .tw { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+  .card { background: #fff; border: 1px solid var(--line-2); border-top: 6px solid var(--credit); border-radius: var(--r2); padding: 1.1rem 1.25rem .6rem; } .card.f { border-top-color: var(--funding); margin-top: 2.5rem; }
+  .card { align-self: start; } figcaption { margin-top: 1rem; }
+  .h { font: 640 1.05rem var(--display); display: block; margin-bottom: .6rem; }
+  .card div { padding: .55rem 0; border-top: 1px solid var(--line); font-size: .9375rem; line-height: 1.35; } .card span { display: block; font-size: .8125rem; color: var(--ink-2); } strong { font-weight: 600; }
+  .x { background: var(--bad-tint); color: #8a1c15; padding: 0 .3rem; margin-left: -.3rem; border-radius: 3px; box-decoration-break: clone; }
+  @media (max-width: 30rem) { .card { padding-inline: .85rem; } }
+</style>

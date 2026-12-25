@@ -1,0 +1,11 @@
+---
+const rows = [
+  ['Credit report review and disputes', 'Credit repair CRM', 'Credit Repair CRM'], ['Applications, submissions and offers', 'Loan broker CRM or spreadsheets', 'Business Funding CRM'], ['Texting, email and call notes', 'Messaging and phone apps', 'Communications center'],
+  ['Forms and signatures', 'Form builder and e-signature app', 'Forms and electronic signatures'], ['Follow-up and reminders', 'Separate automation tool', 'Workflow automation'], ['Referral partners', 'Affiliate tracker', 'Affiliate management'], ['Client updates and uploads', 'Shared folders and status calls', 'Client portals'], ['Reporting', 'Exports joined by hand', 'Analytics and reporting'],
+];
+---
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tools by job"><table class="data">
+  <thead><tr><th scope="col">The job</th><th scope="col">Often handled by</th><th scope="col">Planned home</th></tr></thead>
+  <tbody>{rows.map(([a, b, c]) => <tr><th scope="row">{a}</th><td class="muted">{b}</td><td><strong>{c}</strong></td></tr>)}</tbody>
+</table></div>
+<style> strong { font-weight: 600; color: var(--credit-deep); } </style>

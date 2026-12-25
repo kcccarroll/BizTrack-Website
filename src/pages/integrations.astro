@@ -1,0 +1,22 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import { integrations } from '~/data/integrations';
+const label = { credit: 'Credit repair', funding: 'Funding', shared: 'Both' } as const;
+---
+<Base title="Integrations" description="Planned integrations by category: credit monitoring, print and mail, funding providers, email, texting, payments, accounting, calendars and API." crumbs={[{ label: 'Integrations', href: '/integrations/' }]}>
+  <PageHero title="What will connect, and what each connection depends on" intro="No integrations are live, and no partnerships have been announced. This is the list we are working toward. Providers will be named here once their connection works."><CtaButtons /></PageHero>
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="list">
+    <div class="hd" aria-hidden="true"><span>Category</span><span>What it will do</span><span>Depends on</span><span>Used by</span></div>
+    {integrations.map((i) => <article><h2>{i.name}</h2><p>{i.does}</p><p class="muted"><span class="m">Depends on: </span>{i.needs}</p><p><span class={`tag ${i.side[0] === 's' ? '' : i.side[0]}`}>{label[i.side]}</span></p></article>)}
+  </div></div></section>
+  <section class="section alt"><div class="wrap split"><div class="split-copy"><h2 class="lg">Need one that is not here?</h2></div><p class="lede">Tell us which systems your company cannot do without. We use those answers to decide what to build first, and we will say so if something is unlikely.</p></div></section>
+  <CtaBand title="Tell us what you use today" text="A two-minute form helps us put integrations in the right order." />
+</Base>
+<style>
+  .hd, article { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1.7fr) minmax(0,1.5fr) 7rem; gap: .35rem 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line-2); align-items: baseline; } article p { margin: 0; }
+  .hd { font-weight: 600; font-size: .9375rem; padding: .7rem 0; border-bottom: 2px solid var(--ink); } .lg { font-size: clamp(1.75rem,3.4vw,2.6rem); } article h2 { font-size: 1.1875rem; letter-spacing: 0; } .m { display: none; } .tag { font-size: .875rem; }
+  @media (max-width: 54rem) { .hd { display: none; } article { grid-template-columns: minmax(0,1fr); } .m { display: inline; } }
+</style>

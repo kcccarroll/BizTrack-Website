@@ -1,0 +1,9 @@
+---
+const rows = [['Maria Delgado', 'Credit repair, round 1 completed', '$129.00', 'Paid', 'c'], ['Joel Whitaker', 'Credit repair, round 1', '$129.00', 'Held: work not complete', 'w'], ['Kapoor Dental PLLC', 'Funding commission', '$4,500.00', 'Due at closing', ''], ['Terrence Boyd', 'Credit repair, round 2 completed', '$129.00', 'Card declined, retry Dec 28', 'b']] as const;
+---
+<div class="top"><span class="t">Invoices</span><span class="fx"><span class="mbtn xn">Billing rules</span><span class="mbtn on">New invoice</span></span></div>
+<div class="rows" style="--c:minmax(0,1.2fr) minmax(0,1.5fr) 5.5rem minmax(0,1.4fr);--cn:minmax(0,1fr) minmax(0,1.2fr)">
+  <div class="h"><span>Client</span><span class="x">For</span><span class="x r">Amount</span><span>Status</span></div>
+  {rows.map(([n, f, a, s, t]) => <div><b>{n}</b><span class="x dim">{f}</span><span class="x r">{a}</span><span><span class={`tag ${t}`} style="white-space:normal">{s}</span></span></div>)}
+</div>
+<div class="pad" style="background:var(--ground-2);border-top:1px solid var(--line)"><b>Rule: charge after service is performed.</b> <span class="dim">Your company sets the rules with its own counsel. Sample amounts only.</span></div>

@@ -1,0 +1,54 @@
+---
+/** Interactive walk-through: one client record as services are added. All steps are in the HTML; script shows one at a time. */
+const steps = [
+  { t: 'Enrolls in credit repair', d: 'Maria owns a catering business. She comes to you about her personal credit, so one service starts.', credit: ['Round 1', 'Agreement signed, report imported'], funding: null, docs: ['ID', 'Credit report'], next: 'Review report with client' },
+  { t: 'Reaches your milestone', d: 'You decided which facts are worth a second look, such as a completed round and a business more than a year old. The system prompts your team to have a conversation.', credit: ['Round 2', 'Two letters mailed'], funding: ['Not started', 'Readiness check suggested'], docs: ['ID', 'Credit report'], next: 'Ask Maria whether she wants to talk about funding' },
+  { t: 'Gives authorization', d: 'She agrees, and signs an authorization that says what may be shared and why. Her ID can be reused. Her credit report stays with credit repair unless she allows otherwise.', credit: ['Round 2', 'Awaiting responses'], funding: ['Authorized', 'ID shared, report not shared'], docs: ['ID, shared', 'Credit report, restricted', 'Authorization'], next: 'Open a funding application' },
+  { t: 'Applies for funding', d: 'A separate application opens with its own team, stages and documents. Nobody typed her details again, and both teams can see she is a shared client.', credit: ['Round 3', 'One item under review'], funding: ['Collecting documents', 'Delgado Catering LLC, term loan'], docs: ['ID, shared', 'Credit report, restricted', 'Authorization', 'Bank statements'], next: 'Request November statement' },
+];
+---
+<div class="j" data-journey>
+  <ol class="tabs">{steps.map((s, i) => (
+    <li><button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-step={i}><b>{s.t}</b></button><p class="d" data-text={i} hidden={i !== 0}>{s.d}</p></li>
+  ))}</ol>
+  <figure class="preview">
+    <div class="mock" aria-live="polite">
+      {steps.map((s, i) => (
+        <div data-panel={i} hidden={i !== 0}>
+          <div class="top"><span class="fx"><span class="av">MD</span><span><span class="t">Maria Delgado</span><br /><span class="dim">Delgado Catering LLC</span></span></span><span class="tag">One client record</span></div>
+          <div class="pad g2 n1">
+            <div class="svc c"><b>Credit repair</b><div class="t">{s.credit[0]}</div><div>{s.credit[1]}</div></div>
+            <div class:list={['svc', s.funding ? 'f' : 'off']}><b>Business funding</b><div class="t">{s.funding ? s.funding[0] : 'Not enrolled'}</div><div>{s.funding ? s.funding[1] : 'No workflow running'}</div></div>
+          </div>
+          <div class="pad g2 n1" style="border-top:1px solid var(--line)">
+            <div><b>Documents</b><ul>{s.docs.map((d) => <li>{d}</li>)}</ul></div>
+            <div><b>Next step</b><div style="margin-top:.4rem">{s.next}</div></div>
+          </div>
+        </div>
+      ))}
+    </div>
+    <figcaption>Illustrative preview of planned software, with a sample client.</figcaption>
+  </figure>
+</div>
+<style>
+  .j { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: clamp(2rem,5vw,4.5rem); align-items: center; }
+  .tabs li { border-top: 1px solid var(--dark-line); } .tabs li:last-child { border-bottom: 1px solid var(--dark-line); }
+  .tabs button { width: 100%; text-align: left; background: none; border: 0; color: var(--on-dark-2); padding: 1.1rem 0; min-height: 3rem; font: 600 1.1875rem/1.3 var(--display); }
+  .tabs button b { font-weight: 600; } .tabs button:hover, .tabs button[aria-pressed='true'] { color: #fff; }
+  .d { color: var(--on-dark-2); padding-bottom: 1.35rem; margin-top: -.35rem; }
+  .mock { font-size: .9rem; min-height: 21rem; } .mock li { margin-top: .4rem; }
+  .svc { border-radius: var(--r2); padding: 1rem; min-height: 7.5rem; } .svc .t { margin: .5rem 0 .2rem; font-size: 1.1rem; }
+  .svc.c { background: var(--credit-tint); } .svc.c b { color: var(--credit-deep); } .svc.f { background: var(--funding-tint); } .svc.f b { color: var(--funding-deep); }
+  .svc.off { border: 1px dashed var(--ink-3); color: var(--ink-2); }
+  @media (max-width: 58rem) { .j { grid-template-columns: minmax(0,1fr); } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-journey]').forEach((root) => {
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-step]');
+      if (!b) return;
+      root.querySelectorAll('[data-step]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      root.querySelectorAll<HTMLElement>('[data-text],[data-panel]').forEach((x) => { x.hidden = (x.dataset.text ?? x.dataset.panel) !== b.dataset.step; });
+    });
+  });
+</script>

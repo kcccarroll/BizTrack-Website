@@ -1,0 +1,59 @@
+---
+/**
+ * <Mock name="deals" /> renders an illustrative product preview.
+ * Previews are exposed to assistive tech as one labelled image. To add one: create it in ./mocks and register it here.
+ */
+import Dashboard from './mocks/Dashboard.astro';
+import File from './mocks/File.astro';
+import Leads from './mocks/Leads.astro';
+import Reports from './mocks/Reports.astro';
+import Disputes from './mocks/Disputes.astro';
+import Letter from './mocks/Letter.astro';
+import Mailing from './mocks/Mailing.astro';
+import Application from './mocks/Application.astro';
+import Deals from './mocks/Deals.astro';
+import Offers from './mocks/Offers.astro';
+import Matching from './mocks/Matching.astro';
+import Workflow from './mocks/Workflow.astro';
+import Inbox from './mocks/Inbox.astro';
+import Portals from './mocks/Portals.astro';
+import Affiliates from './mocks/Affiliates.astro';
+import Billing from './mocks/Billing.astro';
+import Analytics from './mocks/Analytics.astro';
+import Team from './mocks/Team.astro';
+import Audit from './mocks/Audit.astro';
+import Forms from './mocks/Forms.astro';
+import Assistant from './mocks/Assistant.astro';
+import type { MockName } from '~/data/types';
+
+const registry: Record<MockName, [any, string]> = {
+  dashboard: [Dashboard, 'Dashboard showing client totals, a work queue with credit repair and funding status side by side for each client, and revenue by service.'],
+  file: [File, 'A client file with a stage tracker, a score dial for each bureau, a document checklist and next steps across both services.'],
+  leads: [Leads, 'Lead list with source, service interest, score and owner, and an explanation of one lead’s score.'],
+  reports: [Reports, 'One account compared across Equifax, Experian and TransUnion, with differences highlighted for review.'],
+  disputes: [Disputes, 'A dispute round listing each item, recipient, evidence, status and days elapsed.'],
+  letter: [Letter, 'A drafted dispute letter beside a checklist that ends with reviewer approval.'],
+  mailing: [Mailing, 'Mailing list with service type, delivery status and date for each letter.'],
+  application: [Application, 'A business funding application with owners, use of funds and a document checklist.'],
+  deals: [Deals, 'Funding deals on a board with columns for collecting documents, submitted, offers in and funded.'],
+  offers: [Offers, 'Two funding offers compared by amount, term, payment schedule, guarantee and expiry.'],
+  matching: [Matching, 'Funding programs checked against documented criteria, showing which items are on file and which are missing.'],
+  workflow: [Workflow, 'An automation with a trigger, a wait, a condition and two branches of actions.'],
+  inbox: [Inbox, 'Shared inbox with text, portal, email and call threads, and a suggested next step in one conversation.'],
+  portals: [Portals, 'Two client portal screens: one for a credit file and one for a funding application.'],
+  affiliates: [Affiliates, 'Referral partners with leads, clients, commission rule and amount owed.'],
+  billing: [Billing, 'Invoices with status, including one held because the work is not complete.'],
+  analytics: [Analytics, 'Business overview with revenue by service over six months and a lead to client funnel.'],
+  team: [Team, 'Permission table comparing four staff roles.'],
+  audit: [Audit, 'Audit history listing time, person, action and record.'],
+  forms: [Forms, 'Intake form builder with a service question and a signed agreement.'],
+  assistant: [Assistant, 'A question about quiet funding deals answered with a short list and suggested steps.'],
+};
+interface Props { name: MockName; caption?: string }
+const { name, caption = 'Illustrative preview of planned software, with sample data.' } = Astro.props;
+const [Component, label] = registry[name];
+---
+<figure class="preview">
+  <div class="mock" role="img" aria-label={`Illustrative preview. ${label}`}><Component /></div>
+  <figcaption>{caption}</figcaption>
+</figure>

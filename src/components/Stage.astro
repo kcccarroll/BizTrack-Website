@@ -1,0 +1,11 @@
+---
+/** A spectrum field behind a preview: cool half for credit repair, warm half for funding, the full rainbow for the platform. */
+interface Props { side?: 'both' | 'credit' | 'funding' }
+const { side = 'both' } = Astro.props;
+---
+<div class={`stage ${side}`}><div class="wrap"><slot /></div></div>
+<style>
+  .stage { padding-block: clamp(1.5rem, 4.5vw, 4rem); background: var(--rainbow); }
+  .stage.credit { background: var(--cool); } .stage.funding { background: var(--warm); }
+  .stage :global(figcaption) { width: fit-content; background: var(--ground); color: var(--ink); padding: .3rem .7rem; border-radius: var(--r1); }
+</style>

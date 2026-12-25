@@ -1,0 +1,10 @@
+---
+const roles = ['Owner', 'Dispute specialist', 'Funding broker', 'Front desk'];
+const rows = [['View full credit reports', 1, 1, 0, 0], ['Approve dispute letters', 1, 1, 0, 0], ['Submit to providers', 1, 0, 1, 0], ['View commissions', 1, 0, 'Own', 0], ['Message clients', 1, 1, 1, 1], ['Export client data', 1, 0, 0, 0]] as const;
+---
+<div class="top"><span class="t">Roles and permissions</span><span class="mbtn on">Add role</span></div>
+<div class="rows" style="--c:minmax(0,1.7fr) repeat(4,minmax(0,1fr))">
+  <div class="h"><span>Permission</span>{roles.map((r) => <span>{r}</span>)}</div>
+  {rows.map(([p, ...v]) => <div><b>{p}</b>{v.map((x) => <span class={x ? 'yes' : 'dim'}>{x === 1 ? 'Yes' : x === 0 ? 'No' : x}</span>)}</div>)}
+</div>
+<style>.yes { font-weight: 640; color: var(--credit-deep); }</style>

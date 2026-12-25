@@ -1,0 +1,12 @@
+---
+import { u } from '~/config/site';
+interface Props { items: { label: string; href: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb"><ol>
+  {items.map((c, i) => <li>{i < items.length - 1 ? <a href={u(c.href)}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>)}
+</ol></nav>
+<style>
+  ol { display: flex; flex-wrap: wrap; font-size: .9375rem; margin-bottom: 1.25rem; }
+  li + li::before { content: '/'; margin-inline: .6rem; opacity: .7; }
+</style>

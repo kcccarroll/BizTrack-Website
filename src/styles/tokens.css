@@ -1,0 +1,49 @@
+/* Design tokens. Rebrand by editing this file: nothing else hardcodes a colour or font. */
+:root {
+  /* Service colours. The pair is checked for colour-blind separation; re-check if you change it. */
+  --credit: #1f6bff;
+  --credit-deep: #0b47c9;   /* text on white, fields behind white text */
+  --credit-tint: #e3edff;
+  --funding: #ff2f74;
+  --funding-deep: #b80f4c;
+  --funding-tint: #ffe6ef;
+
+  /* The spectrum. Cool half is credit repair, warm half is funding, the whole is the platform. */
+  --cool: linear-gradient(100deg, #00e0c6, #00bdff 28%, #2f7bff 58%, #8a4dff);
+  --warm: linear-gradient(100deg, #f531c4, #ff3d7f 30%, #ff6a3d 62%, #ffc61a);
+  --rainbow: linear-gradient(100deg, #00e0c6, #00bdff 14%, #2f7bff 29%, #8a4dff 44%, #f531c4 60%, #ff3d5e 74%, #ff8a1f 87%, #ffd21a);
+  /* Button: white text stays above 4.5:1. Text: large headlines only, above 3:1 on white. */
+  --rainbow-button: linear-gradient(100deg, #1a5cff, #8a2bff 34%, #d1009a 68%, #e60039);
+  --rainbow-text: linear-gradient(100deg, #0a84ff, #8f3dff 34%, #f0179f 66%, #ff3b3b);
+  --rainbow-on-dark: linear-gradient(100deg, #3dd6ff, #a98bff 34%, #ff6fd0 66%, #ffb52e);
+  --h1: #0099c2; --h2: #1f6bff; --h3: #7a3dff; --h4: #b52bf0; --h5: #f0179f; --h6: #ff2f4f; --h7: #e87400; --h8: #00a07a;
+
+  --ink: #14162b;
+  --ink-2: #4d5068;
+  --ink-3: #666a83;
+  --line: #e0e2ec;
+  --line-2: #c7cad9;
+  --ground: #ffffff;
+  --ground-2: #f5f6fb;
+  --dark: #14152c;
+  --dark-2: #26284a;
+  --dark-line: #3a3d63;
+  --on-dark: #f5f6ff;
+  --on-dark-2: #b6b9d6;
+
+  --warn: #8a5a00;
+  --warn-tint: #fdf1d3;
+  --bad: #b3261e;
+  --bad-tint: #fbe6e4;
+
+  --display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2rem; --s6: 3rem; --s7: 4.5rem;
+  --section: clamp(3.75rem, 7.5vw, 6.25rem);
+  --wrap: 76rem;
+  --gutter: clamp(1.125rem, 4vw, 2.5rem);
+  --r1: 4px; --r2: 10px; --r3: 20px;
+  --shadow: 0 1px 2px rgb(20 22 43 / .06), 0 18px 48px -18px rgb(20 22 43 / .28);
+  --header: 4.25rem;
+}

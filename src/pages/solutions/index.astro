@@ -1,0 +1,12 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import Icon from '~/components/Icon.astro';
+import { solutions } from '~/data/solutions';
+import { u } from '~/config/site';
+---
+<Base title="Solutions by Business Type" description="How the platform is planned to serve credit repair companies, funding brokers, multi-service firms, startups, growing teams and enterprises." crumbs={[{ label: 'Solutions', href: '/solutions/' }]}>
+  <PageHero title="Find the setup closest to yours" intro="The same platform looks different to a new business owner and a company with six offices. Start with the one that sounds like you." />
+  <section class="section" style="padding-top:0"><div class="wrap linklist">{solutions.map((s) => <a href={u(`/solutions/${s.slug}/`)}><strong>{s.name}</strong><span class="muted">{s.h1}</span><Icon name="arrow" size={20} /></a>)}</div></section><CtaBand />
+</Base>

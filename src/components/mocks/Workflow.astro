@@ -1,0 +1,18 @@
+<div class="top"><span class="fx"><span class="t">Funding document follow-up</span><span class="tag">Template</span></span><span class="fx"><span class="mbtn">Test run</span><span class="mbtn on">Publish</span></span></div>
+<div class="flow">
+  <div class="n"><small>When</small><b>Application is started</b></div>
+  <div class="n"><small>Wait</small><b>2 business days</b></div>
+  <div class="n q"><small>If</small><b>Any required document is missing</b></div>
+  <div class="fork">
+    <div><span class="tag f">Yes</span><div class="n"><small>Send</small><b>Text and email listing what is missing</b></div><div class="n"><small>Then</small><b>Create a call task for the deal owner</b></div></div>
+    <div><span class="tag c">No</span><div class="n"><small>Set</small><b>Stage to Ready for review</b></div><div class="n"><small>Notify</small><b>Submissions team</b></div></div>
+  </div>
+</div>
+<style>
+  .flow { padding: 1.5rem 1rem; background: radial-gradient(var(--line-2) 1px, transparent 1px) 0 0/18px 18px; display: grid; justify-items: center; }
+  .n { background: #fff; border: 1px solid var(--line-2); border-radius: var(--r2); padding: .6rem .85rem; width: min(17rem, 100%); position: relative; }
+  .n small { display: block; color: var(--ink-2); font-size: .75rem; } .q { border-color: var(--ink); }
+  .n + .n, .fork { margin-top: 1.4rem; } .n + .n::before, .fork::before { content: ''; position: absolute; left: 50%; bottom: 100%; height: 1.45rem; width: 2px; background: var(--ink-3); }
+  .fork { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0,17rem)); gap: .9rem; border-top: 2px solid var(--ink-3); padding-top: .8rem; }
+  .fork .tag + .n { margin-top: .5rem; }
+</style>

@@ -1,0 +1,17 @@
+---
+import Tone from '~/components/Tone.astro';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import CtaBand from '~/components/CtaBand.astro';
+const crumbs = [{ label: 'Resources', href: '/resources/' }, { label: 'Migration assistance', href: '/resources/migration/' }];
+const data = [['Clients and businesses', 'Usually a spreadsheet export', 'Merge duplicates first, especially people in both systems'], ['Notes and activity', 'Varies a great deal', 'Ask whether dates and authors are included'], ['Documents', 'Often one client at a time', 'Decide what you must keep, and for how long'], ['Credit reports', 'May be limited by the provider’s terms', 'Check your monitoring agreement before moving files'], ['Dispute history', 'Letters as PDF, statuses as a list', 'Finish open rounds in the old system where you can'], ['Funding deals', 'Spreadsheet export', 'Bring active deals, archive the rest'], ['Consent records', 'Frequently missed', 'Export opt-ins and opt-outs with their dates']];
+---
+<Base title="Migration Assistance" description="How to prepare a move from another credit repair or funding CRM: what to export, what to clean up and how to switch without losing work." crumbs={crumbs}>
+  <PageHero title="Plan the move before you make it" intro="Moving systems is mostly preparation. You can do much of it now, whichever platform you choose in the end." crumbs={crumbs}><PlannedNote /></PageHero>
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="head"><h2><Tone text="What to gather" /></h2></div><div class="table-scroll" tabindex="0" role="region" aria-label="Data to gather"><table class="data w"><thead><tr><th scope="col">Records</th><th scope="col">How they usually come out</th><th scope="col">Before you export</th></tr></thead><tbody>{data.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td class="muted">{c}</td></tr>)}</tbody></table></div></div></section>
+  <section class="section alt"><div class="wrap"><div class="head"><h2><Tone text="How we expect to help" /></h2><p class="lede">This is the process we are planning. Timing will depend on your data and on what your current provider allows.</p></div><ol class="steps"><li><h3>Review</h3><p class="muted">Look at a sample export together and agree what moves.</p></li><li><h3>Map</h3><p class="muted">Match your fields, statuses and staff to the new record.</p></li><li><h3>Test</h3><p class="muted">Import a small set and have your team check it.</p></li><li><h3>Switch</h3><p class="muted">Move the rest at a quiet moment, with the old system kept read-only.</p></li></ol></div></section>
+  <section class="section"><div class="wrap"><div class="note"><h2 style="font-size:1.5rem">Please do not send us client data yet</h2><div><p>We cannot accept exports before launch. When migration opens, we will give you a secure way to transfer files. Never send credit reports or bank statements by email, to us or anyone else.</p></div></div></div></section>
+  <CtaBand title="Tell us which system you are leaving" text="It helps us decide which imports to build first." />
+</Base>
+<style>.w { min-width: 40rem; }</style>

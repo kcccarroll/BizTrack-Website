@@ -1,0 +1,31 @@
+---
+const c = [31, 34, 33, 38, 41, 46], f = [22, 26, 31, 29, 37, 38];
+const X = (i: number) => 34 + i * 86, Y = (v: number) => 150 - v * 2.7;
+const line = (d: number[]) => d.map((v, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(v)}`).join('');
+const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const funnel = [['Leads', 420, 100], ['Qualified', 236, 56], ['Enrolled or applied', 131, 31], ['Active', 98, 23]] as const;
+---
+<div class="top"><span class="t">Business overview</span><span class="fx"><span class="mbtn">Last 6 months</span><span class="mbtn xn">Export</span></span></div>
+<div class="pad g4" style="border-bottom:1px solid var(--line)">
+  <div><div class="dim">Revenue</div><div class="big">$406k</div></div><div><div class="dim">Clients retained</div><div class="big">88%</div></div>
+  <div><div class="dim">Median days to submit</div><div class="big">6.5</div></div><div><div class="dim">Clients using both</div><div class="big">74</div></div>
+</div>
+<div class="an">
+  <div class="pad"><b>Revenue by service</b> <span class="dim">$ thousands a month</span>
+    <svg viewBox="0 0 572 176" class="ch">
+      {[0, 20, 40].map((v) => <><line x1="28" x2="470" y1={Y(v)} y2={Y(v)} stroke="var(--line)" /><text x="0" y={Y(v) + 4}>{v}</text></>)}
+      <path d={line(c)} stroke="var(--credit)" stroke-width="2" fill="none" /><path d={line(f)} stroke="var(--funding)" stroke-width="2" fill="none" />
+      <circle cx={X(5)} cy={Y(46)} r="4.5" fill="var(--credit)" stroke="#fff" stroke-width="2" /><circle cx={X(5)} cy={Y(38)} r="4.5" fill="var(--funding)" stroke="#fff" stroke-width="2" />
+      <text x="476" y={Y(46) + 4}>Credit 46</text><text x="476" y={Y(38) + 4}>Funding 38</text>
+      {months.map((m, i) => <text x={X(i)} y="172" text-anchor="middle">{m}</text>)}
+    </svg>
+  </div>
+  <div class="pad fn"><b>Lead to active client</b>
+    {funnel.map(([n, v, w]) => <div><div class="sb"><span>{n}</span><b>{v}</b></div><div class="meter" style="margin-top:3px"><i style={`width:${w}%;background:var(--ink-3)`}></i></div></div>)}
+  </div>
+</div>
+<style>
+  .an { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); } .fn { border-left: 1px solid var(--line); } .fn > div { margin-top: .7rem; }
+  .ch { width: 100%; margin-top: .8rem; } .ch text { font: 500 12px var(--body); fill: var(--ink-2); }
+  @container (max-width: 40rem) { .an { grid-template-columns: minmax(0,1fr); } .fn { border: 0; border-top: 1px solid var(--line); } .ch text { font-size: 15px; } }
+</style>

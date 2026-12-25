@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+import { u } from '~/config/site';
+interface Props { href: string }
+---
+<a class="go" href={u(Astro.props.href)}><slot /><Icon name="arrow" size={18} /></a>

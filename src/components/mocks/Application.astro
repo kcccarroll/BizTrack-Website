@@ -1,0 +1,17 @@
+---
+const docs = [['Business bank statements', '3 of 4 months', 'w'], ['Government ID', 'Received', 'c'], ['Formation documents', 'Received', 'c'], ['Voided check', 'Requested Dec 20', '']] as const;
+---
+<div class="top"><span><span class="t">Boyd Freight Inc.</span><br /><span class="dim">Equipment financing, $85,000 requested</span></span><span class="tag f">78% complete</span></div>
+<div class="pad g2 n1">
+  <div class="stack">
+    <div class="box"><div class="dim">Owners</div><b>Terrence Boyd, 60%</b><br /><b>Lila Boyd, 40%</b></div>
+    <div class="box"><div class="dim">Use of funds</div><b>Two refrigerated trailers</b></div>
+    <div class="box"><div class="dim">Time in business</div><b>4 years, 2 months</b></div>
+  </div>
+  <div class="box stack">
+    <b>Documents</b>
+    {docs.map(([n, s, t]) => <div class="sb"><span>{n}</span><span class={`tag ${t}`}>{s}</span></div>)}
+    <div class="meter f"><i style="width:78%"></i></div>
+    <div class="dim">Next reminder goes out Dec 27 by text and email.</div>
+  </div>
+</div>

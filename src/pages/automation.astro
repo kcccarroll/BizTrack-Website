@@ -1,0 +1,29 @@
+---
+import HighlightCards from '~/components/HighlightCards.astro';
+import { areas } from '~/data/highlights';
+import Tone from '~/components/Tone.astro';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import Mock from '~/components/Mock.astro';
+import Stage from '~/components/Stage.astro';
+import Capabilities from '~/components/Capabilities.astro';
+const crumbs = [{ label: 'Platform', href: '/platform/' }, { label: 'Workflow automation', href: '/automation/' }];
+const recipes = {
+  credit: [['Agreement signed', 'start the waiting period, then open onboarding tasks'], ['Letters delivered', 'set the response window and update the portal'], ['Response window ends', 'create a review task and draft a client update'], ['Card declined', 'send a message and pause the next charge']],
+  funding: [['Application started', 'request documents and remind until complete'], ['File complete', 'move the stage and notify submissions'], ['Offer expires in 3 days', 'create a call task for the deal owner'], ['Deal funded', 'record commission and schedule a renewal check']],
+};
+---
+<Base title="Workflow Automation" description="Planned visual workflow automation for credit repair and funding: triggers, conditions, messages, tasks, webhooks, templates and run history." crumbs={crumbs}>
+  <PageHero title="Let the routine steps take care of themselves" intro="Reminders, assignments, status changes and follow-up can run on rules you write. Build them visually, test them on a sample client and see exactly what ran." crumbs={crumbs}><CtaButtons /><PlannedNote /></PageHero>
+  <Stage><div class="nw"><Mock name="workflow" /></div></Stage>
+  <section class="section"><div class="wrap"><div class="head"><h2><Tone text="Workflows for the way each service runs" /></h2><p class="lede">Templates give you a start. Change the timing, wording and conditions to suit your company.</p></div>
+    <div class="duo">{(['credit', 'funding'] as const).map((k) => <div class={k[0]}><h3>{k === 'credit' ? 'Credit repair' : 'Business funding'}</h3><ul>{recipes[k].map(([w, t]) => <li><strong>{w}:</strong> {t}</li>)}</ul></div>)}</div></div></section>
+  <section class="section alt"><div class="wrap"><div class="head"><h2><Tone text="Four parts to every workflow" /></h2></div><ol class="steps"><li><h3>Trigger</h3><p class="muted">Something happens: a form arrives, a status changes, a date passes.</p></li><li><h3>Condition</h3><p class="muted">Check the service, the client, the document or the amount.</p></li><li><h3>Action</h3><p class="muted">Send, assign, update, create a task or call another system.</p></li><li><h3>Exit</h3><p class="muted">Stop when the client replies, opts out or finishes the step.</p></li></ol></div></section>
+  <section class="section"><div class="wrap split"><div class="split-copy"><h2><Tone text="When something fails, someone knows" /></h2><p class="muted">An automation that stops quietly is worse than none. Each run is planned to keep a step-by-step history, retry what can be retried and alert a person about the rest.</p><ul class="ticks"><li>Test mode that sends nothing</li><li>History by workflow and by client</li><li>Opt-outs and quiet hours respected</li><li>Approval steps for anything consequential</li></ul></div><Mock name="audit" /></div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2><Tone text="What you can build" /></h2></div><HighlightCards items={areas.find((a) => a.id === 'automation')!.items} /></div></section>
+  <Capabilities ids={['automation']} /><CtaBand />
+</Base>
+<style>.nw { max-width: 52rem; margin-inline: auto; } .duo ul { margin-top: 1rem; } .duo li { padding: .8rem 0; border-top: 1px solid rgb(20 22 43 / .15); } .duo strong { font-weight: 640; }</style>

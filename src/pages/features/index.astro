@@ -1,0 +1,25 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import JumpTabs from '~/components/JumpTabs.astro';
+import HighlightCards from '~/components/HighlightCards.astro';
+import Mock from '~/components/Mock.astro';
+import Go from '~/components/Go.astro';
+import Tone from '~/components/Tone.astro';
+import { areas, highlightCount } from '~/data/highlights';
+---
+<Base title="All Features" description={`Browse ${highlightCount} planned feature highlights in ${areas.length} areas: leads, credit reports, disputes, mailing, funding deals, portals, billing, automation and more.`} crumbs={[{ label: 'Features', href: '/features/' }]}>
+  <PageHero title={`${highlightCount} feature highlights, all in one platform`} intro="Credit repair, business funding and everything that runs behind them. Jump to an area, or keep scrolling."><CtaButtons /><PlannedNote /></PageHero>
+  <JumpTabs label="Feature areas" items={areas.map((a) => ({ id: `area-${a.id}`, name: a.name }))} />
+  {areas.map((a, i) => (
+    <section class:list={['ar', { alt: i % 2 }]} id={`area-${a.id}`}><div class="wrap">
+      <div class:list={['split', { flip: i % 2 }]}><div class="split-copy"><h2><Tone text={a.name} words={1} /></h2><p class="lede">{a.line}</p><Go href={a.href}><span class="sr">{a.name}: </span>Full details</Go></div><Mock name={a.mock} /></div>
+      <div class="cards"><HighlightCards items={a.items} /></div>
+    </div></section>
+  ))}
+  <CtaBand title="Ready to see it" accent="for yourself?" />
+</Base>
+<style>.ar { padding-block: clamp(3.5rem,6vw,5.5rem); scroll-margin-top: 13rem; } .cards { margin-top: clamp(2rem,4vw,3.5rem); } h2 { font-size: clamp(2rem,4vw,3rem); } @media (max-width: 66rem) { .ar { scroll-margin-top: 10.5rem; } }</style>

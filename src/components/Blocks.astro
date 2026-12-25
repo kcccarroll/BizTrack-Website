@@ -1,0 +1,28 @@
+---
+import Tone from '~/components/Tone.astro';
+/** Renders the content blocks used by feature pages. Consecutive splits alternate sides. */
+import type { Block } from '~/data/types';
+import Mock from './Mock.astro';
+import ThemeDemo from './ThemeDemo.astro';
+interface Props { blocks: Block[] }
+let n = 0;
+const list = Astro.props.blocks.map((b) => ({ b, flip: b.type === 'split' ? n++ % 2 === 0 : false }));
+---
+{list.map(({ b, flip }) => (
+  <section class:list={['section', 'tone' in b && b.tone]}>
+    <div class="wrap">
+      {b.type === 'split' && (
+        <div class:list={['split', { flip }]}>
+          <div class="split-copy"><h2><Tone text={b.h} /></h2>{b.p.map((t) => <p class="muted">{t}</p>)}{b.points && <ul class="ticks">{b.points.map((t) => <li>{t}</li>)}</ul>}</div>
+          <Mock name={b.mock} />
+        </div>
+      )}
+      {b.type === 'duo' && (<><div class="head"><h2><Tone text={b.h} /></h2></div><div class="duo">
+        {(['credit', 'funding'] as const).map((k) => <div class={k[0]}><h3>{b[k][0]}</h3><p>{b[k][1]}</p></div>)}</div></>)}
+      {b.type === 'steps' && (<><div class="head"><h2><Tone text={b.h} /></h2>{b.intro && <p class="lede">{b.intro}</p>}</div>
+        <ol class="steps">{b.steps.map(([t, d]) => <li><h3>{t}</h3><p class="muted">{d}</p></li>)}</ol></>)}
+      {b.type === 'note' && (<div class="note"><h2 style="font-size:1.5rem">{b.h}</h2><div>{b.p.map((t) => <p>{t}</p>)}</div></div>)}
+      {b.type === 'theme' && <ThemeDemo h={b.h} p={b.p} />}
+    </div>
+  </section>
+))}

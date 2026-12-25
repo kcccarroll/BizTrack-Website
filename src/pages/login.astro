@@ -1,0 +1,14 @@
+---
+import Base from '~/layouts/Base.astro';
+import { site, u } from '~/config/site';
+/** The app is a separate property. This page only points to it: never collect credentials here. */
+---
+<Base title="Log In" description="Sign-in for customers will open with early access." noindex>
+  <section class="section"><div class="wrap in">
+    {site.appUrl ? (<><h1>Log in</h1><p class="lede">You will continue to the {site.name} application.</p><a class="btn" href={site.appUrl}>Continue to log in</a></>)
+    : (<><h1>Sign-in is not open yet</h1><p class="lede">There are no customer accounts while the platform is in development. Join the early access list and we will send an invitation when yours is ready.</p>
+      <div class="btns"><a class="btn" href={u('/get-started/')}>Join early access</a><a class="btn quiet" href={u('/')}>Back to home</a></div>
+      <p class="muted">Trying to reach your credit repair or funding company’s portal? Use the link that company sent you.</p></>)}
+  </div></section>
+</Base>
+<style>.in > * + * { margin-top: 1.5rem; } .in { min-height: 45vh; }</style>

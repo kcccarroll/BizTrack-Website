@@ -1,0 +1,14 @@
+---
+const rows = [
+  ['Balance reported incorrectly', 'TransUnion', 'Statement, Nov', 'Awaiting response', '', 'Day 12'],
+  ['Payment date missing', 'Experian', 'Bank record', 'Awaiting response', '', 'Day 12'],
+  ['Account not recognized', 'Equifax', 'None attached', 'Needs evidence', 'w', 'Draft'],
+  ['Duplicate collection', 'Furnisher', 'Two reports', 'Ready for approval', 'c', 'Draft'],
+] as const;
+---
+<div class="top"><span><span class="t">Maria Delgado, round 2</span><br /><span class="dim">4 items, 2 mailed Dec 13</span></span><span class="fx"><span class="mbtn xn">Round history</span><span class="mbtn on">Review drafts</span></span></div>
+<div class="rows" style="--c:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr) 3.5rem;--cn:minmax(0,1.3fr) minmax(0,1.1fr)">
+  <div class="h"><span>Item and reason</span><span class="x">Sent to</span><span class="x">Evidence</span><span>Status</span><span class="x r">Timer</span></div>
+  {rows.map(([r, b, e, s, t, d]) => <div><b>{r}</b><span class="x">{b}</span><span class="x dim">{e}</span><span><span class={`tag ${t}`}>{s}</span></span><span class="x r">{d}</span></div>)}
+</div>
+<div class="pad" style="border-top:1px solid var(--line)"><div class="sb"><b>Investigation window</b><span class="dim">Day 12 of 30</span></div><div class="meter" style="margin-top:.5rem"><i style="width:40%"></i></div></div>

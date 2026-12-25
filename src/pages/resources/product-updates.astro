@@ -1,0 +1,21 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import { groups, statusLabel, type Status } from '~/data/capabilities';
+const crumbs = [{ label: 'Resources', href: '/resources/' }, { label: 'Product updates', href: '/resources/product-updates/' }];
+const all = groups.flatMap((g) => g.items);
+const order: Status[] = ['operational', 'in-development', 'planned', 'partner'];
+const means: Record<Status, string> = { operational: 'Live for customers today.', 'in-development': 'Being built now.', planned: 'On the roadmap. Scope and order can change.', partner: 'On the roadmap, and needs a third-party agreement, approval or service.' };
+const sides = [['credit', 'Credit repair'], ['funding', 'Business funding'], ['shared', 'Shared by both']] as const;
+---
+<Base title="Product Updates and Status" description="The status of every capability described on this site: available, in development, planned or dependent on a partner." crumbs={crumbs}>
+  <PageHero title="What exists, what is planned" intro="Every capability named on this site is listed here with its status. There are no releases to report yet. When there are, they will appear on this page with a date." crumbs={crumbs} />
+  <section class="section" style="padding-top:0"><div class="wrap"><dl>{order.map((s) => <div><dt class={`status ${s}`}>{statusLabel[s]}</dt><dd><strong>{all.filter((i) => i.status === s).length}</strong><span>{means[s]}</span></dd></div>)}</dl></div></section>
+  {sides.map(([k, t], n) => <section class:list={['section', { alt: n % 2 === 0 }]}><div class="wrap"><h2>{t}</h2><div class="gs">{groups.filter((g) => g.side === k).map((g) => <div><h3>{g.title}</h3><ul>{g.items.map((i) => <li class={`status ${i.status}`}>{i.name}{i.status !== 'planned' && <span class="sr">({statusLabel[i.status]})</span>}</li>)}</ul></div>)}</div></div></section>)}
+  <CtaBand />
+</Base>
+<style>
+  dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(13rem,1fr)); gap: 1.5rem; } dl > div { border-top: 2px solid var(--ink); padding-top: 1rem; } dt { font-size: 1rem; color: var(--ink); } dd { margin: .5rem 0 0; } dd strong { display: block; font: 640 2.25rem/1.2 var(--display); } dd span { color: var(--ink-2); }
+  .gs { columns: 3 17rem; column-gap: 2.5rem; margin-top: 2rem; } .gs > div { break-inside: avoid; padding-bottom: 2.25rem; } .gs ul { margin-top: .8rem; } .gs li { display: flex; white-space: normal; align-items: baseline; font: 400 1rem/1.4 var(--body); color: var(--ink); padding: .2rem 0; }
+</style>

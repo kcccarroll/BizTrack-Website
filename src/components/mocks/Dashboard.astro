@@ -1,0 +1,61 @@
+---
+const months = [['Jul', 31, 22], ['Aug', 34, 26], ['Sep', 33, 31], ['Oct', 38, 29], ['Nov', 41, 37], ['Dec', 46, 38]] as const;
+const queue = [
+  ['MD', 'Maria Delgado', 'Delgado Catering LLC', ['c', 'Round 2 letters need review'], ['f', 'Not started'], 'Today'],
+  ['TB', 'Terrence Boyd', 'Boyd Freight Inc.', ['c', 'Bureau response received'], ['f', 'Bank statements missing'], 'Today'],
+  ['AK', 'Anita Kapoor', 'Kapoor Dental PLLC', ['', 'Not enrolled'], ['f', '2 offers to compare'], 'Tomorrow'],
+  ['JW', 'Joel Whitaker', 'No business on file', ['c', 'Onboarding, agreement signed'], ['', 'Not enrolled'], 'Dec 30'],
+  ['SR', 'Sofia Reyes', 'Reyes Landscaping', ['c', 'Report import due'], ['f', 'Submitted to 3 providers'], 'Dec 30'],
+  ['PR', 'Priya Raman', 'Raman Studio LLC', ['c', 'Consultation booked'], ['f', 'Application started'], 'Dec 31'],
+] as const;
+---
+<div class="app">
+  <div class="side">
+    <div class="ws">Northside Financial</div>
+    <span class="cur">Today</span><span>Clients</span><span>Inbox</span><span>Tasks</span>
+    <span class="lab">Credit repair</span><span>Reports</span><span>Disputes</span><span>Mailing</span>
+    <span class="lab">Business funding</span><span>Applications</span><span>Deals</span><span>Providers</span>
+    <span class="lab">Business</span><span>Automations</span><span>Affiliates</span><span>Reporting</span>
+  </div>
+  <div>
+    <div class="top"><span class="t">Today</span><span class="fx"><span class="mbtn xn">All services</span><span class="mbtn on">New client</span></span></div>
+    <div class="pad g4">
+      <div><div class="dim">Active clients</div><div class="big">312</div><div class="dim">74 use both services</div></div>
+      <div><div class="dim">Letters to review</div><div class="big">18</div><div class="dim">6 due today</div></div>
+      <div><div class="dim">Open funding deals</div><div class="big">41</div><div class="dim">9 with offers</div></div>
+      <div><div class="dim">Missing documents</div><div class="big">13</div><div class="dim">Across 8 clients</div></div>
+    </div>
+    <div class="cols">
+      <div class="q">
+        <div class="pad sb" style="padding-block:.7rem"><b>Work queue</b><span class="dim">Sorted by due date</span></div>
+        <div class="rows" style="--c:minmax(0,1.25fr) minmax(0,1.2fr) minmax(0,1.2fr) 4.2rem;--cn:minmax(0,1fr) minmax(0,1.1fr)">
+          <div class="h"><span>Client</span><span>Credit repair<span class="nar" style="margin:0">and funding</span></span><span class="x">Business funding</span><span class="x r">Due</span></div>
+          {queue.map(([i, n, b, c, f, d]) => (
+            <div><span class="fx"><span class="av">{i}</span><span><b>{n}</b><br /><span class="dim">{b}</span></span></span>
+              <span><span class={`tag ${c[0]}`} style="white-space:normal">{c[1]}</span><span class="nar"><span class={`tag ${f[0]}`} style="white-space:normal">{f[1]}</span></span></span><span class="x"><span class={`tag ${f[0]}`} style="white-space:normal">{f[1]}</span></span><span class="x r">{d}</span></div>
+          ))}
+        </div>
+      </div>
+      <div class="rev pad">
+        <b>Revenue by service</b><div class="dim">Last six months, $ thousands</div>
+        <div class="bars">
+          {months.map(([m, c, f]) => (
+            <div class="col"><span class="v">{c + f}</span><i class="f" style={`height:${f * 1.25}px`}></i><i class="c" style={`height:${c * 1.25}px`}></i><span class="dim">{m}</span></div>
+          ))}
+        </div>
+        <div class="fx dim" style="gap:1rem;margin-top:.6rem"><span class="fx"><i class="key c"></i>Credit repair</span><span class="fx"><i class="key f"></i>Funding</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .nar { display: none; margin-top: 4px; } @container (max-width: 34rem) { .nar { display: block; } }
+  .cols { display: grid; grid-template-columns: minmax(0,1fr) 15rem; border-top: 1px solid var(--line); }
+  .q { border-right: 1px solid var(--line); } .q .rows { border-top: 1px solid var(--line); }
+  .bars { display: flex; align-items: flex-end; gap: .55rem; margin-top: 1rem; }
+  .col { flex: 1; text-align: center; display: flex; flex-direction: column; gap: 2px; font-size: .75rem; }
+  .col i { width: 100%; max-width: 24px; margin-inline: auto; } i.f { background: var(--funding); } i.c { background: var(--credit); }
+  .col i.f { border-radius: 4px 4px 0 0; } .col .v { font-weight: 600; margin-bottom: 2px; }
+  .key { width: 10px; height: 10px; border-radius: 2px; }
+  @container (max-width: 62rem) { .cols { grid-template-columns: minmax(0,1fr); } .rev { display: none; } .q { border: 0; } }
+</style>

@@ -1,0 +1,14 @@
+---
+import Tone from '~/components/Tone.astro';
+import CtaButtons from './CtaButtons.astro';
+interface Props { title?: string; accent?: string; text?: string }
+const { accent, title = 'See whether it fits your business', text = 'Join the early access list, or book a conversation and walk through the plans with us.' } = Astro.props;
+---
+<section class="dark band">
+  <div class="wrap in"><div><h2>{accent ? <>{title} <span class="hue">{accent}</span></> : <Tone text={title} />}</h2><p class="lede">{text}</p></div><CtaButtons /></div>
+</section>
+<style>
+  .band { background: var(--rainbow) top / 100% 8px no-repeat, var(--dark); padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; }
+  .in > div:first-child { max-width: 42rem; } .lede { margin-top: 1rem; }
+</style>

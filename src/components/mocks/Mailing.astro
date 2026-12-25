@@ -1,0 +1,9 @@
+---
+const rows = [['Delgado, round 2', 'Certified', 'Delivered', 'c', 'Dec 17'], ['Boyd, round 1', 'First class', 'In transit', '', 'Dec 19'], ['Reyes, follow-up', 'Certified', 'In transit', '', 'Dec 19'], ['Whitaker, round 1', 'First class', 'Address problem', 'b', 'Held'], ['Osei, round 3', 'First class', 'In print queue', 'w', 'Dec 27']] as const;
+---
+<div class="top"><span class="t">Mailing</span><span class="fx"><span class="mbtn xn">Export log</span><span class="mbtn on">Send batch of 24</span></span></div>
+<div class="rows" style="--c:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.1fr) 4rem;--cn:minmax(0,1.2fr) minmax(0,1fr)">
+  <div class="h"><span>Letter</span><span class="x">Service</span><span>Status</span><span class="x r">Date</span></div>
+  {rows.map(([n, s, st, t, d]) => <div><b>{n}</b><span class="x dim">{s}</span><span><span class={`tag ${t}`}>{st}</span></span><span class="x r">{d}</span></div>)}
+</div>
+<div class="pad" style="background:var(--ground-2);border-top:1px solid var(--line)"><b>Next:</b> <span class="dim">follow-up task opens for each letter when its response window ends.</span></div>

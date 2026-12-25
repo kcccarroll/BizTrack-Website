@@ -1,0 +1,8 @@
+---
+/** Two-tone heading text: the last few words take the rainbow. */
+interface Props { text: string; words?: number }
+const { text } = Astro.props;
+const parts = text.split(' ');
+const n = Astro.props.words ?? (parts.length > 7 ? 3 : parts.length > 3 ? 2 : 1);
+---
+{parts.slice(0, -n).join(' ')} <span class="hue">{parts.slice(-n).join(' ')}</span>

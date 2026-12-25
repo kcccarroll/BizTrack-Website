@@ -1,0 +1,27 @@
+<div class="two">
+  <div class="ph c">
+    <div class="hd">Your credit file</div>
+    <div class="bd stack">
+      <div class="box"><div class="dim">Round 2</div><b>2 letters mailed, 2 in review</b><div class="meter" style="margin-top:.5rem"><i style="width:40%"></i></div></div>
+      <div class="box"><div class="dim">Needs you</div><b>Approve one letter</b><div class="act">Read and approve</div></div>
+      <div class="box sb"><span><span class="dim">Latest report</span><br /><b>Imported Dec 12</b></span><span>View</span></div>
+      <div class="box sb"><span><span class="dim">Message from</span><br /><b>Renee at Northside</b></span><span>Reply</span></div>
+    </div>
+  </div>
+  <div class="ph f">
+    <div class="hd">Your application</div>
+    <div class="bd stack">
+      <div class="box"><div class="dim">Equipment financing</div><b>Collecting documents</b><div class="meter f" style="margin-top:.5rem"><i style="width:78%"></i></div></div>
+      <div class="box"><div class="dim">Needs you</div><b>November bank statement</b><div class="act">Take photo or upload</div></div>
+      <div class="box sb"><span><span class="dim">Received</span><br /><b>ID, formation documents</b></span><span>View</span></div>
+      <div class="box sb"><span><span class="dim">To sign</span><br /><b>Authorization form</b></span><span>Open</span></div>
+    </div>
+  </div>
+</div>
+<style>
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem; padding: 1.5rem 1.25rem 0; background: var(--ground-2); }
+  .ph { background: #fff; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 20px 20px 0 0; overflow: hidden; }
+  .hd { padding: 1.4rem 1rem .9rem; font: 640 1rem var(--display); color: #fff; } .c .hd { background: var(--credit-deep); } .f .hd { background: var(--funding-deep); }
+  .bd { padding: .8rem .8rem 1.2rem; } .act { margin-top: .6rem; text-align: center; padding: .5rem; border-radius: 6px; font-weight: 640; background: var(--ink); color: #fff; }
+  @container (max-width: 26rem) { .two { grid-template-columns: minmax(0,1fr); padding-inline: 2rem; } .ph.f { display: none; } }
+</style>

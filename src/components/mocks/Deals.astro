@@ -1,0 +1,22 @@
+---
+const cols = [
+  ['Collecting documents', '6', [['Boyd Freight Inc.', '$85,000', 'Equipment', 'Statement missing', 'w'], ['Lindqvist Auto Body', '$40,000', 'Line of credit', 'Application sent', '']]],
+  ['Submitted', '11', [['Reyes Landscaping', '$60,000', 'Term loan', '3 providers', 'f'], ['Mbeki Imports', '$120,000', 'Invoice factoring', '2 providers', 'f']]],
+  ['Offers in', '9', [['Kapoor Dental PLLC', '$150,000', 'Term loan', '2 offers', 'c'], ['Harlan Print Co.', '$35,000', 'Revenue-based', '1 offer', 'c']]],
+  ['Funded', '4', [['Sorokina Studio', '$25,000', 'Business cards', 'Renewal watch', ''], ['Tran & Daughters', '$90,000', 'SBA', 'Closed Dec 18', '']]],
+] as const;
+---
+<div class="top"><span class="t">Funding deals</span><span class="fx"><span class="mbtn on">Board</span><span class="mbtn">Table</span></span></div>
+<div class="kan pad">
+  {cols.map(([n, c, cards]) => (
+    <div class="kc"><div class="sb"><b>{n}</b><span class="dim">{c}</span></div>
+      {cards.map(([b, a, p, s, t]) => <div class="box"><b>{b}</b><div class="dim">{p}</div><div class="sb" style="margin-top:.5rem;flex-wrap:wrap;gap:.3rem"><b>{a}</b><span class={`tag ${t}`}>{s}</span></div></div>)}
+    </div>
+  ))}
+</div>
+<style>
+  .kan { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .75rem; background: var(--ground-2); }
+  .kc > * + * { margin-top: .6rem; } .box { background: #fff; }
+  @container (max-width: 48rem) { .kan { grid-template-columns: repeat(2, minmax(0,1fr)); } .kc:nth-child(n+3) .box:last-child { display: none; } }
+  @container (max-width: 24rem) { .kc:nth-child(n+3) { display: none; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import Base from '~/layouts/Base.astro';
+import { legal } from '~/data/legal';
+import { legalLinks } from '~/data/nav';
+import { u } from '~/config/site';
+export const getStaticPaths = () => legal.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+const { d } = Astro.props;
+---
+<Base title={d.name} description={d.description} crumbs={[{ label: d.name, href: `/legal/${d.slug}/` }]} noindex>
+  <section class="section" style="padding-top:3rem"><div class="wrap g">
+    <nav aria-label="Legal pages"><ul>{legalLinks.map((l) => <li><a href={u(l.href)} aria-current={l.href === `/legal/${d.slug}/` ? 'page' : undefined}>{l.label}</a></li>)}</ul></nav>
+    <div><h1>{d.name}</h1><p class="ban"><strong>Draft outline, not a legal document.</strong> This page shows the topics our policy will cover. It has not been reviewed by an attorney, has no effective date and creates no agreement.</p>
+      <div class="prose"><p>When final, this document will describe {d.covers}.</p>{d.sections.map(([h, p]) => <><h2>{h}</h2><p>{p}</p></>)}</div></div>
+  </div></section>
+</Base>
+<style>.g { display: grid; grid-template-columns: 15rem minmax(0,1fr); gap: 2.5rem 4rem; } nav a { display: block; padding: .6rem 0; text-decoration: none; border-bottom: 1px solid var(--line); } nav a:hover { text-decoration: underline; } nav [aria-current] { font-weight: 640; } h1 { font-size: clamp(2.2rem,4.2vw,3.2rem); } .ban { background: var(--warn-tint); padding: 1.1rem 1.25rem; border-radius: var(--r2); margin: 1.75rem 0; max-width: 44rem; } .prose h2 { font-size: 1.3rem; margin-top: 2rem; } @media (max-width: 54rem) { .g { grid-template-columns: minmax(0,1fr); } nav { order: 2; } }</style>

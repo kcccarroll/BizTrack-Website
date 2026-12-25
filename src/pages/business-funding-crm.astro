@@ -1,0 +1,25 @@
+---
+import ProductPage from '~/components/ProductPage.astro';
+import { group } from '~/data/capabilities';
+---
+<ProductPage side="funding" name="Business Funding CRM" href="/business-funding-crm/" title="Business Funding CRM for Brokers" hero="deals"
+  description="A planned CRM for business funding brokers: applications, documents, provider submissions, offer comparison, commissions and renewals in one deal record."
+  h1="A funding CRM that runs the whole deal" intro="Applications, documents, provider submissions, offers, commissions and renewals, all held in one deal record. Built as a complete product for funding brokers, with or without credit repair."
+  flow={{ h: 'From inquiry to renewal', steps: [['Qualify', 'Capture the request, the business and the reason for funding.'], ['Collect', 'Send one application and a clear document list.'], ['Submit', 'Choose programs, then send a complete file to each provider.'], ['Compare', 'Line up offers and share them with the applicant.'], ['Renew', 'Record the commission and set the next conversation.']] }}
+  chapters={[
+    { h: 'Start with a complete file', p: ['Applicants see what is missing and upload it from a phone. Reminders name the exact document and stop when it arrives.'], points: ['Several owners and entities per application', 'Different document lists by program', 'Signatures collected in the same place'], mock: 'application', link: ['Funding applications', '/features/funding-applications/'] },
+    { h: 'Choose programs with the criteria in view', p: ['Record what each provider asks for. The system compares an application with those criteria and shows the gaps, so your broker can decide where it belongs.'], points: ['Your own provider database', 'Guidelines and contacts beside each program', 'Broker review before submission'], mock: 'matching', link: ['Funding deal management', '/features/funding-deal-management/'] },
+    { h: 'Put offers in the same terms', p: ['Different providers describe similar offers in different ways. Enter the terms once and give your client a fair comparison.'], points: ['Payment, term, guarantee and expiry together', 'Declines recorded with reasons', 'Shared through the applicant portal'], mock: 'offers', link: ['Client portals', '/features/client-portals/'] },
+    { h: 'Know what your pipeline is worth', p: ['See volume by stage, provider response times and commission due. Find the deals that have gone quiet before the client does.'], points: ['Approval rate and average deal size', 'Commission by broker and partner', 'Renewal dates on the calendar'], mock: 'analytics', link: ['Analytics and reporting', '/features/analytics-and-reporting/'] },
+  ]}
+  care={{ h: 'You make the recommendation', p: ['Program suggestions compare an application with criteria your team entered. They are not credit decisions, approvals or offers, and funding providers set their own terms.', 'Several states require licensing or disclosures for commercial financing brokers. Check which apply to your business.'] }}
+  groups={['applications', 'deals', 'providers', 'portal-funding']} features={['funding-applications', 'funding-deal-management', 'communications-center', 'forms-and-e-signatures', 'affiliate-management']}
+  other={{ h: 'When an applicant’s credit is the obstacle', p: 'Refer them to credit repair, with their agreement, and keep the business details for a later conversation.', link: ['See Credit Repair CRM', '/credit-repair-crm/'] }}>
+  <section class="section"><div class="wrap pg"><h2>A workflow for each type of funding</h2><div><p class="lede">An SBA file and a revenue-based deal should not share a checklist. Set stages, documents and questions for each program you offer.</p>
+    <ul>{group('programs').items.map((i) => <li>{i.name}</li>)}</ul></div></div></section>
+</ProductPage>
+<style>
+  .pg { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 1.5rem clamp(2rem,5vw,5rem); }
+  ul { margin-top: 1.75rem; columns: 2; column-gap: 2rem; } li { break-inside: avoid; padding: .7rem 0; border-top: 1px solid var(--line-2); font: 600 1.125rem/1.3 var(--display); }
+  @media (max-width: 54rem) { .pg { grid-template-columns: minmax(0,1fr); } } @media (max-width: 30rem) { ul { columns: 1; } }
+</style>

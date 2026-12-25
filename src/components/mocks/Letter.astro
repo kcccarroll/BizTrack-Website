@@ -1,0 +1,27 @@
+<div class="top"><span class="fx"><span class="t">Draft letter</span><span class="tag w">Not approved</span></span><span class="dim">TransUnion, round 2</span></div>
+<div class="wrapg">
+  <div class="paper">
+    <p>I am writing to dispute the balance reported for the account ending 4471.</p>
+    <p>Your report lists a balance of <mark>$1,610</mark>. My November statement, enclosed, shows <mark>$1,240</mark>. Equifax and Experian also report $1,240.</p>
+    <p>Please investigate and correct this entry, or tell me how the reported amount was verified.</p>
+    <p class="dim">Enclosures: November statement, copy of ID</p>
+  </div>
+  <div class="pad stack">
+    <b>Before this can be mailed</b>
+    <div class="ok">Client confirmed the facts</div>
+    <div class="ok">Supporting document attached</div>
+    <div class="ok">Highlighted figures match the report</div>
+    <div class="todo">Reviewer approval</div>
+    <div class="box dim">Drafted by the assistant from the imported report and one uploaded statement.</div>
+    <div class="fx"><span class="mbtn on">Approve</span><span class="mbtn">Edit</span></div>
+  </div>
+</div>
+<style>
+  .wrapg { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); }
+  .paper { padding: 1.5rem; border-right: 1px solid var(--line); font-size: .9rem; line-height: 1.6; }
+  mark { background: var(--credit-tint); color: inherit; padding: 0 .15em; }
+  .ok, .todo { position: relative; padding-left: 1.4rem; }
+  .ok::before { content: ''; position: absolute; left: .2rem; top: .2em; width: 5px; height: 9px; border: solid var(--credit); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+  .todo::before { content: ''; position: absolute; left: 0; top: .2em; width: 11px; height: 11px; border: 2px solid var(--ink-3); border-radius: 50%; }
+  @container (max-width: 34rem) { .wrapg { grid-template-columns: minmax(0,1fr); } .paper { border: 0; border-bottom: 1px solid var(--line); } }
+</style>

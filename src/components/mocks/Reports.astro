@@ -1,0 +1,20 @@
+---
+const rows = [
+  ['Account status', 'Charge-off', 'Charge-off', 'Open', true],
+  ['Balance', '$1,240', '$1,240', '$1,610', true],
+  ['Date opened', '03/2019', '03/2019', '03/2019', false],
+  ['Date of last payment', '08/2023', 'Not reported', '08/2023', true],
+  ['Credit limit', '$2,500', '$2,500', '$2,500', false],
+] as const;
+---
+<div class="top"><span><span class="t">Report comparison</span><br /><span class="dim">Maria Delgado, imported Dec 12</span></span><span class="tag w">3 differences to review</span></div>
+<div class="pad" style="padding-bottom:.6rem"><b>Retail card ending 4471</b></div>
+<div class="rows" style="--c:minmax(0,1.3fr) repeat(3,minmax(0,1fr))">
+  <div class="h"><span>Field</span><span>Equifax</span><span>Experian</span><span>TransUnion</span></div>
+  {rows.map(([k, a, b, c, d]) => {
+    const odd = a === b ? c : b;
+    return <div><span class="dim">{k}</span>{[a, b, c].map((v) => <span class:list={[d && v === odd && 'diff']}>{v}</span>)}</div>;
+  })}
+</div>
+<div class="pad sb" style="border-top:1px solid var(--line);flex-wrap:wrap"><span class="dim">A difference is a prompt to check the facts, not proof of an error.</span><span class="mbtn on">Review with client</span></div>
+<style>.diff { background: var(--warn-tint); color: #5e3d00; font-weight: 640; padding: .2rem .4rem; margin: -.2rem -.4rem; border-radius: 4px; }</style>

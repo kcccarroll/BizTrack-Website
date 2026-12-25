@@ -1,0 +1,18 @@
+---
+const progs = [
+  ['Equipment financing', 'Provider C', 'Meets 5 of 5', 'c', [['Time in business: 2 years', 1], ['Annual revenue: $250,000', 1], ['Equipment quote on file', 1]]],
+  ['Business line of credit', 'Provider A', 'Meets 4 of 5', 'w', [['Time in business: 1 year', 1], ['Annual revenue: $180,000', 1], ['4 months of statements', 0]]],
+] as const;
+---
+<div class="top"><span><span class="t">Program criteria check</span><br /><span class="dim">Boyd Freight Inc.</span></span><span class="tag">Needs broker review</span></div>
+<div class="pad stack">
+  {progs.map(([p, l, m, t, cs]) => (
+    <div class="box"><div class="sb"><span><b>{p}</b><br /><span class="dim">{l}</span></span><span class={`tag ${t}`}>{m}</span></div>
+      <ul>{cs.map(([c, ok]) => <li class={ok ? 'y' : 'n'}>{c}<span>{ok ? 'On file' : 'Missing'}</span></li>)}</ul></div>
+  ))}
+  <div class="dim">Compared with the criteria your team entered for each provider. Meeting criteria is not an approval.</div>
+</div>
+<style>
+  ul { margin-top: .6rem; border-top: 1px solid var(--line); } li { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid var(--line); } li:last-child { border: 0; padding-bottom: 0; }
+  li span { font-weight: 640; } .y span { color: var(--credit-deep); } .n span { color: var(--warn); }
+</style>

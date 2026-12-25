@@ -1,0 +1,31 @@
+# Design system
+
+The future application can start from `src/styles/tokens.css`.
+
+**Idea.** The platform is the full spectrum. The cool half (blue) means credit repair and the warm half (pink) means business funding. Use the rainbow in large, bold places such as the hero field, logo and band edges. Primary buttons use its deeper version. Keep body text and product screens neutral.
+
+| Token | Use |
+|---|---|
+| `--credit`, `--funding` | Fields, chart marks, icons. Not for small text |
+| `--credit-deep`, `--funding-deep` | Text on white or tint, and fields behind white text |
+| `--credit-tint`, `--funding-tint` | Panels and tags |
+| `--rainbow`, `--cool`, `--warm` | Large fields and edges. Never behind body text |
+| `--rainbow-button` | Primary buttons, safe behind white text |
+| `--rainbow-text` | The last words of large headings, through `Tone`. Large text only |
+| `--h1` to `--h8` | Icon and rule accents, in spectrum order |
+| `--ink`, `--ink-2`, `--ink-3` | Text, secondary text, form borders |
+| `--ground-2`, `--dark` | Alternate section, dark section |
+
+The blue and pink pair passes the separation checks for color-blind readers. Always add a label as well.
+
+**Type.** Schibsted Grotesk for headings, Hanken Grotesk for text. Both are self-hosted under open licenses.
+
+**Reusable parts.** `PageHero`, `Stage` (color field behind a preview), `Mock` (previews), `Blocks` (content sections from data), `Capabilities` (status lists), `FaqList`, `LeadForm`, `CtaBand`, `Go` (text link), `Icon`.
+
+**Previews.** Each `.mock` is a CSS size container, so it adapts to the space it is given. Every preview is captioned as illustrative and read by screen readers as one labeled image. Use sample names, never real companies or implied results.
+
+**Copy.** Plain and specific. Write for the business owner. Never promise score increases, deletions, approvals or legal compliance.
+
+**Page rhythm.** Dark opening, white and pale sections, one `.bright` band of white cards, dark close. Section headings are centered and two-tone.
+
+**Tabs and highlights.** The tab row under the menu is `tabs` in `src/data/nav.ts`. Homepage and tour tabs come from `src/data/screens.ts`. Highlight cards come from `src/data/highlights.ts` and appear on `/features/` and each feature page.

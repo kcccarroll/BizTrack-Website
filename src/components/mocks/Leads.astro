@@ -1,0 +1,18 @@
+---
+const rows = [
+  ['Danielle Osei', 'Website form', 'c', 'Credit repair', 82, 'R. Hale'],
+  ['Marcus Lindqvist', 'Affiliate: Okafor Tax', 'f', 'Funding', 76, 'P. Imani'],
+  ['Priya Raman', 'Referral', 'both', 'Both', 91, 'R. Hale'],
+  ['Colin Mbeki', 'Phone call', 'f', 'Funding', 48, 'Unassigned'],
+  ['Elena Sorokina', 'Website form', 'c', 'Credit repair', 35, 'D. Quist'],
+] as const;
+---
+<div class="top"><span class="t">New leads</span><span class="fx"><span class="mbtn">Filter: this week</span><span class="mbtn on xn">Add lead</span></span></div>
+<div class="rows" style="--c:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) 5.5rem minmax(0,.8fr);--cn:minmax(0,1.3fr) minmax(0,1fr) 4rem">
+  <div class="h"><span>Lead</span><span class="x">Source</span><span>Interested in</span><span>Score</span><span class="x">Owner</span></div>
+  {rows.map(([n, s, k, l, sc, o]) => (
+    <div><b>{n}</b><span class="x dim">{s}</span><span>{k === 'both' ? <><span class="tag c">Credit</span> <span class="tag f">Funding</span></> : <span class={`tag ${k}`}>{l}</span>}</span>
+      <span><b>{sc}</b><span class="meter" style="display:block;margin-top:3px"><i style={`width:${sc}%;background:var(--ink-3)`}></i></span></span><span class="x dim">{o}</span></div>
+  ))}
+</div>
+<div class="pad" style="background:var(--ground-2);border-top:1px solid var(--line)"><b>Why 91?</b> <span class="dim">Owns a business, booked a call, uploaded ID, asked about both services.</span></div>

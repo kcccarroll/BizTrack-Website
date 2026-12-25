@@ -1,0 +1,16 @@
+---
+/** Both service journeys drawn as one pair of stage lines. */
+const lines = [
+  { n: 'Credit repair', k: 'c', s: ['Consultation', 'Agreement', 'Report review', 'Dispute rounds', 'Results review'] },
+  { n: 'Business funding', k: 'f', s: ['Application', 'Documents', 'Submissions', 'Offers', 'Funding and renewal'] },
+];
+---
+<div class="tr">{lines.map((l) => <div class={`ln ${l.k}`}><h3>{l.n}</h3><ol>{l.s.map((x, i) => <li><i aria-hidden="true">{i + 1}</i><span>{x}</span></li>)}</ol></div>)}</div>
+<style>
+  .ln { display: grid; grid-template-columns: 11rem minmax(0,1fr); align-items: center; gap: 1rem 2rem; } .ln + .ln { margin-top: 2.5rem; }
+  .c h3 { color: var(--credit-deep); } .f h3 { color: var(--funding-deep); }
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); text-align: center; position: relative; } ol::before { content: ''; position: absolute; left: 10%; right: 10%; top: 1.65rem; height: 6px; border-radius: 3px; background: var(--cool); } .f ol::before { background: var(--warm); }
+  li { position: relative; font-weight: 640; line-height: 1.3; } i { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: 0 auto .7rem; border-radius: 50%; background: linear-gradient(#fff,#fff) padding-box, var(--cool) border-box; border: 5px solid transparent; font: 760 1.25rem var(--display); } .f i { background: linear-gradient(#fff,#fff) padding-box, var(--warm) border-box; }
+  @media (max-width: 54rem) { .ln { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 40rem) { ol { grid-template-columns: minmax(0,1fr); text-align: left; gap: .9rem; } ol::before { left: 1.6rem; right: auto; top: 1rem; bottom: 1rem; width: 6px; height: auto; } li { display: flex; align-items: center; gap: 1rem; } i { margin: 0; flex: none; } }
+</style>

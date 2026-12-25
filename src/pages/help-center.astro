@@ -1,0 +1,16 @@
+---
+import Tone from '~/components/Tone.astro';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import Go from '~/components/Go.astro';
+import FaqList from '~/components/FaqList.astro';
+import { faqs } from '~/data/faqs';
+const guides = [['Getting set up', 'Company details, brand settings, staff and roles'], ['Importing your data', 'Preparing files, checking results, fixing duplicates'], ['Running a dispute round', 'Reasons, evidence, approval, mailing and responses'], ['Managing a funding deal', 'Applications, submissions, offers and commissions'], ['Building workflows', 'Triggers, conditions, testing and run history'], ['Portals and signatures', 'What clients see and how to change it']];
+---
+<Base title="Help Center" description="Help before launch: answers to common questions, how to reach us and the product guides we are preparing." crumbs={[{ label: 'Help center', href: '/help-center/' }]}>
+  <PageHero title="Help center" intro="Product guides will be published here when the software opens to customers. Until then, here is what we can help with." />
+  <section class="section" style="padding-top:0"><div class="wrap split"><div class="split-copy" style="align-self:start"><h2><Tone text="Available now" /></h2><p><Go href="/resources/faq/">All questions and answers</Go><br /><Go href="/resources/migration/">Prepare for a migration</Go><br /><Go href="/contact/">Contact us</Go></p></div><FaqList items={faqs.filter((f) => f.topic === 'Product')} /></div></section>
+  <section class="section alt"><div class="wrap"><div class="head"><h2><Tone text="Guides in preparation" /></h2></div><ul class="steps">{guides.map(([a, b]) => <li><h3>{a}</h3><p class="muted">{b}</p></li>)}</ul></div></section>
+  <CtaBand />
+</Base>

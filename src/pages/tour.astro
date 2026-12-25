@@ -1,0 +1,21 @@
+---
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import JumpTabs from '~/components/JumpTabs.astro';
+import Mock from '~/components/Mock.astro';
+import Go from '~/components/Go.astro';
+import Tone from '~/components/Tone.astro';
+import { screens } from '~/data/screens';
+const id = (t: string) => 'tour-' + t.toLowerCase().replace(/\W+/g, '-');
+---
+<Base title="Take the Tour" description={`Walk through ${screens.length} planned screens for credit repair and business funding, from the first lead to the monthly report.`} crumbs={[{ label: 'Tour', href: '/tour/' }]}>
+  <PageHero title={`Take the tour: ${screens.length} screens, one platform`} intro="Follow the work from the first lead to the monthly report. Jump to any screen, or walk through them in order."><CtaButtons /><PlannedNote /></PageHero>
+  <JumpTabs label="Tour stops" items={screens.map((s) => ({ id: id(s.t), name: s.t }))} />
+  {screens.map((s, i) => <section class:list={['st', { alt: i % 2 }]} id={id(s.t)}><div class:list={['wrap split', { flip: i % 2 }]}>
+    <div class="split-copy"><p class="k">{s.t}</p><h2><Tone text={s.h} /></h2><p class="lede">{s.p}</p><ul class="ticks">{s.l.map((x) => <li>{x}</li>)}</ul><Go href={s.href}><span class="sr">{s.t}: </span>Learn more</Go></div><Mock name={s.m} /></div></section>)}
+  <CtaBand title="That is the tour." accent="Want a guide?" text="Book a demo and we will walk through the parts that matter to you." />
+</Base>
+<style>.st { padding-block: clamp(3rem,6vw,5.5rem); scroll-margin-top: 13rem; } .k { font-weight: 700; color: var(--credit-deep); } @media (max-width: 66rem) { .st { scroll-margin-top: 10.5rem; } }</style>

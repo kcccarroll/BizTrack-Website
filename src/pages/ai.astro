@@ -1,0 +1,27 @@
+---
+import HighlightCards from '~/components/HighlightCards.astro';
+import { areas } from '~/data/highlights';
+import Tone from '~/components/Tone.astro';
+import Base from '~/layouts/Base.astro';
+import PageHero from '~/components/PageHero.astro';
+import PlannedNote from '~/components/PlannedNote.astro';
+import CtaButtons from '~/components/CtaButtons.astro';
+import CtaBand from '~/components/CtaBand.astro';
+import Mock from '~/components/Mock.astro';
+import Capabilities from '~/components/Capabilities.astro';
+const crumbs = [{ label: 'Platform', href: '/platform/' }, { label: 'Artificial intelligence', href: '/ai/' }];
+const lim = [['Reads and sorts', 'Reports, uploads and long message threads', 'Runs automatically, results can be corrected'], ['Suggests', 'Tasks, programs worth checking, clients to call', 'Your team accepts or dismisses'], ['Drafts', 'Dispute letters, client updates, follow-up messages', 'A person reviews before anything is sent'], ['Will not do', 'Approve a dispute, submit an application, promise a result', 'Always a person']];
+---
+<Base title="AI for Credit Repair and Funding Teams" description="Planned AI that reads reports, drafts letters, checks documents and suggests next steps, with human review before anything consequential happens." crumbs={crumbs}>
+  <PageHero title="AI that does the reading and leaves you the decisions" intro="The slow parts of this business are reading, sorting, checking and writing things down. Software can help with those. Judgment about a client’s credit or business stays with your team." crumbs={crumbs}><CtaButtons /><PlannedNote /></PageHero>
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="table-scroll" tabindex="0" role="region" aria-label="What the AI does"><table class="data"><thead><tr><th scope="col">The assistant</th><th scope="col">For example</th><th scope="col">Who has the final say</th></tr></thead><tbody>{lim.map(([a, b, c]) => <tr><th scope="row">{a}</th><td>{b}</td><td class="muted">{c}</td></tr>)}</tbody></table></div></div></section>
+  <section class="section alt"><div class="wrap stack-split">
+    <div class="split"><div class="split-copy"><h2><Tone text="Drafts you can check line by line" /></h2><p class="muted">A dispute letter is only as good as its facts. Each draft marks the figures it used and where they came from. If a source is missing, the letter waits.</p></div><Mock name="letter" /></div>
+    <div class="split flip"><div class="split-copy"><h2><Tone text="Ask about your business in your own words" /></h2><p class="muted">“Which funding deals have gone quiet?” should not need a report builder. Answers come from your own records, list the records used and lead to something you can do.</p></div><Mock name="assistant" /></div>
+    <div class="split"><div class="split-copy"><h2><Tone text="Checks on criteria, not verdicts on people" /></h2><p class="muted">Funding suggestions compare an application with requirements your team wrote down. The system shows which are met, which are not and what is missing, so a broker can disagree with it.</p></div><Mock name="matching" /></div>
+    <div class="split flip"><div class="split-copy"><h2><Tone text="Catch up on a conversation in a minute" /></h2><p class="muted">Before a call, read a short summary of what was said and promised. Afterwards, accept or edit the suggested task.</p></div><Mock name="inbox" /></div>
+  </div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2><Tone text="Rules we are building to" /></h2></div><ol class="steps"><li><h3>People approve</h3><p class="muted">Disputes, submissions and offers never leave on the assistant’s word alone.</p></li><li><h3>Sources show</h3><p class="muted">A suggestion without a visible reason is not much use.</p></li><li><h3>Actions are logged</h3><p class="muted">What was drafted, who changed it and who approved it.</p></li><li><h3>Off is an option</h3><p class="muted">Choose which AI features your company uses.</p></li></ol></div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2><Tone text="What it helps with" /></h2></div><HighlightCards items={areas.find((a) => a.id === 'ai')!.items} /></div></section>
+  <Capabilities ids={['ai']} /><CtaBand />
+</Base>
