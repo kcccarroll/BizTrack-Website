@@ -1,14 +1,64 @@
 ---
 import Base from '~/layouts/Base.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import Icon from '~/components/Icon.astro';
 import { site, u } from '~/config/site';
-/** The app is a separate property. This page only points to it: never collect credentials here. */
+/**
+ * The app is a separate property. Until site.appUrl is set this form is a design only: the fields have no
+ * name, nothing is sent or stored, and the password is cleared on submit. Once it is set, the card links to the app.
+ */
+const inside: [TileName, TileColor, string, string][] = [
+  ['report', 'blue', 'Credit Repair', 'Reports, disputes and letters'],
+  ['dollar', 'pink', 'Business Funding', 'Applications, deals and offers'],
+  ['agent', 'purple', 'AI Agent', 'Client emails and texts'],
+  ['portal', 'green', 'Client Portals', 'Progress, uploads and signatures'],
+];
 ---
-<Base title="Log In" description="Sign-in for customers will open with early access." noindex>
-  <section class="section"><div class="wrap in">
-    {site.appUrl ? (<><h1>Log in</h1><p class="lede">You will continue to the {site.name} application.</p><a class="btn" href={site.appUrl}>Continue to log in</a></>)
-    : (<><h1>Sign-in is not open yet</h1><p class="lede">There are no customer accounts while the platform is in development. Join the early access list and we will send an invitation when yours is ready.</p>
-      <div class="btns"><a class="btn" href={u('/get-started/')}>Join early access</a><a class="btn quiet" href={u('/')}>Back to home</a></div>
-      <p class="muted">Trying to reach your credit repair or funding company’s portal? Use the link that company sent you.</p></>)}
-  </div></section>
+<Base title="Log In" description={`Log in to ${site.name}.`} noindex footer={false}>
+  <section class="lg wash"><div class="wrap"><div class="box">
+    <div class="card">
+      <span class="top"><Tile name="lock" color="purple" size={76} tilt={-5} /></span>
+      <h1>Welcome <span class="hue">Back</span></h1>
+      {site.appUrl ? (<><p class="sub">Continue to your {site.name} account.</p><a class="btn fill wide" href={site.appUrl}>Log In<Icon name="arrow" size={20} /></a></>) : (<>
+        <p class="sub">Log in to your {site.name} account</p>
+        <form data-login novalidate>
+          <div class="fld"><label for="l-email">Email</label><div class="in"><Tile name="mail" color="blue" size={32} /><input id="l-email" type="email" autocomplete="username" placeholder="you@company.com" /></div></div>
+          <div class="fld"><div class="row"><label for="l-pass">Password</label><button type="button" class="lk" data-forgot>Forgot password?</button></div>
+            <div class="in"><Tile name="key" color="orange" size={32} /><input id="l-pass" type="password" autocomplete="current-password" /><button type="button" class="lk eye" aria-pressed="false" aria-label="Show password" data-eye>Show</button></div></div>
+          <button type="submit" class="btn fill wide">Log In<Icon name="arrow" size={20} /></button>
+          <p class="msg" role="status" data-msg>Customer accounts are not open yet.</p>
+        </form></>)}
+      <p class="new">New to {site.name}? <a href={u('/get-started/')}>Create your account</a></p>
+    </div>
+    <div class="side">
+      <h2>Two Industries. One Platform.</h2>
+      <ul>{inside.map(([n, c, t, d], i) => <li><Tile name={n} color={c} size={54} tilt={i % 2 ? 5 : -5} /><span><b>{t}</b>{d}</span></li>)}</ul>
+    </div>
+  </div></div></section>
 </Base>
-<style>.in > * + * { margin-top: 1.5rem; } .in { min-height: 45vh; }</style>
+<style>
+  .lg { min-height: calc(100dvh - var(--header) - 1px); display: grid; align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .box { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); max-width: 66rem; margin-inline: auto; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
+  .side { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,4vw,3.25rem); background: var(--rainbow-button); color: #fff; } .side h2 { font-size: clamp(1.75rem,3vw,2.35rem); }
+  .side ul { display: grid; gap: .85rem; } .side li { display: flex; align-items: center; gap: 1.1rem; padding: .85rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); line-height: 1.4; } .side b { display: block; color: var(--ink); font: 720 1.125rem/1.35 var(--display); }
+  .card { padding: clamp(1.75rem,4vw,3.25rem); } .top { display: grid; justify-items: center; margin-bottom: 1.2rem; } h1 { font-size: clamp(2rem,3.4vw,2.6rem); text-align: center; } .sub { text-align: center; color: var(--ink-2); margin: .6rem 0 1.75rem; }
+  form { display: grid; gap: 1.2rem; } label { font-weight: 650; } .fld { display: grid; gap: .45rem; } .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .in { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: 0 .9rem 0 .75rem; border: 1px solid var(--ink-3); border-radius: 14px; background: #fff; } .in:focus-within { border-color: var(--action); box-shadow: 0 0 0 3px rgb(106 43 224 / .28); } .in input { flex: 1; width: 100%; min-height: 3.25rem; border: 0; background: none; outline: none; } .in input::placeholder { color: var(--ink-3); }
+  .lk { border: 0; background: none; padding: .35rem 0; color: var(--credit-deep); font-weight: 600; font-size: .9375rem; } .lk:hover { text-decoration: underline; } .eye { flex: none; min-width: 2.9rem; text-align: right; }
+  .wide { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; margin-top: .3rem; } .msg { text-align: center; font-size: .9375rem; color: var(--ink-2); } .msg.on { padding: .85rem 1rem; border-radius: 14px; background: #f0e8ff; color: var(--ink); font-weight: 550; }
+  .new { text-align: center; margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--line); color: var(--ink-2); } .new a { color: var(--credit-deep); font-weight: 650; }
+  @media (max-width: 54rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 32rem; } .side { order: 0; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-login]');
+  if (form) {
+    const pass = form.querySelector<HTMLInputElement>('#l-pass')!;
+    const eye = form.querySelector<HTMLButtonElement>('[data-eye]')!;
+    const msg = form.querySelector<HTMLElement>('[data-msg]')!;
+    const show = (on: boolean) => { pass.type = on ? 'text' : 'password'; eye.textContent = on ? 'Hide' : 'Show'; eye.setAttribute('aria-pressed', String(on)); };
+    const say = (text: string) => { msg.textContent = text; msg.classList.add('on'); };
+    eye.addEventListener('click', () => show(pass.type === 'password'));
+    form.querySelector('[data-forgot]')!.addEventListener('click', () => say('Customer accounts are not open yet, so there is no password to reset.'));
+    form.addEventListener('submit', (e) => { e.preventDefault(); pass.value = ''; show(false); say('Customer accounts are not open yet. Nothing you typed was sent or saved.'); });
+  }
+</script>
