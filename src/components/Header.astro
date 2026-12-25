@@ -3,6 +3,7 @@ import { tabs } from '~/data/nav';
 import { site, u } from '~/config/site';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import Tile from './Tile.astro';
 const path = Astro.url.pathname;
 const current = (href: string) => (path === u(href) ? ('page' as const) : undefined);
 ---
@@ -14,7 +15,11 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
     </button>
     <nav id="site-nav" aria-label="Main">
       <ul class="tabs">
-        {tabs.map((t) => <li><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}
+        {tabs.map((t, i) => t.items ? (
+          <li class="dd" data-dd>
+            <button type="button" class:list={{ on: t.items.some((x) => current(x.href)) }} aria-expanded="false" aria-controls={`menu-${i}`}>{t.label}<Icon name="chevron" size={16} /></button>
+            <ul id={`menu-${i}`}>{t.items.map((x) => <li><a href={u(x.href)} aria-current={current(x.href)}><Tile name={x.icon} color={x.color} size={36} />{x.label}</a></li>)}</ul>
+          </li>) : <li><a href={u(t.href!)} aria-current={current(t.href!)}>{t.label}</a></li>)}
       </ul>
       <div class="acts">
         <a class="btn quiet sm" href={u('/login/')}>Log In</a>
@@ -31,19 +36,25 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
   #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; }
   .tabs, .acts { display: flex; align-items: center; flex: none; }
   .tabs { flex: 1; justify-content: space-evenly; } .tabs > li { flex: none; } .acts { gap: .5rem; }
-  .tabs a { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
-  .tabs a:hover, .tabs a[aria-current] { color: var(--credit-deep); }
-  .tabs > li > a::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--rainbow); opacity: 0; transition: opacity .15s; }
-  .tabs > li > a:hover::after, .tabs > li > a[aria-current]::after { opacity: 1; }
+  .tabs > li > a, .dd > button { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+  .tabs a:hover, .tabs a[aria-current], .dd > button:hover, .dd > button.on { color: var(--credit-deep); }
+  .tabs > li > a::after, .dd > button::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--rainbow); opacity: 0; transition: opacity .15s; }
+  .tabs > li > a:hover::after, .tabs > li > a[aria-current]::after, .dd > button:hover::after, .dd > button.on::after, .dd > button[aria-expanded='true']::after { opacity: 1; }
+  .dd { position: relative; } .dd > button :global(svg) { transition: transform .15s; } .dd > [aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .dd ul { display: none; } .dd > [aria-expanded='true'] + ul { display: grid; gap: .15rem; } .dd ul a { display: flex; align-items: center; gap: .9rem; padding: .55rem .85rem .55rem .65rem; border-radius: 12px; color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; } .dd ul a:hover, .dd ul a[aria-current] { background: var(--ground-2); }
   .burger { display: none; }
+  @media (min-width: 64.01rem) {
+    .dd ul { position: absolute; top: calc(100% + .7rem); left: 50%; translate: -50% 0; min-width: 18rem; padding: .7rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 60px -24px rgb(60 40 140 / .5); }
+    .dd ul::before { content: ''; position: absolute; inset: -1rem 0 auto; height: 1rem; } /* keeps the menu open while the pointer crosses the gap */
+  }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 64rem) {
     .bar { justify-content: space-between; }
     .burger { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-2); border-radius: var(--r2); background: none; }
     .when-open, .burger[aria-expanded='true'] .when-closed { display: none; } .burger[aria-expanded='true'] .when-open { display: block; }
     #site-nav { display: none; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; background: var(--ground); padding: 1rem var(--gutter) 3rem; }
     .open #site-nav { display: flex; }
-    .tabs { flex: none; margin: 0; flex-direction: column; align-items: stretch; } .tabs > li { border-bottom: 1px solid var(--line); } .tabs > li > a { min-height: 3.25rem; padding: 0; font: 650 1.1875rem var(--display); } .tabs > li > a::after { display: none; }
+    .tabs { flex: none; margin: 0; flex-direction: column; align-items: stretch; } .tabs > li { border-bottom: 1px solid var(--line); } .tabs > li > a, .dd > button { width: 100%; min-height: 3.25rem; padding: 0; font: 650 1.1875rem var(--display); } .dd > button { justify-content: space-between; } .tabs > li > a::after, .dd > button::after { display: none; } .dd ul { padding: 0 0 .9rem; }
     .acts { flex-direction: column; align-items: stretch; margin-top: 1rem; } .acts .btn:not(.quiet) { order: -1; }
   }
 </style>
@@ -51,6 +62,21 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
+  const wide = matchMedia('(min-width: 64.01rem)');
+  const menus = [...header.querySelectorAll<HTMLElement>('[data-dd]')].map((li) => ({ li, btn: li.querySelector('button')!, hovered: false }));
+  type Menu = (typeof menus)[number];
+  const isOpen = (m: Menu) => m.btn.getAttribute('aria-expanded') === 'true';
+  const setMenu = (m: Menu, open: boolean) => { m.btn.setAttribute('aria-expanded', String(open)); if (!open) m.hovered = false; };
+  /** Open one dropdown and shut the others; with no argument, shut them all. */
+  const only = (m?: Menu) => menus.forEach((x) => setMenu(x, x === m));
+  for (const m of menus) {
+    // A click right after hovering keeps the menu open instead of snapping it shut.
+    m.btn.addEventListener('click', () => { if (m.hovered) m.hovered = false; else if (isOpen(m)) setMenu(m, false); else only(m); });
+    m.li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && wide.matches && !isOpen(m)) { only(m); m.hovered = true; } });
+    m.li.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && wide.matches) setMenu(m, false); });
+    m.li.addEventListener('focusout', (e) => { if (wide.matches && e.relatedTarget && !m.li.contains(e.relatedTarget as Node)) setMenu(m, false); });
+  }
+  document.addEventListener('click', (e) => { if (wide.matches && !menus.some((m) => m.li.contains(e.target as Node))) only(); });
   const setNav = (open: boolean) => {
     header.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -59,7 +85,9 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
   burger.addEventListener('click', () => setNav(!header.classList.contains('open')));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (header.classList.contains('open')) { setNav(false); burger.focus(); }
+    const m = menus.find(isOpen);
+    if (m && wide.matches) { only(); m.btn.focus(); }
+    else if (header.classList.contains('open')) { setNav(false); burger.focus(); }
   });
-  matchMedia('(min-width: 60.01rem)').addEventListener('change', () => { setNav(false); });
+  wide.addEventListener('change', () => { setNav(false); only(); });
 </script>
