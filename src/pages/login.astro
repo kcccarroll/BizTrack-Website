@@ -10,8 +10,11 @@ import { site, u } from '~/config/site';
 const inside: [TileName, TileColor, string, string][] = [
   ['report', 'blue', 'Credit Repair', 'Reports, disputes and letters'],
   ['dollar', 'pink', 'Business Funding', 'Applications, deals and offers'],
-  ['agent', 'purple', 'AI Agent', 'Client emails and texts'],
-  ['portal', 'green', 'Client Portals', 'Progress, uploads and signatures'],
+];
+/** Sample figures, labelled as such on the page. */
+const earned: [TileName, TileColor, string, string, string][] = [
+  ['wallet', 'green', 'Funded Deal', 'Term loan, $150,000', '$4,500'],
+  ['client', 'purple', 'Credit Client', 'Round 2 completed', '$149'],
 ];
 ---
 <Base title="Log In" description={`Log in to ${site.name}.`} noindex footer={false}>
@@ -33,20 +36,25 @@ const inside: [TileName, TileColor, string, string][] = [
     <div class="side">
       <h2>Two Industries. One Platform.</h2>
       <ul>{inside.map(([n, c, t, d], i) => <li><Tile name={n} color={c} size={54} tilt={i % 2 ? 5 : -5} /><span><b>{t}</b>{d}</span></li>)}</ul>
+      <div class="earn"><div class="eh"><b>Your Earnings</b><small>Sample amounts</small></div>
+        <dl>{earned.map(([n, c, t, d, m], i) => <div class={c}><Tile name={n} color={c} size={50} tilt={i ? 5 : -5} /><dt><b>{t}</b>{d}</dt><dd>+{m}</dd></div>)}</dl></div>
     </div>
   </div></div></section>
 </Base>
 <style>
   .lg { min-height: calc(100dvh - var(--header) - 1px); display: grid; align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
   .box { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); max-width: 66rem; margin-inline: auto; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
-  .side { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,4vw,3.25rem); background: var(--rainbow-button); color: #fff; } .side h2 { font-size: clamp(1.75rem,3vw,2.35rem); }
+  .side { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,4vw,3.25rem); background: var(--rainbow-button); color: #fff; } .side h2 { text-align: center; font-size: clamp(1.75rem,3vw,2.35rem); }
   .side ul { display: grid; gap: .85rem; } .side li { display: flex; align-items: center; gap: 1.1rem; padding: .85rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); line-height: 1.4; } .side b { display: block; color: var(--ink); font: 720 1.125rem/1.35 var(--display); }
+  .earn { margin-top: -1.15rem; padding: 1.15rem 1.1rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); } .eh { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; } .eh b { font-size: 1.25rem; } small { font-size: .875rem; }
+  dl { display: grid; gap: .7rem; margin: 0; } dl > div { display: flex; align-items: center; gap: 1rem; padding: .8rem .95rem; border-radius: 14px; line-height: 1.4; } dl .green { background: #e0f6e9; } dl .purple { background: #f0e9ff; } dt { flex: 1; } dd { margin: 0; font: 760 1.5rem/1 var(--display); color: #0a5c33; }
   .card { padding: clamp(1.75rem,4vw,3.25rem); } .top { display: grid; justify-items: center; margin-bottom: 1.2rem; } h1 { font-size: clamp(2rem,3.4vw,2.6rem); text-align: center; } .sub { text-align: center; color: var(--ink-2); margin: .6rem 0 1.75rem; }
   form { display: grid; gap: 1.2rem; } label { font-weight: 650; } .fld { display: grid; gap: .45rem; } .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .in { display: flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: 0 .9rem 0 .75rem; border: 1px solid var(--ink-3); border-radius: 14px; background: #fff; } .in:focus-within { border-color: var(--action); box-shadow: 0 0 0 3px rgb(106 43 224 / .28); } .in input { flex: 1; width: 100%; min-height: 3.25rem; border: 0; background: none; outline: none; } .in input::placeholder { color: var(--ink-3); }
   .lk { border: 0; background: none; padding: .35rem 0; color: var(--credit-deep); font-weight: 600; font-size: .9375rem; } .lk:hover { text-decoration: underline; } .eye { flex: none; min-width: 2.9rem; text-align: right; }
   .wide { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; margin-top: .3rem; } .msg { text-align: center; font-size: .9375rem; color: var(--ink-2); } .msg.on { padding: .85rem 1rem; border-radius: 14px; background: #f0e8ff; color: var(--ink); font-weight: 550; }
   .new { text-align: center; margin-top: 1.5rem; padding-top: 1.35rem; border-top: 1px solid var(--line); color: var(--ink-2); } .new a { color: var(--credit-deep); font-weight: 650; }
+  @media (max-width: 30rem) { dl > div { flex-wrap: wrap; gap: .4rem .85rem; } dt { flex: 1 1 55%; } dd { width: 100%; text-align: right; } }
   @media (max-width: 54rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 32rem; } .side { order: 0; } }
 </style>
 <script>

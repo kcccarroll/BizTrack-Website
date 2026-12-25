@@ -5,11 +5,6 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const current = (href: string) => (path === u(href) ? ('page' as const) : undefined);
-/**
- * One bar. When the window is too narrow for every tab, the later ones move into "More".
- * Tier 1 leaves the bar first. The breakpoints below were measured: re-check them if tabs change.
- */
-const tier: Record<string, number> = { Automation: 1, Integrations: 1, 'Client Portals': 2 };
 ---
 <header class="site-header" data-header>
   <div class="bar">
@@ -19,11 +14,7 @@ const tier: Record<string, number> = { Automation: 1, Integrations: 1, 'Client P
     </button>
     <nav id="site-nav" aria-label="Main">
       <ul class="tabs">
-        {tabs.map((t) => <li class={tier[t.label] ? `t${tier[t.label]}` : undefined}><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}
-        <li class="more" data-more>
-          <button type="button" aria-expanded="false" aria-controls="more-menu">More<Icon name="chevron" size={16} /></button>
-          <ul id="more-menu">{tabs.filter((t) => tier[t.label]).map((t) => <li class={`m${tier[t.label]}`}><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}</ul>
-        </li>
+        {tabs.map((t) => <li><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}
       </ul>
       <div class="acts">
         <a class="btn sm" href={u('/login/')}>Log In</a>
@@ -40,21 +31,13 @@ const tier: Record<string, number> = { Automation: 1, Integrations: 1, 'Client P
   #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; }
   .tabs, .acts { display: flex; align-items: center; flex: none; }
   .tabs { flex: 1; justify-content: space-evenly; } .tabs > li { flex: none; } .acts { gap: .5rem; }
-  .tabs a, .more > button { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 500; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
-  .tabs a:hover, .tabs a[aria-current], .more > button:hover { color: var(--credit-deep); }
+  .tabs a { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 500; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+  .tabs a:hover, .tabs a[aria-current] { color: var(--credit-deep); }
   .tabs > li > a::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--blue-pink); opacity: 0; transition: opacity .15s; }
   .tabs > li > a:hover::after, .tabs > li > a[aria-current]::after { opacity: 1; }
-  .more { position: relative; display: none; } .more :global(svg) { transition: transform .15s; } .more [aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
-  .more ul { display: none; position: absolute; top: calc(100% + .5rem); right: 0; min-width: 13rem; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r2); box-shadow: var(--shadow); }
-  .more [aria-expanded='true'] + ul { display: block; } .more ul a { border-radius: 6px; } .more ul a:hover { background: var(--ground-2); }
   .burger { display: none; }
 
-  @media (min-width: 67.01rem) {
-    .m2 { display: none; }
-    @media (max-width: 82rem) { .t1 { display: none; } .more { display: block; } }
-    @media (max-width: 72rem) { .t2 { display: none; } .m2 { display: block; } }
-  }
-  @media (max-width: 67rem) {
+  @media (max-width: 60rem) {
     .bar { justify-content: space-between; }
     .burger { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-2); border-radius: var(--r2); background: none; }
     .when-open, .burger[aria-expanded='true'] .when-closed { display: none; } .burger[aria-expanded='true'] .when-open { display: block; }
@@ -68,22 +51,15 @@ const tier: Record<string, number> = { Automation: 1, Integrations: 1, 'Client P
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
-  const more = header.querySelector<HTMLElement>('[data-more]')!;
-  const moreBtn = more.querySelector('button')!;
-  const setMore = (open: boolean) => moreBtn.setAttribute('aria-expanded', String(open));
   const setNav = (open: boolean) => {
     header.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
   };
   burger.addEventListener('click', () => setNav(!header.classList.contains('open')));
-  moreBtn.addEventListener('click', () => setMore(moreBtn.getAttribute('aria-expanded') !== 'true'));
-  more.addEventListener('focusout', (e) => { if (e.relatedTarget && !more.contains(e.relatedTarget as Node)) setMore(false); });
-  document.addEventListener('click', (e) => { if (!more.contains(e.target as Node)) setMore(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (moreBtn.getAttribute('aria-expanded') === 'true') { setMore(false); moreBtn.focus(); }
-    else if (header.classList.contains('open')) { setNav(false); burger.focus(); }
+    if (header.classList.contains('open')) { setNav(false); burger.focus(); }
   });
-  matchMedia('(min-width: 67.01rem)').addEventListener('change', () => { setNav(false); setMore(false); });
+  matchMedia('(min-width: 60.01rem)').addEventListener('change', () => { setNav(false); });
 </script>
