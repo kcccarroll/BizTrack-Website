@@ -6,7 +6,6 @@ import ProductTabs from '~/components/ProductTabs.astro';
 import Tracks from '~/components/Tracks.astro';
 import MailSteps from '~/components/MailSteps.astro';
 import Tone from '~/components/Tone.astro';
-import CtaButtons from '~/components/CtaButtons.astro';
 import CtaBand from '~/components/CtaBand.astro';
 import TwoSystems from '~/components/TwoSystems.astro';
 import Journey from '~/components/Journey.astro';
@@ -32,21 +31,20 @@ const stageText = ['Start with one service and a process you can follow from the
   <section class="hero wash"><div class="wrap">
     <div><h1>Two industries. <span class="hue">One&nbsp;powerful platform.</span></h1>
       <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p>
-      <CtaButtons />
-      <p class="small muted">In development. Early access registration is open.</p></div>
+      <a class="btn outline" href={u('/get-started/')}><span>Get started</span></a></div>
     <Devices />
   </div></section>
 
   <section class="section"><div class="wrap">
-    <div class="head"><h2>Two Big Industries, <span class="hue">One Exclusive CRM</span></h2></div>
+    <div class="head"><h2>Two Big Industries&nbsp;- <span class="hue">One Exclusive CRM</span></h2></div>
     <div class="prod">
       <article>
-        <h3>Credit Repair CRM</h3><p>Everything you need to manage, automate and scale your credit repair business.</p>
+        <h3>Credit Repair</h3><p>Everything you need to manage, automate and scale your credit repair business.</p>
         <ul class="ticks"><li>Compare three-bureau reports line by line</li><li>Run dispute rounds with evidence attached</li><li>Mail letters and track each response window</li><li>Show clients progress under your brand</li></ul>
         <Go href="/credit-repair-crm/">Explore Credit Repair CRM</Go>
       </article>
       <article class="fu">
-        <h3>Business Funding CRM</h3><p>Everything you need to manage funding applications, track deals and grow your business funding operations.</p>
+        <h3>Business Funding</h3><p>Everything you need to manage funding applications, track deals and grow your business funding operations.</p>
         <ul class="ticks funding"><li>Collect complete applications and documents</li><li>Submit one deal to several providers</li><li>Compare offers in the same terms</li><li>Track commissions and renewal dates</li></ul>
         <Go href="/business-funding-crm/">Explore Business Funding CRM</Go>
       </article>
@@ -135,7 +133,6 @@ const stageText = ['Start with one service and a process you can follow from the
   .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
   .hero::before { content: ''; position: absolute; inset: 0 -12% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; } .hero h1 + .lede { margin-top: 1.4rem; }
-  .hero :global(figcaption) { width: fit-content; background: #fff; color: var(--ink); padding: .3rem .7rem; border-radius: var(--r1); }
   .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }

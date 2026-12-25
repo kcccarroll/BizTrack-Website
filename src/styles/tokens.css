@@ -13,6 +13,7 @@
   --warm: linear-gradient(100deg, #f531c4, #ff3d7f 30%, #ff6a3d 62%, #ffc61a);
   --rainbow: linear-gradient(100deg, #00e0c6, #00bdff 14%, #2f7bff 29%, #8a4dff 44%, #f531c4 60%, #ff3d5e 74%, #ff8a1f 87%, #ffd21a);
   /* Button: white text stays above 4.5:1. Text: large headlines only, above 3:1 on white. */
+  --blue-pink: linear-gradient(100deg, #1452f0, #8a2bff 50%, #cf0090);
   --rainbow-button: linear-gradient(100deg, #1a5cff, #8a2bff 34%, #d1009a 68%, #e60039);
   --rainbow-text: linear-gradient(100deg, #0a84ff, #8f3dff 34%, #f0179f 66%, #ff3b3b);
   --h1: #0099c2; --h2: #1f6bff; --h3: #7a3dff; --h4: #b52bf0; --h5: #f0179f; --h6: #ff2f4f; --h7: #e87400; --h8: #00a07a;

@@ -41,6 +41,12 @@ button { cursor: pointer; }
 .btn:not(.quiet):hover { background-position: 100% 0; box-shadow: 0 10px 24px -8px rgb(184 31 160 / .65); }
 .hue { background: var(--rainbow-text); background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (forced-colors: active) { .hue { background: none; color: CanvasText; } }
+/* Outline button: blue to pink border and text, nothing behind it. */
+.btn:not(.quiet).outline { position: relative; background: none; box-shadow: none; padding-inline: 1.75rem; }
+.btn.outline::before { content: ''; position: absolute; inset: 0; padding: 2px; border-radius: inherit; background: var(--blue-pink); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; transition: padding .15s; }
+.btn.outline span { background: var(--blue-pink); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.btn.outline:hover::before { padding: 3px; }
+@media (forced-colors: active) { .btn.outline { border: 2px solid; } .btn.outline span { color: LinkText; } }
 .btn.quiet { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn.quiet:hover { border-color: var(--ink); background: var(--ground-2); }
 .btn.sm { min-height: 2.75rem; padding: .5rem 1rem; font-size: .9375rem; }
