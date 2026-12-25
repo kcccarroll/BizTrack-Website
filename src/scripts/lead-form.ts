@@ -80,7 +80,7 @@ export function initLeadForm(form: HTMLFormElement) {
         body: JSON.stringify({
           schemaVersion: 1, form: kind,
           contact: { firstName: text('firstName'), lastName: text('lastName'), email: text('email'), phone: text('phone'), company: text('company') },
-          details: { services: data.getAll('services'), teamSize: text('teamSize'), preferredTime: text('preferredTime'), topic: text('topic'), message: text('message') },
+          details: { services: data.getAll('services'), teamSize: text('teamSize'), topic: text('topic'), message: text('message') },
           consent: { contact: true, at: new Date().toISOString() },
           source: { page: location.pathname, referrer: document.referrer || undefined, utm },
         }),

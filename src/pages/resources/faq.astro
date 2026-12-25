@@ -13,7 +13,7 @@ const crumbs = [{ label: 'Resources', href: '/resources/' }, { label: 'Frequentl
     <div class="srch" data-search><label for="faq-q">Search the questions</label><input id="faq-q" type="search" autocomplete="off" /><p role="status" class="muted small" data-count></p></div>
   </PageHero>
   <section class="section" style="padding-top:0"><div class="wrap">{topics.map((t) => <div class="split tp" data-topic><h2>{t}</h2><FaqList items={faqs.filter((f) => f.topic === t)} /></div>)}</div></section>
-  <CtaBand title="Still have a question?" text="Send it through the contact page, or ask us during a demo." />
+  <CtaBand title="Still have a question?" text="Send it through the contact page and we will reply by email." />
 </Base>
 <style>.srch { margin-top: 2rem; max-width: 30rem; display: grid; gap: .4rem; } label { font-weight: 600; } input { min-height: 3rem; padding: .6rem .9rem; border: 1px solid var(--ink-3); border-radius: var(--r2); } .tp { align-items: start; } .tp + .tp { margin-top: 3.5rem; } .tp h2 { font-size: 1.6rem; padding-top: .9rem; }</style>
 <script>

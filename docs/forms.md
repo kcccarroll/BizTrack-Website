@@ -1,17 +1,17 @@
 # Forms and CRM hand-off
 
-Three forms (`get-started`, `demo`, `contact`) share `src/components/LeadForm.astro` and `src/scripts/lead-form.ts`.
+Two forms (`get-started`, `contact`) share `src/components/LeadForm.astro` and `src/scripts/lead-form.ts`.
 
 Set `PUBLIC_FORM_ENDPOINT` at build time to an HTTPS address that accepts a JSON `POST`. Until it is set, the forms validate and then tell the visitor that nothing was sent.
 
 ```json
 {
   "schemaVersion": 1,
-  "form": "demo",
+  "form": "get-started",
   "contact": { "firstName": "", "lastName": "", "email": "", "phone": "", "company": "" },
-  "details": { "services": ["credit-repair", "business-funding", "other"], "teamSize": "2-5", "preferredTime": "morning", "topic": "", "message": "" },
+  "details": { "services": ["credit-repair", "business-funding", "other"], "teamSize": "2-5", "topic": "", "message": "" },
   "consent": { "contact": true, "at": "2027-01-01T12:00:00.000Z" },
-  "source": { "page": "/demo/", "referrer": "", "utm": { "utm_source": "" } }
+  "source": { "page": "/get-started/", "referrer": "", "utm": { "utm_source": "" } }
 }
 ```
 

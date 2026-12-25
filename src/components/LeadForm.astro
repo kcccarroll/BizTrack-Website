@@ -1,7 +1,7 @@
 ---
 /** Shared lead form. Field names are the API contract: see docs/forms.md before renaming. */
 import { u } from '~/config/site';
-interface Props { kind: 'get-started' | 'demo' | 'contact'; submit: string }
+interface Props { kind: 'get-started' | 'contact'; submit: string }
 const { kind, submit } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const id = (n: string) => `${kind}-${n}`;
@@ -27,8 +27,6 @@ const id = (n: string) => `${kind}-${n}`;
     <div class="fld"><label for={id('teamSize')}>Team size</label>
       <select id={id('teamSize')} name="teamSize" required><option value="">Choose one</option><option value="1">Just me</option><option value="2-5">2 to 5</option><option value="6-20">6 to 20</option><option value="21-100">21 to 100</option><option value="100+">More than 100</option></select></div>
   </>)}
-  {kind === 'demo' && <div class="fld"><label for={id('preferredTime')}>When suits you? <i>(optional)</i></label>
-    <select id={id('preferredTime')} name="preferredTime"><option value="">No preference</option><option value="morning">Weekday mornings</option><option value="afternoon">Weekday afternoons</option></select></div>}
   {kind === 'contact' && <div class="fld"><label for={id('topic')}>What is it about?</label>
     <select id={id('topic')} name="topic" required><option value="">Choose one</option><option value="product">Product question</option><option value="migration">Moving from another system</option><option value="partnership">Integration or partnership</option><option value="security">Security or privacy</option><option value="press">Press</option><option value="other">Something else</option></select></div>}
   <div class="fld"><label for={id('message')}>{kind === 'contact' ? 'Message' : 'What do you use today, and what would you change?'} {kind !== 'contact' && <i>(optional)</i>}</label>
