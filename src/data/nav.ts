@@ -1,5 +1,6 @@
 import { features } from './features';
 import { solutions } from './solutions';
+import type { TileColor, TileName } from '~/components/Tile.astro';
 
 export type NavLink = { label: string; href: string; note?: string };
 export type NavColumn = { heading: string; links: NavLink[] };
@@ -75,10 +76,31 @@ export const menus: NavMenu[] = [
   },
 ];
 
-/** The tabs in the top bar. */
-export const tabs: NavLink[] = [
-  { label: 'Credit Repair', href: '/credit-repair-crm/' },
-  { label: 'Business Funding', href: '/business-funding-crm/' },
+/** The tabs in the top bar. A tab with `items` opens a dropdown. */
+export type MenuItem = NavLink & { icon: TileName; color: TileColor };
+export type Tab = { label: string; href?: string; items?: MenuItem[] };
+export const tabs: Tab[] = [
+  { label: 'Home', href: '/' },
+  {
+    label: 'Credit Repair',
+    items: [
+      { label: 'Credit Repair Overview', href: '/credit-repair-crm/', icon: 'client', color: 'blue' },
+      { label: 'Credit Reports', href: '/features/credit-report-management/', icon: 'report', color: 'green' },
+      { label: 'Disputes', href: '/features/dispute-management/', icon: 'dispute', color: 'purple' },
+      { label: 'Print & Mail', href: '/features/printing-and-mailing/', icon: 'mail', color: 'orange' },
+      { label: 'Client Portals', href: '/features/client-portals/', icon: 'portal', color: 'teal' },
+    ],
+  },
+  {
+    label: 'Business Funding',
+    items: [
+      { label: 'Business Funding Overview', href: '/business-funding-crm/', icon: 'dollar', color: 'pink' },
+      { label: 'Funding Applications', href: '/features/funding-applications/', icon: 'form', color: 'teal' },
+      { label: 'Funding Deals', href: '/features/funding-deal-management/', icon: 'deal', color: 'orange' },
+      { label: 'Referral Partners', href: '/features/affiliate-management/', icon: 'affiliate', color: 'purple' },
+      { label: 'Billing & Payments', href: '/features/billing-and-payments/', icon: 'billing', color: 'green' },
+    ],
+  },
   { label: 'Rent Report', href: '/rent-report/' },
   { label: 'Pricing', href: '/pricing/' },
 ];
