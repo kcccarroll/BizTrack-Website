@@ -114,4 +114,4 @@ table.data tbody th { font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
-main [id] { scroll-margin-top: 9rem; }
+main [id] { scroll-margin-top: 6rem; }

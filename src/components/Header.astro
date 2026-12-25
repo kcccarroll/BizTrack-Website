@@ -1,131 +1,91 @@
 ---
-import { menus, tabs } from '~/data/nav';
+import { tabs } from '~/data/nav';
 import { site, u } from '~/config/site';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const current = (href: string) => (path === u(href) ? ('page' as const) : undefined);
+/**
+ * One bar. When the window is too narrow for every tab, the later ones move into "More".
+ * Tier 1 leaves the bar first. The breakpoints below were measured: re-check them if tabs change.
+ */
+const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Automation: 1, AI: 2, 'Print & Mail': 2, Disputes: 3, 'Client Portals': 3 };
 ---
-<aside aria-label="Announcement"><a class="topbar" href={u('/get-started/')}>Early access registration is open. <b>Join the list</b></a></aside>
 <header class="site-header" data-header>
-  <div class="wrap bar">
+  <div class="bar">
     <a class="home" href={u('/')} aria-label={`${site.name} home`}><Logo /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
       <span class="sr">Menu</span><span class="when-closed"><Icon name="menu" /></span><span class="when-open"><Icon name="close" /></span>
     </button>
     <nav id="site-nav" aria-label="Main">
-      <ul class="top">
-        {menus.map((m, i) => (
-          <li data-menu>
-            <button type="button" class="top-item" aria-expanded="false" aria-controls={`menu-${i}`}>
-              {m.label}<Icon name="chevron" size={16} />
-            </button>
-            <div class="panel" id={`menu-${i}`} style={`--cols:${m.columns.length}`}>
-              {m.columns.map((c) => (
-                <div>
-                  <p class="col-h">{c.heading}</p>
-                  <ul>
-                    {c.links.map((l) => (
-                      <li><a href={u(l.href)} aria-current={current(l.href)}>{l.label}{l.note && <small>{l.note}</small>}</a></li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </li>
-        ))}
+      <ul class="tabs">
+        {tabs.map((t) => <li class={tier[t.label] ? `t${tier[t.label]}` : undefined}><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}
+        <li class="more" data-more>
+          <button type="button" aria-expanded="false" aria-controls="more-menu">More<Icon name="chevron" size={16} /></button>
+          <ul id="more-menu">{tabs.filter((t) => tier[t.label]).map((t) => <li class={`m${tier[t.label]}`}><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}</ul>
+        </li>
       </ul>
       <div class="acts">
-        <a class="top-item" href={u('/login/')}>Log in</a>
+        <a class="login" href={u('/login/')}>Log in</a>
         <a class="btn quiet sm" href={u('/demo/')}>Book a demo</a>
         <a class="btn sm" href={u('/get-started/')}>Get started</a>
       </div>
     </nav>
   </div>
-  <nav class="tabs" aria-label="Quick tabs"><ul class="wrap">{tabs.map((t) => <li><a href={u(t.href)} aria-current={current(t.href)}>{t.label}</a></li>)}</ul></nav>
 </header>
 
 <style>
-  .topbar { display: block; text-align: center; background: var(--rainbow-button); color: #fff; padding: .55rem 1rem; font-size: .9375rem; text-decoration: none; } .topbar b { text-decoration: underline; text-underline-offset: .2em; }
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--ground); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header); }
-  .home { text-decoration: none; }
+  .bar { display: flex; align-items: center; gap: 1.25rem; min-height: var(--header); max-width: 118rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .home { text-decoration: none; flex: none; }
   #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; }
-  .top, .acts { display: flex; align-items: center; gap: .15rem; }
-  .acts { gap: .6rem; }
-  .top-item { display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .75rem; border: 0; background: none; font-size: 1rem; font-weight: 500; text-decoration: none; border-radius: var(--r2); white-space: nowrap; }
-  .top-item:hover, .top-item[aria-expanded='true'] { background: var(--ground-2); }
-  .top-item :global(svg) { transition: transform .15s; }
-  .top-item[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .tabs, .acts { display: flex; align-items: center; flex: none; }
+  .tabs > li { flex: none; } .acts { gap: .5rem; }
+  .tabs a, .more > button, .login { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+  .tabs a:hover, .tabs a[aria-current], .login:hover, .more > button:hover { color: var(--credit-deep); }
+  .tabs > li > a::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--rainbow); opacity: 0; transition: opacity .15s; }
+  .tabs > li > a:hover::after, .tabs > li > a[aria-current]::after { opacity: 1; }
+  .more { position: relative; display: none; } .more :global(svg) { transition: transform .15s; } .more [aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .more ul { display: none; position: absolute; top: calc(100% + .5rem); right: 0; min-width: 13rem; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r2); box-shadow: var(--shadow); }
+  .more [aria-expanded='true'] + ul { display: block; } .more ul a { border-radius: 6px; } .more ul a:hover { background: var(--ground-2); }
   .burger { display: none; }
-  .tabs { background: #fff; border-top: 1px solid var(--line); } .tabs ul { display: flex; justify-content: space-between; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
-  .tabs li { flex: none; } .tabs a { position: relative; display: grid; place-items: center; min-height: 3rem; padding: 0 .65rem; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
-  .tabs a::after { content: ''; position: absolute; inset: auto .4rem 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--rainbow); opacity: 0; transition: opacity .15s; } .tabs a:hover::after, .tabs a[aria-current]::after { opacity: 1; } .tabs a:focus-visible { outline-offset: -3px; } .tabs a:hover, .tabs a[aria-current] { color: var(--credit-deep); }
-  .panel { display: none; }
-  .col-h { font-size: .875rem; color: var(--ink-3); padding: 0 .75rem; margin-bottom: .35rem; }
-  .panel a { display: block; padding: .55rem .75rem; border-radius: var(--r2); text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1.35; }
-  .panel a:hover { background: var(--ground-2); }
-  .panel a[aria-current] { color: var(--credit-deep); }
-  .panel small { display: block; font-weight: 400; font-size: .9rem; color: var(--ink-2); }
 
-  @media (min-width: 66.01rem) {
-    .top > li { position: relative; }
-    [aria-expanded='true'] + .panel { display: grid; }
-    .panel { position: absolute; top: calc(100% + .6rem); left: 0; width: calc(var(--cols) * 17.5rem); grid-template-columns: repeat(var(--cols), minmax(0,1fr)); gap: 1rem; padding: 1.25rem .75rem; background: var(--ground); border: 1px solid var(--line); border-radius: var(--r3); box-shadow: var(--shadow); }
+  @media (min-width: 67.01rem) {
+    .m2, .m3 { display: none; }
+    @media (max-width: 102rem) { .t1 { display: none; } .more { display: block; } }
+    @media (max-width: 87.5rem) { .t2 { display: none; } .m2 { display: block; } }
+    @media (max-width: 77.5rem) { .t3 { display: none; } .m3 { display: block; } }
   }
-  @media (max-width: 66rem) {
+  @media (max-width: 67rem) {
     .bar { justify-content: space-between; }
     .burger { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-2); border-radius: var(--r2); background: none; }
-    .when-open, .burger[aria-expanded='true'] .when-closed { display: none; }
-    .burger[aria-expanded='true'] .when-open { display: block; }
-    #site-nav { display: none; position: absolute; z-index: 2; inset: var(--header) 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; background: var(--ground); padding: 1rem var(--gutter) 3rem; }
+    .when-open, .burger[aria-expanded='true'] .when-closed { display: none; } .burger[aria-expanded='true'] .when-open { display: block; }
+    #site-nav { display: none; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; background: var(--ground); padding: 1rem var(--gutter) 3rem; }
     .open #site-nav { display: flex; }
-    .top { flex-direction: column; align-items: stretch; gap: 0; }
-    .top > li { border-bottom: 1px solid var(--line); }
-    .top-item { width: 100%; min-height: 3.5rem; justify-content: space-between; padding: 0; font: 600 1.25rem var(--display); }
-    .top-item:hover, .top-item[aria-expanded='true'] { background: none; }
-    [aria-expanded='true'] + .panel { display: block; padding-bottom: 1rem; }
-    .panel > div + div { margin-top: 1rem; }
-    .col-h, .panel a { padding-inline: 0; }
-    .acts { flex-direction: column; align-items: stretch; margin-top: 1rem; }
-    .acts .top-item { order: 3; justify-content: center; font: 600 1rem var(--body); }
-    .acts .btn:not(.quiet) { order: -1; }
+    .tabs { flex-direction: column; align-items: stretch; } .tabs > li { border-bottom: 1px solid var(--line); } .tabs > li > a { min-height: 3.25rem; padding: 0; font: 650 1.1875rem var(--display); } .tabs > li > a::after { display: none; }
+    .acts { flex-direction: column; align-items: stretch; margin-top: 1rem; } .login { order: 3; justify-content: center; font-size: 1rem; } .acts .btn:not(.quiet) { order: -1; }
   }
 </style>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const burger = header.querySelector<HTMLButtonElement>('[data-burger]')!;
-  const items = [...header.querySelectorAll<HTMLElement>('[data-menu]')];
-  const btn = (li: HTMLElement) => li.querySelector('button')!;
-  const closeAll = (except?: HTMLElement) =>
-    items.forEach((li) => li !== except && btn(li).setAttribute('aria-expanded', 'false'));
+  const more = header.querySelector<HTMLElement>('[data-more]')!;
+  const moreBtn = more.querySelector('button')!;
+  const setMore = (open: boolean) => moreBtn.setAttribute('aria-expanded', String(open));
   const setNav = (open: boolean) => {
     header.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
-    if (open) header.scrollIntoView();
   };
-
   burger.addEventListener('click', () => setNav(!header.classList.contains('open')));
-  items.forEach((li) => {
-    btn(li).addEventListener('click', () => {
-      const open = btn(li).getAttribute('aria-expanded') === 'true';
-      closeAll(li);
-      btn(li).setAttribute('aria-expanded', String(!open));
-    });
-    // Tabbing out of a desktop menu closes it.
-    li.addEventListener('focusout', (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (next && !li.contains(next) && !header.classList.contains('open')) btn(li).setAttribute('aria-expanded', 'false');
-    });
-  });
-  document.addEventListener('click', (e) => { if (!header.contains(e.target as Node)) closeAll(); });
+  moreBtn.addEventListener('click', () => setMore(moreBtn.getAttribute('aria-expanded') !== 'true'));
+  more.addEventListener('focusout', (e) => { if (e.relatedTarget && !more.contains(e.relatedTarget as Node)) setMore(false); });
+  document.addEventListener('click', (e) => { if (!more.contains(e.target as Node)) setMore(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    const open = items.find((li) => btn(li).getAttribute('aria-expanded') === 'true');
-    if (open) { closeAll(); btn(open).focus(); }
+    if (moreBtn.getAttribute('aria-expanded') === 'true') { setMore(false); moreBtn.focus(); }
     else if (header.classList.contains('open')) { setNav(false); burger.focus(); }
   });
-  matchMedia('(min-width: 66.01rem)').addEventListener('change', () => { setNav(false); closeAll(); });
+  matchMedia('(min-width: 67.01rem)').addEventListener('change', () => { setNav(false); setMore(false); });
 </script>

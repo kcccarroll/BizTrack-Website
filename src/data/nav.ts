@@ -75,7 +75,7 @@ export const menus: NavMenu[] = [
   },
 ];
 
-/** The always-visible tab row under the main menu. */
+/** The tabs in the top bar. On narrower screens some move into "More": see Header.astro. */
 export const tabs: NavLink[] = [
   { label: 'Tour', href: '/tour/' },
   { label: 'All features', href: '/features/' },
