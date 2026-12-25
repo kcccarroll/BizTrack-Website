@@ -5,6 +5,7 @@ import Crumbs from '~/components/Crumbs.astro';
 import CtaButtons from '~/components/CtaButtons.astro';
 import CtaBand from '~/components/CtaBand.astro';
 import PlannedNote from '~/components/PlannedNote.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import Mock from '~/components/Mock.astro';
 import Blocks from '~/components/Blocks.astro';
 import Capabilities from '~/components/Capabilities.astro';
@@ -15,16 +16,17 @@ import { features, type Feature } from '~/data/features';
 export const getStaticPaths = () => features.map((f) => ({ params: { slug: f.slug }, props: { f } }));
 const { f } = Astro.props as { f: Feature };
 const hl = areaFor(`/features/${f.slug}/`);
+const hue = (['blue', 'coral', 'green', 'purple', 'orange', 'teal', 'pink', 'gold'] as TileColor[])[features.indexOf(f) % 8];
 const crumbs = [{ label: 'Features', href: '/features/' }, { label: f.name, href: `/features/${f.slug}/` }];
 ---
 <Base title={f.title} description={f.description} crumbs={crumbs}>
   <section class="fh wash"><div class="wrap"><Crumbs items={crumbs} />
-    <div class="split"><div class="split-copy"><h1><Tone text={f.h1} /></h1><p class="lede">{f.intro}</p><CtaButtons /><PlannedNote /></div><Mock name={f.mock} /></div></div></section>
+    <div class="split"><div class="split-copy"><h1><Tone text={f.h1} /></h1><p class="lede">{f.intro}</p><CtaButtons /><PlannedNote /></div><div class="art"><span class="fl"><Tile name={f.icon as TileName} color={hue} size={84} tilt={7} /></span><Mock name={f.mock} /></div></div></div></section>
   {hl && <section class="section"><div class="wrap"><div class="head"><h2>{f.name} <span class="hue">highlights</span></h2><p class="lede">{hl.line}</p></div><HighlightCards items={hl.items} /></div></section>}
   <Blocks blocks={f.blocks} />
   <Capabilities ids={f.groups} />
   <FeatureLinks slugs={f.related} />
   <CtaBand />
 </Base>
-<style> .fh { padding-block: clamp(2rem, 4vw, 3rem) var(--section); }
+<style> .art { position: relative; } .fl { position: absolute; z-index: 1; top: -2.1rem; right: -1.3rem; } @media (max-width: 40rem) { .fl { right: -.4rem; } .fl :global(.tile) { font-size: 58px !important; } } .fh { padding-block: clamp(2rem, 4vw, 3rem) var(--section); }
   .fh + :global(.section:not(.alt)) { padding-top: var(--section) !important; } h1 { font-size: clamp(2.2rem, 4.2vw, 3.2rem); } .fh .split-copy > :global(* + *) { margin-top: 1.4rem; } </style>

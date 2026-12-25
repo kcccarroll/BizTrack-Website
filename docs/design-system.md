@@ -18,7 +18,7 @@ The future application can start from `src/styles/tokens.css`.
 
 The blue and pink pair passes the separation checks for color-blind readers. Always add a label as well.
 
-**Type.** Schibsted Grotesk for headings, Hanken Grotesk for text. Both are self-hosted under open licenses.
+**Type.** Plus Jakarta Sans for headings, Inter for text. Both are self-hosted under open licenses.
 
 **Reusable parts.** `PageHero`, `Stage` (color field behind a preview), `Mock` (previews), `Blocks` (content sections from data), `Capabilities` (status lists), `FaqList`, `LeadForm`, `CtaBand`, `Go` (text link), `Icon`.
 
@@ -29,3 +29,5 @@ The blue and pink pair passes the separation checks for color-blind readers. Alw
 **Page rhythm.** No dark backgrounds. Openings use `.wash` (pale rainbow), sections are white or pale, and `.bright` (full color) is for the feature cards and the closing banner. Section headings are centered and two-tone.
 
 **Tabs and highlights.** The tabs in the single top bar are `tabs` in `src/data/nav.ts`. The homepage showcase is `src/components/Showcase.astro`. The 18 product tabs and the tour come from `src/data/screens.ts`. Highlight cards come from `src/data/highlights.ts` and appear on `/features/` and each feature page.
+
+**Look.** Shared with the Bolt Funding site: soft glow backgrounds (`--wash`), rounded white cards, dotted tint cards (`--dots`), pill buttons, thick underlines under key heading words (`.hue`), green check circles (`.ticks`) and 3D icon tiles (`Tile.astro`). `.btn.fill` is for the one main action on a screen.

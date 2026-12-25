@@ -43,7 +43,7 @@ const tabs = [
   /* Sizes follow the panel, not the screen: the showcase sits beside another panel on wide windows. */
   [data-tabs] { container-type: inline-size; }
   .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 1.75rem; }
-  .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 12px; border: 2px solid #8cc4ff; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
+  .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 99px; border: 2px solid #cfe0fb; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
   .tl button:not([aria-selected='true']):hover { border-color: var(--credit); } .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; color: var(--credit-deep); box-shadow: 0 10px 24px -10px rgb(0 104 255 / .6); }
   .pnl { display: grid; gap: 1.5rem; justify-items: center; } .pnl[hidden] { display: none; }
   figure { margin: 0; } figcaption { font-size: .8125rem; color: var(--ink-3); text-align: center; margin-top: .75rem; }

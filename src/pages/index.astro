@@ -33,8 +33,8 @@ const stageText = ['Start with one service and a process you can follow from the
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
   <section class="hero wash"><div class="wrap">
-    <div class="say"><h1>Two Big Industries - <span class="hue">One Exclusive Platform</span></h1>
-      <div class="btns"><a class="btn outline" href={u('/tour/')}><span>See It In Action</span></a><a class="btn" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div>
+    <div class="say"><h1>Two Big Industries - <br /><span class="hue">One Exclusive Platform</span></h1>
+      <div class="btns"><a class="btn" href={u('/tour/')}>See It In Action</a><a class="btn fill" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div>
       <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p></div>
     <Devices />
   </div></section>
@@ -139,22 +139,21 @@ const stageText = ['Start with one service and a process you can follow from the
   <CtaBand title="Everything your business needs." accent="Finally, in one place." text="Take the tour, look through the features and register for early access." />
 </Base>
 <style>
-  .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
-  .hero::before { content: ''; position: absolute; inset: 0 -12% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
+  .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(4rem, 6vw, 5.5rem); }
   .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; }
   /* Stacked headline: the size follows the column, so the first line never breaks. */
-  .say { container-type: inline-size; } .say h1 { font-size: min(10.3cqi, 4.25rem); } .say h1 .hue { display: block; }
+  .say { container-type: inline-size; } .say h1 { font-size: min(10.3cqi, 4.25rem); }
   .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }
-  .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
+  .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: var(--dots), linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: var(--dots), linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
   @media (max-width: 70rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 52rem; } }
   .one { max-width: none; } @media (min-width: 60rem) { .one h2 { white-space: nowrap; font-size: min(2.45rem, 3vw); } }
   .prod { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
-  article { box-shadow: 0 0 0 1px var(--line), var(--shadow); overflow: hidden; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 1rem; background: var(--cool) top / 100% 8px no-repeat, var(--ground); border-radius: var(--r3); padding: clamp(1.25rem, 3vw, 2.25rem); } article.fu { background: var(--warm) top / 100% 8px no-repeat, var(--ground); }
+  article { overflow: hidden; display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 1rem; background: var(--dots), var(--credit-tint); border-radius: var(--r3); padding: clamp(1.25rem, 3vw, 2.25rem); } article.fu { background: var(--dots), var(--funding-tint); }
   article h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); } article h3 { display: grid; justify-items: center; gap: 1rem; text-align: center; }
   .ai td { width: 50%; }
   .bi { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 4rem; align-items: end; margin-bottom: 2.5rem; }
-  @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } .prod { grid-auto-rows: 1fr; } article { grid-template-rows: none; grid-row: auto; align-content: start; } }
+  @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .prod { grid-auto-rows: 1fr; } article { grid-template-rows: none; grid-row: auto; align-content: start; } }
   @media (max-width: 40rem) { .say .btn { width: 100%; } }
 </style>

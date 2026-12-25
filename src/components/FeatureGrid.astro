@@ -9,9 +9,9 @@ const cycle: TileColor[] = ['blue', 'coral', 'green', 'purple', 'orange', 'teal'
 ))}</ul>
 <style>
   .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
-  li { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r3); overflow: hidden; }
-  a { display: block; height: 100%; padding: 1.5rem 1.4rem 1.75rem; text-decoration: none; transition: background .15s; } a:hover { background: var(--ground-2); }
+  li { background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: var(--r3); overflow: hidden; box-shadow: var(--shadow); }
+  a { display: block; height: 100%; padding: 1.75rem 1.2rem 1.8rem; text-align: center; text-decoration: none; transition: background .15s; } a:hover { background: var(--ground-2); }
     strong { display: block; font: 620 1.125rem/1.25 var(--display); margin: 1rem 0 .4rem; } .tx { color: var(--ink-2); font-size: 1rem; line-height: 1.45; display: block; }
   @media (max-width: 64rem) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (max-width: 34rem) { .grid { grid-template-columns: minmax(0,1fr); } a { display: grid; grid-template-columns: 4.25rem minmax(0,1fr); padding: 1.1rem 1rem; } strong { margin: 0 0 .2rem; } a :global(.tile) { grid-row: span 2; } }
+  @media (max-width: 34rem) { .grid { grid-template-columns: minmax(0,1fr); } a { text-align: left; display: grid; grid-template-columns: 4.25rem minmax(0,1fr); padding: 1.1rem 1rem; } strong { margin: 0 0 .2rem; } a :global(.tile) { grid-row: span 2; } }
 </style>

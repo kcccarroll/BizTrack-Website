@@ -8,7 +8,7 @@ const cols = n % 4 === 0 || n === 7 ? 4 : 3;
 <style>
   .hc { display: grid; grid-template-columns: repeat(var(--cols), minmax(0,1fr)); gap: 1rem; }
   .hc > li { background: #fff; border: 1px solid var(--line); border-radius: var(--r3); padding: 1.4rem 1.4rem 1.5rem; box-shadow: 0 10px 26px -20px rgb(20 22 43 / .5); }
-  h3 { font-size: 1.1875rem; } p { color: var(--ink-2); margin: .45rem 0 .9rem; font-size: 1rem; line-height: 1.45; } .ticks { font-size: .9875rem; line-height: 1.35; } .ticks > li + li { margin-top: .4rem; } .ticks > li::before { top: .12em; border-color: var(--h3); }
+  h3 { font-size: 1.1875rem; } p { color: var(--ink-2); margin: .45rem 0 .9rem; font-size: 1rem; line-height: 1.45; } .ticks { font-size: .9875rem; line-height: 1.35; } .ticks > li + li { margin-top: .4rem; }
   @media (max-width: 66rem) { .hc { grid-template-columns: repeat(2, minmax(0,1fr)); } }
   @media (max-width: 44rem) { .hc { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: .25rem var(--gutter) 1.25rem; scroll-padding-inline: var(--gutter); } .hc > li { flex: 0 0 82%; scroll-snap-align: start; } }
 </style>

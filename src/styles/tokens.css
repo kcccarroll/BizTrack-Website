@@ -12,10 +12,9 @@
   --cool: linear-gradient(100deg, #00e0c6, #00bdff 28%, #2f7bff 58%, #8a4dff);
   --warm: linear-gradient(100deg, #f531c4, #ff3d7f 30%, #ff6a3d 62%, #ffc61a);
   --rainbow: linear-gradient(100deg, #00e0c6, #00bdff 14%, #2f7bff 29%, #8a4dff 44%, #f531c4 60%, #ff3d5e 74%, #ff8a1f 87%, #ffd21a);
-  /* Button: white text stays above 4.5:1. Text: large headlines only, above 3:1 on white. */
+  /* Button fill keeps white text above 4.5:1. blue-pink draws headline underlines and button borders. */
   --blue-pink: linear-gradient(100deg, #1452f0, #8a2bff 50%, #cf0090);
   --rainbow-button: linear-gradient(100deg, #1a5cff, #8a2bff 34%, #d1009a 68%, #e60039);
-  --rainbow-text: linear-gradient(100deg, #0a84ff, #8f3dff 34%, #f0179f 66%, #ff3b3b);
   --h1: #0099c2; --h2: #1f6bff; --h3: #7a3dff; --h4: #b52bf0; --h5: #f0179f; --h6: #ff2f4f; --h7: #e87400; --h8: #00a07a;
 
   --ink: #14162b;
@@ -24,8 +23,12 @@
   --line: #e0e2ec;
   --line-2: #c7cad9;
   --ground: #ffffff;
-  --ground-2: #f5f6fb;
-  --wash: linear-gradient(100deg, #e2fbf6, #e4f1ff 30%, #f1eaff 55%, #ffeaf5 78%, #fff5dc); /* pale rainbow, safe behind text */
+  --ground-2: #f7f5fd;
+  --wash: radial-gradient(circle at 88% 30%, #dccfff 0, #dccfff00 48%), radial-gradient(circle at 55% 110%, #ffdcee 0, #ffdcee00 46%), linear-gradient(#f7f4ff, #fdfcff); /* soft violet and pink glow, safe behind text */
+  --wash-credit: radial-gradient(circle at 85% 35%, #c3d9ff 0, #c3d9ff00 50%), linear-gradient(#f1f6ff, #fbfdff);
+  --wash-funding: radial-gradient(circle at 85% 35%, #ffcfe3 0, #ffcfe300 50%), linear-gradient(#fff3f8, #fffcfd);
+  --dots: radial-gradient(rgb(106 43 224 / .11) 1.4px, transparent 1.7px) 0 0 / 18px 18px;
+  --yes: #0f9d4f;           /* tick circles */
   --action: #6a2be0;        /* primary actions inside product previews */
 
   --warn: #8a5a00;
@@ -33,14 +36,14 @@
   --bad: #b3261e;
   --bad-tint: #fbe6e4;
 
-  --display: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Plus Jakarta Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
 
   --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2rem; --s6: 3rem; --s7: 4.5rem;
   --section: clamp(3.75rem, 7.5vw, 6.25rem);
   --wrap: 76rem;
   --gutter: clamp(1.125rem, 4vw, 2.5rem);
-  --r1: 4px; --r2: 10px; --r3: 20px;
-  --shadow: 0 1px 2px rgb(20 22 43 / .06), 0 18px 48px -18px rgb(20 22 43 / .28);
+  --r1: 4px; --r2: 14px; --r3: 24px;
+  --shadow: 0 1px 2px rgb(20 22 43 / .05), 0 26px 52px -28px rgb(70 45 150 / .42);
   --header: 4.25rem;
 }
