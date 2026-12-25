@@ -16,6 +16,7 @@ import HighlightCards from '~/components/HighlightCards.astro';
 import { areas, highlightCount } from '~/data/highlights';
 import { screens } from '~/data/screens';
 import FaqList from '~/components/FaqList.astro';
+import Icon from '~/components/Icon.astro';
 import Go from '~/components/Go.astro';
 import { faqs } from '~/data/faqs';
 import { solutions } from '~/data/solutions';
@@ -30,9 +31,9 @@ const stageText = ['Start with one service and a process you can follow from the
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
   <section class="hero wash"><div class="wrap">
-    <div><h1>Two industries. <span class="hue">One&nbsp;powerful platform.</span></h1>
-      <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p>
-      <a class="btn outline" href={u('/get-started/')}><span>Get started</span></a></div>
+    <div class="say"><h1>Two Big Industries - <span class="hue">One Exclusive Platform</span></h1>
+      <div class="btns"><a class="btn outline" href={u('/tour/')}><span>See It In Action</span></a><a class="btn" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div>
+      <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p></div>
     <Devices />
   </div></section>
 
@@ -138,8 +139,10 @@ const stageText = ['Start with one service and a process you can follow from the
 <style>
   .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem, 5vw, 4.5rem) clamp(5rem, 9vw, 8rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
   .hero::before { content: ''; position: absolute; inset: 0 -12% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
-  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; } .hero h1 + .lede { margin-top: 1.4rem; }
-  .hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); }
+  .hero .wrap { position: relative; max-width: 108rem; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 2.5rem clamp(2rem,3.5vw,4rem); align-items: center; }
+  /* The headline scales with its column so it always stays on one line. */
+  .say { container-type: inline-size; } .say h1 { font-size: 4.7cqi !important; white-space: nowrap; line-height: 1.15; letter-spacing: -.03em; }
+  .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }
   .prod { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; }
@@ -148,4 +151,5 @@ const stageText = ['Start with one service and a process you can follow from the
   .ai td { width: 50%; }
   .bi { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem 4rem; align-items: end; margin-bottom: 2.5rem; }
   @media (max-width: 54rem) { .hero .wrap, .prod, .bi { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } .prod { grid-auto-rows: 1fr; } article { grid-template-rows: none; grid-row: auto; align-content: start; } }
+  @media (max-width: 40rem) { .say h1 { font-size: 9cqi !important; } .say h1 .hue { display: block; } .say .btn { width: 100%; } }
 </style>
