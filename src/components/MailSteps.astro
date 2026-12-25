@@ -4,8 +4,8 @@ const s: [IconName, string, string][] = [['dispute', 'Prepare', 'Draft from the 
 ---
 <ol>{s.map(([i, t, d]) => <li><span class="ic"><Icon name={i} size={40} /></span><h3>{t}</h3><p class="muted">{d}</p></li>)}</ol>
 <style>
-  ol { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2rem 1.5rem; text-align: center; } li { position: relative; } .ic { display: grid; place-items: center; width: 7rem; height: 7rem; margin: 0 auto 1.1rem; border-radius: 50%; color: #fff; background: #0a62e0; }
-  li:nth-child(2) .ic { background: #7a3dff; } li:nth-child(3) .ic { background: #d1009a; } li:nth-child(4) .ic { background: #e60039; } p { max-width: 15rem; margin: .4rem auto 0; }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2rem 1.5rem; text-align: center; } li { position: relative; } .ic { display: grid; place-items: center; width: 7rem; height: 7rem; margin: 0 auto 1.1rem; border-radius: 50%; color: #fff; background: #f01c34; }
+  li:nth-child(2) .ic { background: #0c9c40; } li:nth-child(3) .ic { background: #0a6cff; } li:nth-child(4) .ic { background: #8a24e0; } p { max-width: 15rem; margin: .4rem auto 0; }
   li + li::before { content: ''; position: absolute; top: 3.4rem; right: calc(50% + 4.4rem); width: calc(100% - 7.3rem); border-top: 5px dotted var(--line-2); }
   @media (max-width: 52rem) { ol { grid-template-columns: repeat(2, minmax(0,1fr)); } li + li::before { display: none; } }
 </style>

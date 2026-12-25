@@ -3,11 +3,8 @@
  * Colours and fonts live in src/styles/tokens.css. The logo is src/components/Logo.astro.
  */
 export const site = {
-  /** PLACEHOLDER. Working name only: not cleared for trademark or domain use. */
-  name: 'Twofold',
-  /** Name shown in the browser tab, after the page title. */
-  tabName: 'CredTech',
-  legalName: 'Twofold (working name)',
+  name: 'CredTech',
+  legalName: 'CredTech',
   tagline: 'Two industries. One powerful platform.',
   description:
     'One CRM for credit repair companies and business funding brokers. Manage clients, disputes, applications, deals and communication from a single client record.',

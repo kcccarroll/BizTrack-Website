@@ -1,7 +1,6 @@
 ---
 import { menus, legalLinks } from '~/data/nav';
 import { site, u } from '~/config/site';
-import Logo from './Logo.astro';
 const [platform, features, solutions, resources] = menus;
 const cols = [
   { h: 'Platform', links: platform.columns.flatMap((c) => c.links) },
@@ -22,7 +21,7 @@ const cols = [
       ))}
     </div>
     <div class="base">
-      <a href={u('/')} aria-label={`${site.name} home`} class="home"><Logo id="logo-spectrum-footer" /></a>
+      <a href={u('/')} aria-label={`${site.name} home`} class="home"><img src={u('/logo-round.png')} width="112" height="112" alt={site.name} loading="lazy" /></a>
       <p>{site.name} builds software for credit repair and business funding companies. We do not provide credit repair services, make loans or arrange financing.</p>
       <ul class="legal">{legalLinks.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
       <p>© {new Date().getFullYear()} {site.legalName}</p>

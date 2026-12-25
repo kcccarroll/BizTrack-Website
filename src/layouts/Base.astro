@@ -18,7 +18,7 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, crumbs = [], schema = [], type = 'website', noindex = false } = Astro.props;
-const fullTitle = Astro.url.pathname === u('/') ? title : `${title} | ${site.tabName}`;
+const fullTitle = Astro.url.pathname === u('/') ? title : `${title} | ${site.name}`;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const canonical = abs(Astro.url.pathname);
 const card = abs(u('/social-card.png'));

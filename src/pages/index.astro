@@ -25,7 +25,7 @@ const stages = solutions.filter((s) => ['entrepreneurs-and-startups', 'growing-b
   .sort((a, b) => ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].indexOf(a.slug) - ['entrepreneurs-and-startups', 'growing-businesses', 'financial-services-companies', 'enterprise'].indexOf(b.slug));
 const stageText = ['Start with one service and a process you can follow from the first client.', 'Share queues, hand off follow-up and stop building the weekly report by hand.', 'Run several services with separate teams and one view of the client.', 'Set policy across offices, with roles, approvals and a full audit history.'];
 ---
-<Base title={`${site.tabName}: CRM for Credit Repair and Business Funding`} description={site.description}
+<Base title={`${site.name}: CRM for Credit Repair and Business Funding`} description={site.description}
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
   <section class="hero wash"><div class="wrap">
@@ -95,7 +95,7 @@ const stageText = ['Start with one service and a process you can follow from the
   <section class="section alt"><div class="wrap"><div class="head"><h2>Feature <span class="hue">highlights</span></h2><p class="lede">A dozen of the {highlightCount} we have planned.</p></div><HighlightCards items={spot} /><p style="text-align:center;margin-top:2rem"><Go href="/features/">See all {highlightCount} highlights</Go></p></div></section>
 
   <section class="section bright"><div class="wrap">
-    <div class="head"><h2>The tools behind both services</h2><p class="lede">Shared where sharing helps, separate where the work is different.</p></div>
+    <div class="head panel"><h2>The tools <span class="hue">behind both services</span></h2><p class="lede">Shared where sharing helps, separate where the work is different.</p></div>
     <FeatureGrid />
   </div></section>
 

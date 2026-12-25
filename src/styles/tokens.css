@@ -1,31 +1,31 @@
 /* Design tokens. Rebrand by editing this file: nothing else hardcodes a colour or font. */
 :root {
   /* Service colours. The pair is checked for colour-blind separation; re-check if you change it. */
-  --credit: #1f6bff;
-  --credit-deep: #0b47c9;   /* text on white, fields behind white text */
-  --credit-tint: #e3edff;
-  --funding: #ff2f74;
-  --funding-deep: #b80f4c;
-  --funding-tint: #ffe6ef;
+  --credit: #0068ff;
+  --credit-deep: #0048c2;   /* text on white, fields behind white text */
+  --credit-tint: #e0eeff;
+  --funding: #f0047f;
+  --funding-deep: #b3005c;
+  --funding-tint: #ffe4f2;
 
-  /* The spectrum. Cool half is credit repair, warm half is funding, the whole is the platform. */
-  --cool: linear-gradient(100deg, #00e0c6, #00bdff 28%, #2f7bff 58%, #8a4dff);
-  --warm: linear-gradient(100deg, #f531c4, #ff3d7f 30%, #ff6a3d 62%, #ffc61a);
-  --rainbow: linear-gradient(100deg, #00e0c6, #00bdff 14%, #2f7bff 29%, #8a4dff 44%, #f531c4 60%, #ff3d5e 74%, #ff8a1f 87%, #ffd21a);
+  /* The spectrum. Sampled from the CredTech logo. Cool half is credit repair, warm half is funding, the whole is the platform. */
+  --cool: linear-gradient(100deg, #98f307, #12cf52 18%, #02c9ea 44%, #017ff9 70%, #8a1fe0);
+  --warm: linear-gradient(100deg, #c800c8, #f5009a 18%, #ff1f3d 42%, #ff7a00 68%, #ffe000);
+  --rainbow: linear-gradient(100deg, #f5009a, #ff1f3d 12%, #ff7a00 24%, #ffd800 37%, #98f307 47%, #12cf52 57%, #02c9ea 69%, #017ff9 81%, #3a3ff5 90%, #8a1fe0);
   /* Button: white text stays above 4.5:1. Text: large headlines only, above 3:1 on white. */
   --blue-pink: linear-gradient(100deg, #1452f0, #8a2bff 50%, #cf0090);
-  --rainbow-button: linear-gradient(100deg, #1a5cff, #8a2bff 34%, #d1009a 68%, #e60039);
-  --rainbow-text: linear-gradient(100deg, #0a84ff, #8f3dff 34%, #f0179f 66%, #ff3b3b);
-  --h1: #0099c2; --h2: #1f6bff; --h3: #7a3dff; --h4: #b52bf0; --h5: #f0179f; --h6: #ff2f4f; --h7: #e87400; --h8: #00a07a;
+  --rainbow-button: linear-gradient(100deg, #0a5cff, #8420e6 36%, #e0007a 70%, #e0142c);
+  --rainbow-text: linear-gradient(100deg, #ea6400, #ff2438 18%, #f0008c 38%, #8a24e0 60%, #0078f0 80%, #0a9a3c);
+  --h1: #f0007f; --h2: #ff2438; --h3: #ea6a00; --h4: #0c9c40; --h5: #0093b8; --h6: #0a6cff; --h7: #4b4df5; --h8: #8a24e0;
 
-  --ink: #14162b;
+  --ink: #07172e;
   --ink-2: #4d5068;
   --ink-3: #666a83;
   --line: #e0e2ec;
   --line-2: #c7cad9;
   --ground: #ffffff;
   --ground-2: #f5f6fb;
-  --wash: linear-gradient(100deg, #e2fbf6, #e4f1ff 30%, #f1eaff 55%, #ffeaf5 78%, #fff5dc); /* pale rainbow, safe behind text */
+  --wash: linear-gradient(100deg, #ffe6f4, #ffeadf 20%, #fff8d2 38%, #e3fbe4 56%, #ddf6ff 76%, #eee6ff); /* pale rainbow, safe behind text */
   --action: #6a2be0;        /* primary actions inside product previews */
 
   --warn: #8a5a00;

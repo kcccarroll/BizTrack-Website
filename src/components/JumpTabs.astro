@@ -7,7 +7,7 @@ const { items, label } = Astro.props;
 <style>
   .jt { position: sticky; top: var(--header); z-index: 20; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px -18px rgb(20 22 43 / .5); }
   ul { display: flex; flex-wrap: wrap; gap: .4rem; padding-block: .7rem; } a { display: block; padding: .4rem .8rem; border: 2px solid var(--line); border-radius: var(--r2); font-weight: 650; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
-  a:hover { border-color: var(--h3); } a[aria-current] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; }
+  a:hover { border-color: var(--credit); } a[aria-current] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; }
   @media (max-width: 66rem) { ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } a { min-height: 2.75rem; display: grid; place-items: center; } li { flex: none; } }
 </style>
 <script>
