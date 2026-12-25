@@ -1,14 +1,9 @@
 ---
 import Base from '~/layouts/Base.astro';
 import PlannedNote from '~/components/PlannedNote.astro';
-import CtaBand from '~/components/CtaBand.astro';
-import FaqList from '~/components/FaqList.astro';
-import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
-import { faqs } from '~/data/faqs';
-import { plans, compare, usd } from '~/data/pricing';
+import { plans, usd } from '~/data/pricing';
 import { u } from '~/config/site';
-const columns = ['Credit Repair', 'Both', 'Business Funding'];
 const yearly = plans.some((p) => p.yearly !== null);
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
@@ -31,17 +26,6 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
     </div>
     <div class="pnote"><PlannedNote /></div>
   </div></section>
-
-  <section class="section"><div class="wrap">
-    <div class="head"><h2><Tone text="What each service covers" /></h2></div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Service comparison"><table class="cmp">
-      <thead><tr><th scope="col">Feature</th>{columns.map((c, i) => <th scope="col"><span class="lg">{c}</span><span class="shrt">{['Credit', 'Both', 'Funding'][i]}</span></th>)}</tr></thead>
-      {compare.map((g) => <tbody><tr class="grp"><th colspan="4" scope="colgroup">{g.group}</th></tr>{g.rows.map(([f, ...v]) => <tr><th scope="row">{f}</th>{v.map((x) => <td>{x ? <span class="yes"><span class="sr">Included</span></span> : <span class="no"><span class="sr">Not included</span></span>}</td>)}</tr>)}</tbody>)}
-    </table></div>
-  </div></section>
-
-  <section class="section alt"><div class="wrap split"><div class="split-copy" style="align-self:start"><h2><Tone text="Pricing questions" /></h2></div><FaqList items={faqs.filter((f) => f.topic === 'Pricing and access')} /></div></section>
-  <CtaBand title="Set up your account" accent="in a few short steps." text="Tell us about your business and pick your services." />
 </Base>
 <style>
   .top { padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .top .head { margin-bottom: clamp(2rem,4vw,3.25rem); }
