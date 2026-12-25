@@ -1,5 +1,5 @@
 ---
-const kpis = [['Revenue this month', '$84k', '#0a5cff'], ['Credit repair', '$46k', '#8420e6'], ['Funding', '$38k', '#d6006f'], ['New clients', '28', '#0a7f35']] as const;
+const kpis = [['Revenue this month', '$84k', '#1a5cff'], ['Credit repair', '$46k', '#7331e0'], ['Funding', '$38k', '#b81fa0'], ['New clients', '28', '#0b47c9']] as const;
 const pts = [38, 52, 44, 66, 58, 74, 69, 88, 80, 104, 96, 118];
 const X = (i: number) => 10 + i * 49, line = pts.map((v, i) => `${i ? 'L' : 'M'}${X(i)} ${140 - v}`).join('');
 const alerts = [['Letter approved', 'Delgado, round 2'], ['Offer received', 'Kapoor Dental'], ['Document uploaded', 'Boyd Freight'], ['Agreement signed', 'J. Whitaker'], ['Payment received', 'S. Reyes']];
@@ -10,20 +10,20 @@ const rows = [['Maria Delgado', 'Round 2 mailed', 'c', 'Renee'], ['Anita Kapoor'
   <div>
     <div class="ks">{kpis.map(([n, v, c]) => <div style={`background:${c}`}><span>{n}</span><b>{v}</b></div>)}</div>
     <div class="box ch"><div class="sb"><b>Revenue, last 12 weeks</b><span class="dim">Both services</span></div>
-      <svg viewBox="0 0 560 150"><defs><linearGradient id="ml"><stop stop-color="#f5009a" /><stop offset=".25" stop-color="#ff7a00" /><stop offset=".45" stop-color="#ffd800" /><stop offset=".65" stop-color="#12cf52" /><stop offset=".85" stop-color="#017ff9" /><stop offset="1" stop-color="#8a1fe0" /></linearGradient></defs>
+      <svg viewBox="0 0 560 150"><defs><linearGradient id="ml"><stop stop-color="#00bdff" /><stop offset=".35" stop-color="#2f7bff" /><stop offset=".65" stop-color="#8a4dff" /><stop offset="1" stop-color="#f531c4" /></linearGradient></defs>
         {[35, 70, 105, 140].map((y) => <line x1="0" x2="560" y1={y} y2={y} stroke="var(--line)" />)}
         <path d={`${line}L${X(11)} 140L${X(0)} 140Z`} fill="url(#ml)" opacity=".18" /><path d={line} fill="none" stroke="url(#ml)" stroke-width="4" stroke-linejoin="round" />
-        <circle cx={X(11)} cy={140 - 118} r="6" fill="#fff" stroke="#8a1fe0" stroke-width="3.5" />
+        <circle cx={X(11)} cy={140 - 118} r="6" fill="#fff" stroke="#f531c4" stroke-width="3.5" />
       </svg></div>
     <div class="rows box" style="--c:minmax(0,1.2fr) minmax(0,1.2fr) 4rem;padding:0;overflow:hidden"><div class="h"><span>Client</span><span>Status</span><span>Owner</span></div>
       {rows.map(([n, s, k, o]) => <div><b>{n}</b><span><span class={`tag ${k}`}>{s}</span></span><span class="dim">{o}</span></div>)}</div>
   </div>
   <div class="box al"><b>Latest activity</b>{alerts.map(([a, b]) => <div><i></i><span><b>{a}</b><br /><span class="dim">{b}</span></span></div>)}
-    <svg viewBox="0 0 100 100" class="don"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)" stroke-width="13" /><circle cx="50" cy="50" r="38" fill="none" stroke="#f0047f" stroke-width="13" stroke-dasharray="57.3 238.8" transform="rotate(-90 50 50)" /><text x="50" y="57" text-anchor="middle">24%</text></svg><div class="dim" style="text-align:center">use both services</div></div>
+    <svg viewBox="0 0 100 100" class="don"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)" stroke-width="13" /><circle cx="50" cy="50" r="38" fill="none" stroke="var(--funding)" stroke-width="13" stroke-dasharray="57.3 238.8" transform="rotate(-90 50 50)" /><text x="50" y="57" text-anchor="middle">24%</text></svg><div class="dim" style="text-align:center">use both services</div></div>
 </div>
 <style>
   .ma { display: grid; grid-template-columns: minmax(0,1fr) 13rem; gap: .9rem; padding: 0 1rem 1rem; } .ma > div:first-child > * + * { margin-top: .9rem; }
   .ks { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; } .ks > div { color: #fff; border-radius: var(--r2); padding: .8rem .9rem; } .ks span { display: block; font-size: .78rem; } .ks b { font: 760 1.6rem/1.2 var(--display); }
-  .ch svg { width: 100%; margin-top: .6rem; } .al > div:not(:last-child) { display: flex; gap: .55rem; margin-top: .8rem; } .al i { flex: none; width: 9px; height: 9px; border-radius: 50%; margin-top: .3rem; background: #0a6cff; } .al > div:nth-child(3) i { background: #f0047f; } .al > div:nth-child(4) i { background: #ff7a00; } .al > div:nth-child(5) i { background: #12a546; } .al > div:nth-child(6) i { background: #8a24e0; }
+  .ch svg { width: 100%; margin-top: .6rem; } .al > div:not(:last-child) { display: flex; gap: .55rem; margin-top: .8rem; } .al i { flex: none; width: 9px; height: 9px; border-radius: 50%; margin-top: .3rem; background: var(--h2); } .al > div:nth-child(3) i { background: var(--h5); } .al > div:nth-child(4) i { background: var(--h7); } .al > div:nth-child(5) i { background: var(--h1); } .al > div:nth-child(6) i { background: var(--h3); }
   .don { width: 7rem; margin: 1.1rem auto .3rem; } .don text { font: 760 19px var(--display); fill: var(--ink); }
 </style>

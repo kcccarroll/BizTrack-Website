@@ -2,7 +2,7 @@
 
 The future application can start from `src/styles/tokens.css`.
 
-**Idea.** The platform is the full spectrum. Colors are sampled from the CredTech logo. The cool half (green to purple) means credit repair and the warm half (magenta to yellow) means business funding. Use the rainbow in large, bold places such as the hero field, logo and band edges. Primary buttons use its deeper version. Keep body text and product screens neutral.
+**Idea.** The platform is the full spectrum. The cool half (blue) means credit repair and the warm half (pink) means business funding. Use the rainbow in large, bold places such as the hero field, logo and band edges. Primary buttons use its deeper version. Keep body text and product screens neutral.
 
 | Token | Use |
 |---|---|
@@ -26,6 +26,6 @@ The blue and pink pair passes the separation checks for color-blind readers. Alw
 
 **Copy.** Plain and specific. Write for the business owner. Never promise score increases, deletions, approvals or legal compliance.
 
-**Page rhythm.** No dark backgrounds. Openings use `.wash` (pale rainbow), sections are white or pale, and `.bright` (full rainbow) is for the feature cards and the closing banner, with text kept in a white `.panel`. Section headings are centered and two-tone.
+**Page rhythm.** No dark backgrounds. Openings use `.wash` (pale rainbow), sections are white or pale, and `.bright` (full color) is for the feature cards and the closing banner. Section headings are centered and two-tone.
 
 **Tabs and highlights.** The tabs in the single top bar are `tabs` in `src/data/nav.ts`. The homepage showcase is `src/components/Showcase.astro`. The 18 product tabs and the tour come from `src/data/screens.ts`. Highlight cards come from `src/data/highlights.ts` and appear on `/features/` and each feature page.

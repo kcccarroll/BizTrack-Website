@@ -24,9 +24,9 @@ button { cursor: pointer; }
 .section + .section:not(.alt):not(.wash) { padding-top: 0; }
 .alt + .section:not(.alt):not(.wash), .wash + .section:not(.alt):not(.wash) { padding-top: var(--section) !important; }
 .alt { background: var(--ground-2); }
-/* Vivid section. Text never sits on the rainbow itself: put it in a .panel or a white card. */
-.bright { background: var(--rainbow); }
-.panel { background: #fff; border-radius: var(--r3); padding: clamp(1.75rem, 4vw, 3rem); box-shadow: var(--shadow); }
+/* Bright section: white text is only safe on the button gradient, not on --rainbow. */
+.bright { background: var(--rainbow-button); color: #fff; } .bright .lede { color: #fff; }
+.bright .btn:not(.quiet) { background: #fff; color: var(--ink); } .bright .btn.quiet { color: #fff; border-color: #fff; } .bright .btn.quiet:hover { background: rgb(255 255 255 / .16); } .bright :focus-visible { outline-color: #fff; } .bright .hue { background: none; color: inherit; }
 .alt + .bright, .bright + .alt, .bright + .wash { margin-top: 0; } .bright + .section:not(.alt):not(.wash), .section + .bright { padding-top: var(--section) !important; }
 .wash { background: var(--wash); }
 .head .lede { margin-inline: auto; }

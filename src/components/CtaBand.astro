@@ -5,7 +5,7 @@ interface Props { title?: string; accent?: string; text?: string }
 const { accent, title = 'See whether it fits your business', text = 'Join the early access list and we will contact you when there is something to try.' } = Astro.props;
 ---
 <section class="bright band">
-  <div class="wrap"><div class="panel in"><div><h2>{accent ? <>{title} <span class="hue">{accent}</span></> : <Tone text={title} />}</h2><p class="lede">{text}</p></div><CtaButtons /></div></div>
+  <div class="wrap in"><div><h2>{accent ? <>{title} <span class="hue">{accent}</span></> : <Tone text={title} />}</h2><p class="lede">{text}</p></div><CtaButtons /></div>
 </section>
 <style>
   .band { padding-block: clamp(3.5rem, 7vw, 6rem); }

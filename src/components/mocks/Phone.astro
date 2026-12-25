@@ -1,7 +1,7 @@
 ---
 interface Props { kind: 'scores' | 'funding' | 'chat' | 'portal' }
 const { kind } = Astro.props;
-const cols = ['#ff1f3d', '#ff7a00', '#ffd800', '#12cf52', '#017ff9'];
+const cols = ['#ff2f74', '#ff8a1f', '#ffc61a', '#00bdff', '#2f7bff'];
 const pt = (a: number) => `${(50 - 40 * Math.cos(a)).toFixed(1)} ${(50 - 40 * Math.sin(a)).toFixed(1)}`;
 const seg = (i: number) => `M${pt(Math.PI * (i / 5) + 0.03)}A40 40 0 0 1 ${pt(Math.PI * ((i + 1) / 5) - 0.03)}`;
 const head = { scores: 'Hi, Maria', funding: 'Your application', chat: 'Messages', portal: 'To do' }[kind];
@@ -20,6 +20,6 @@ const head = { scores: 'Hi, Maria', funding: 'Your application', chat: 'Messages
 <style>
   .ph { width: 100%; border: 6px solid #fff; border-radius: 26px; box-shadow: 0 0 0 1px var(--line-2), 0 24px 46px -14px rgb(20 30 90 / .5); font-size: .75rem; } .hd { background: var(--rainbow-button); color: #fff; font: 760 .95rem var(--display); padding: 1.2rem .8rem .8rem; }
   .bd { padding: .6rem; } .bd > * + * { margin-top: .5rem; } .bd .box { padding: .55rem .6rem; } .bd .box > * { display: block; } .dl { text-align: center; } .dl b { font: 760 1.3rem/1 var(--display); margin-top: -1.2rem; } .ac { background: var(--action); color: #fff; font-weight: 650; text-align: center; border-radius: 7px; padding: .5rem; }
-  p { margin: 0; padding: .45rem .55rem; border-radius: 9px; width: fit-content; max-width: 90%; } .i { background: #e8f1ff; } .o { background: #d6006f; color: #fff; margin-left: auto; }
-  li { position: relative; padding: .28rem 0 .28rem 1.2rem; color: var(--ink-2); } li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-2); } .d::before { background: #0c9c40; border-color: #0c9c40; } .n { color: var(--ink); font-weight: 650; } .n::before { border-color: #f0047f; }
+  p { margin: 0; padding: .45rem .55rem; border-radius: 9px; width: fit-content; max-width: 90%; } .i { background: #e8f1ff; } .o { background: var(--funding-deep); color: #fff; margin-left: auto; }
+  li { position: relative; padding: .28rem 0 .28rem 1.2rem; color: var(--ink-2); } li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line-2); } .d::before { background: var(--credit); border-color: var(--credit); } .n { color: var(--ink); font-weight: 650; } .n::before { border-color: var(--funding); }
 </style>
