@@ -2,7 +2,7 @@ import { problem, show, type Field } from './lead-form';
 
 const KEY = 'enroll-draft';
 const serviceNames: Record<string, string> = { 'credit-repair': 'Credit Repair', 'business-funding': 'Business Funding', both: 'Credit Repair and Business Funding' };
-const groupError: Record<string, string> = { service: 'Choose what you want to run.' };
+const groupError: Record<string, string> = { service: 'Choose what you want to run.', plan: 'Choose a plan.' };
 
 export function initEnroll(root: HTMLElement) {
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
@@ -52,6 +52,7 @@ export function initEnroll(root: HTMLElement) {
       ['Business', [val('company'), val('state'), val('stage'), val('site')].filter(Boolean).join('\n'), 'business'],
       ['Services', serviceNames[val('service')] ?? '', 'services'],
       ['Setup', [`Team: ${val('teamSize')}`, `Active clients: ${val('clients')}`, val('current') && `Using now: ${val('current')}`, vals('needs').length ? `Help with: ${vals('needs').join(', ')}` : ''].filter(Boolean).join('\n'), 'setup'],
+      ['Plan', form.querySelector<HTMLInputElement>('[name=plan]:checked')?.dataset.label ?? '', 'plan'],
     ];
     const dl = form.querySelector('[data-summary]')!;
     dl.replaceChildren(...rows.map(([t, d, id]) => {
@@ -83,9 +84,9 @@ export function initEnroll(root: HTMLElement) {
   };
 
   restore();
-  // A plan picked on the pricing page arrives as ?service=
-  const picked = new URLSearchParams(location.search).get('service');
-  form.querySelectorAll<HTMLInputElement>('[name=service]').forEach((r) => { if (r.value === picked) r.checked = true; });
+  // Choices made on another page arrive as ?plan= and ?service=
+  const query = new URLSearchParams(location.search);
+  form.querySelectorAll<HTMLInputElement>('[name=plan],[name=service]').forEach((r) => { if (r.value === query.get(r.name)) r.checked = true; });
   history.replaceState({ enroll: 0 }, '');
   addEventListener('popstate', (e) => { const i = (e.state as { enroll?: number } | null)?.enroll; if (i !== undefined && i <= reached && !root.dataset.finished) render(i); });
   form.addEventListener('input', (e) => {
@@ -115,7 +116,7 @@ export function initEnroll(root: HTMLElement) {
         body: JSON.stringify({
           schemaVersion: 1, form: 'enrollment',
           contact: { firstName: val('firstName'), lastName: val('lastName'), email: val('email'), phone: opt('phone'), company: val('company') },
-          details: { state: val('state'), stage: val('stage'), website: opt('site'), services: val('service') === 'both' ? ['credit-repair', 'business-funding'] : [val('service')], teamSize: val('teamSize'), activeClients: val('clients'), currentSoftware: opt('current'), needs: vals('needs') },
+          details: { state: val('state'), stage: val('stage'), website: opt('site'), services: val('service') === 'both' ? ['credit-repair', 'business-funding'] : [val('service')], teamSize: val('teamSize'), activeClients: val('clients'), currentSoftware: opt('current'), needs: vals('needs'), plan: val('plan') },
           consent: { contact: true, at: new Date().toISOString() },
           source: { page: location.pathname, referrer: document.referrer || undefined, utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))) },
         }),

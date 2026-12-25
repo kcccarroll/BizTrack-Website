@@ -6,56 +6,56 @@ import FaqList from '~/components/FaqList.astro';
 import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
 import { faqs } from '~/data/faqs';
-import { plans, compare } from '~/data/pricing';
+import { plans, compare, usd } from '~/data/pricing';
 import { u } from '~/config/site';
-const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const columns = ['Credit Repair', 'Both', 'Business Funding'];
+const detailed = plans.every((p) => p.includes.length);
 const yearly = plans.some((p) => p.yearly !== null);
-const priced = plans.every((p) => p.monthly !== null);
-const go = (id: string) => u(`/get-started/?service=${id}`);
+const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
-<Base title="Pricing" description="Compare CredTech plans for credit repair, business funding, or both together, and create your account." crumbs={[{ label: 'Pricing', href: '/pricing/' }]}>
+<Base title="Pricing" description={`CredTech plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]}>
   <section class="top wash"><div class="wrap">
-    <div class="head"><h1>Pay for what <span class="hue">you run</span></h1><p class="lede">Credit repair, business funding, or both on one platform. Start with one and add the other when you are ready.</p></div>
+    <div class="head"><h1>Pick a plan and <span class="hue">get going</span></h1><p class="lede">One platform for credit repair and business funding. Start where you are and move up as you grow.</p></div>
     {yearly && <fieldset class="sw" data-period><legend class="sr">Billing period</legend><label><input type="radio" name="period" value="monthly" checked /><span>Monthly</span></label><label><input type="radio" name="period" value="yearly" /><span>Yearly</span></label></fieldset>}
     <div class="plans">{plans.map((p) => (
-      <article class:list={['plan', p.id, { featured: p.featured }]}>
-        {p.featured && <p class="flag">Both services</p>}
+      <article class:list={['plan', { featured: p.featured }]}>
         <h2>{p.name}</h2><p class="muted">{p.line}</p>
         <div class="price">
-          {p.monthly === null ? <strong class="soon">Price coming soon</strong> : <p data-show="monthly"><strong>{usd(p.monthly)}</strong> a month</p>}
-          {p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> a year</p>}
+          <p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>
+          {p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}
         </div>
         <a class:list={['btn', { outline: !p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a>
-        <ul class="ticks">{p.includes.map((x) => <li>{x}</li>)}</ul>
+        {p.includes.length > 0 && <ul class="ticks">{p.includes.map((x) => <li>{x}</li>)}</ul>}
       </article>))}
     </div>
-    <div class="pnote">{!priced && <p>We will publish prices before anyone is asked to pay.</p>}<PlannedNote /></div>
+    <div class="pnote">{!detailed && <p>Full details of what each plan includes are on the way.</p>}<PlannedNote /></div>
   </div></section>
 
   <section class="section"><div class="wrap">
-    <div class="head"><h2><Tone text="Compare what is included" /></h2></div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Plan comparison"><table class="cmp">
-      <thead><tr><th scope="col">Feature</th>{plans.map((p, i) => <th scope="col"><span class="lg">{p.name}</span><span class="shrt">{['Credit', 'Both', 'Funding'][i]}</span></th>)}</tr></thead>
+    <div class="head"><h2><Tone text="What each service covers" /></h2></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Service comparison"><table class="cmp">
+      <thead><tr><th scope="col">Feature</th>{columns.map((c, i) => <th scope="col"><span class="lg">{c}</span><span class="shrt">{['Credit', 'Both', 'Funding'][i]}</span></th>)}</tr></thead>
       {compare.map((g) => <tbody><tr class="grp"><th colspan="4" scope="colgroup">{g.group}</th></tr>{g.rows.map(([f, ...v]) => <tr><th scope="row">{f}</th>{v.map((x) => <td>{x ? <span class="yes"><span class="sr">Included</span></span> : <span class="no"><span class="sr">Not included</span></span>}</td>)}</tr>)}</tbody>)}
     </table></div>
   </div></section>
 
   <section class="section alt"><div class="wrap split"><div class="split-copy" style="align-self:start"><h2><Tone text="Pricing questions" /></h2></div><FaqList items={faqs.filter((f) => f.topic === 'Pricing and access')} /></div></section>
-  <CtaBand title="Set up your account" accent="in five short steps." text="Tell us about your business and pick your services." />
+  <CtaBand title="Set up your account" accent="in a few short steps." text="Tell us about your business and pick your services." />
 </Base>
 <style>
   .top { padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .top .head { margin-bottom: clamp(2rem,4vw,3.25rem); }
   .sw { display: flex; width: fit-content; margin: -1rem auto 2.25rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
-  .plans { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 1.25rem; align-items: center; } .plan { position: relative; background: var(--cool) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.4rem clamp(1.35rem,2.4vw,2.1rem) 2.2rem; } .plan.business-funding { background-image: var(--warm); }
-  .plan.featured { border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; padding-block: 2.6rem; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
-  .flag { width: fit-content; background: var(--rainbow-button); color: #fff; font-weight: 700; font-size: .875rem; padding: .3rem .8rem; border-radius: 99px; margin-bottom: 1rem; }
-  .plan h2 { font-size: 1.65rem; } .plan h2 + p { margin-top: .4rem; } .price { min-height: 3.6rem; display: flex; align-items: center; margin: 1.1rem 0; } .price strong { font: 780 2.6rem/1 var(--display); letter-spacing: -.02em; } .price .soon { font-size: 1.375rem; letter-spacing: 0; color: var(--ink-2); }
-  .plan .btn { width: 100%; min-height: 3.25rem; } .plan .ticks { margin-top: 1.6rem; } .plan.business-funding .ticks > li::before { border-color: var(--funding); } .plan.featured .ticks > li::before { border-color: var(--action); }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); justify-content: center; gap: 1.5rem; align-items: stretch; } .plan { position: relative; background: var(--cool) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.4rem clamp(1.35rem,1.9vw,1.75rem) 2.2rem; }
+  .plan.featured { padding: calc(2.4rem - 3px) calc(clamp(1.35rem,1.9vw,1.75rem) - 3px) calc(2.2rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
+  .plan h2 { font-size: 1.65rem; } .plan h2 + p { margin-top: .4rem; } .price { min-height: 3.6rem; display: flex; align-items: center; margin: 1.1rem 0; } .price p { font-size: 1.1875rem; color: var(--ink-2); } .price strong { font: 780 3.5rem/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
+  .plan .btn { width: 100%; min-height: 3.25rem; } .plan .ticks { margin-top: 1.6rem; } .plan.featured .ticks > li::before { border-color: var(--action); }
   .pnote { display: grid; justify-items: center; gap: .5rem; text-align: center; margin-top: 2.25rem; font-weight: 600; } .pnote :global(.pn) { justify-content: center; font-weight: 400; }
   .cmp { width: 100%; min-width: 40rem; border-collapse: collapse; } .cmp th, .cmp td { padding: .9rem .75rem; border-bottom: 1px solid var(--line); text-align: center; } .cmp th:first-child { text-align: left; font-weight: 550; width: 37%; } .cmp thead th { font: 740 1.0625rem/1.25 var(--display); border-bottom: 3px solid; border-image: var(--rainbow) 1; vertical-align: bottom; } .cmp .grp th { font: 740 1.1875rem var(--display); padding-top: 2rem; border-bottom-color: var(--line-2); }
   .cmp td:nth-child(3) { background: #f8f4ff; } .yes::before { content: ''; display: block; width: .55rem; height: 1rem; margin: 0 auto; border: solid var(--action); border-width: 0 3px 3px 0; transform: rotate(42deg); } .no::before { content: ''; display: block; width: .8rem; height: 2px; margin: auto; background: var(--line-2); }
   .shrt { display: none; } @media (max-width: 44rem) { .cmp { min-width: 0; font-size: .9375rem; } .cmp th, .cmp td { padding: .8rem .3rem; } .cmp th:first-child { width: 46%; } .lg { display: none; } .shrt { display: inline; } }
-  @media (max-width: 60rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 30rem; margin-inline: auto; } .featured { order: -1; } }
+  .plan { display: flex; flex-direction: column; } .plan .price { margin-top: auto; padding-top: 1.1rem; }
+  @media (max-width: 68rem) { .plans { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 48rem; margin-inline: auto; } }
+  @media (max-width: 40rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 30rem; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {
