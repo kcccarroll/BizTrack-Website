@@ -1,0 +1,49 @@
+---
+/** Content from the owner's rentreport.com. Sign-up and pricing live there, so the buttons link out. */
+import Base from '~/layouts/Base.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import Icon from '~/components/Icon.astro';
+const out = 'https://rentreport.com/';
+const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const why: [TileName, TileColor, string, string][] = [
+  ['home', 'blue', 'Use the Rent You Already Pay', 'No new loan or revolving balance. Start with a payment that is already part of your monthly routine.'],
+  ['report', 'purple', 'Add Eligible Past History', 'Prior on-time payments from your current lease can be reviewed, subject to verification and program rules.'],
+  ['trend', 'green', 'Keep Building Each Month', 'Once active, verified rent payments can continue adding positive history while your account remains eligible.'],
+];
+const steps: [TileName, TileColor, string, string][] = [
+  ['sign', 'orange', 'Upload Your Lease', 'Upload your signed lease agreement and securely connect to your financial institution.'],
+  ['check', 'blue', 'We Verify Your Rent', 'Your signed lease is used to confirm and verify your eligible rental payment history.'],
+  ['live', 'green', 'Automated Reporting Begins', 'Once verified, monthly reporting begins, with up to 24 months of eligible past payments.'],
+];
+---
+<Base title="Rent Report" description="RentReport helps renters build credit history through monthly rent reporting, including up to 24 months of eligible, verified past payments." crumbs={[{ label: 'Rent Report', href: '/rent-report/' }]} footer={false}>
+  <section class="hero wash"><div class="wrap">
+    <div><h1>You Pay Rent Every Month. <span class="hue">Make It Count.</span></h1>
+      <p class="lede">RentReport helps renters build credit history through monthly rent reporting. Up to 24 months of eligible, verified payments from the current lease can also be reported.</p>
+      <a class="btn fill" href={out} target="_blank" rel="noopener">Start Now<span class="sr"> at rentreport.com (opens in a new tab)</span><Icon name="arrow" size={20} /></a></div>
+    <div class="card"><span class="fl a"><Tile name="home" color="blue" size={76} tilt={7} /></span><span class="fl b"><Tile name="check" color="green" size={66} tilt={-7} /></span>
+      <h2>Rent Payments</h2>
+      <div class="dl"><span><b>Maple Court, Unit 4</b><small>Sample renter</small></span><span class="pill">Reporting</span></div>
+      <ul class="mo">{months.map((m) => <li><i aria-hidden="true"></i>{m}<span class="sr"> verified</span></li>)}</ul>
+      <p class="ok"><Tile name="report" color="purple" size={40} /><span><b>December Rent Verified</b>Added to the reported history</span></p></div>
+  </div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2>The Biggest Monthly Payment Could Be <span class="hue">Building Credit</span></h2></div>
+    <ul class="three why">{why.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={82} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+  <section class="section wash"><div class="wrap"><div class="head"><h2>From Rent Payment to Reported History in <span class="hue">Three Clear Steps</span></h2></div>
+    <ol class="three how">{steps.map(([n, c, t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><Tile name={n} color={c} size={82} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <p class="fine">RentReport is a separate service with its own sign-up. It is not a credit repair organization or lender. Credit outcomes vary and are never guaranteed.</p></div></section>
+</Base>
+<style>
+  .section + .section { padding-top: var(--section) !important; } .head { max-width: 54rem; }
+  .hero { padding-block: clamp(2.75rem,5.5vw,5rem) clamp(3.5rem,6vw,5.5rem); } .hero .wrap { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3.5rem clamp(2rem,5vw,5rem); align-items: center; } h1 { font-size: clamp(2.35rem,4.4vw,3.6rem); } .lede { margin: 1.4rem 0 1.8rem; }
+  .card { position: relative; background: #fff; border-radius: 22px; padding: 1.9rem 1.9rem 2.1rem; box-shadow: 0 28px 56px -28px rgb(60 40 140 / .5); } .card h2 { font-size: 1.4rem; text-align: center; margin-bottom: 1.3rem; } .fl { position: absolute; z-index: 1; } .fl.a { top: -1.9rem; right: -1.3rem; } .fl.b { bottom: -1.5rem; left: -1.6rem; }
+  .dl { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } b { display: block; font-weight: 720; } small { display: block; font-size: .9375rem; color: var(--ink-2); } .pill { flex: none; padding: .3rem .85rem; border-radius: 99px; font-weight: 650; font-size: .9375rem; background: #dcf5e7; color: #0a5c33; }
+  .mo { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .5rem; margin: 1.5rem 0; text-align: center; font-weight: 650; font-size: .9375rem; } .mo i { position: relative; display: block; width: 2.4rem; height: 2.4rem; margin: 0 auto .45rem; border-radius: 50%; background: #128f4e; } .mo i::after { content: ''; position: absolute; left: 50%; top: 45%; width: .45rem; height: .85rem; border: solid #fff; border-width: 0 3px 3px 0; transform: translate(-50%,-50%) rotate(42deg); }
+  .ok { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; border-radius: 14px; background: #f0e9ff; line-height: 1.4; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.25rem 1.5rem; padding-top: 2.5rem; } .three li { position: relative; text-align: center; padding: 0 1.5rem 1.9rem; border-radius: 22px; } .three :global(.tile) { margin-top: -.5em; } h3 { font-size: 1.3125rem; font-weight: 750; margin: 1rem 0 .55rem; } .three p { color: var(--ink-2); line-height: 1.5; }
+  .why li { background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); } .why .blue { --bg: #e3effe; --dot: #bfd8fb; } .why .purple { --bg: #f0e9ff; --dot: #d6c5ff; } .why .green { --bg: #e3f8ec; --dot: #bfe9d0; }
+  .how li { background: #fff; box-shadow: 0 22px 44px -30px rgb(60 40 140 / .5); } .num { position: absolute; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--action); color: #fff; font: 740 1rem var(--display); }
+  .fine { max-width: 46rem; margin: 2.5rem auto 0; text-align: center; font-size: .9375rem; color: var(--ink-2); }
+  @media (max-width: 58rem) { .hero .wrap, .three { grid-template-columns: minmax(0,1fr); } .hero .card { max-width: 38rem; } }
+  @media (max-width: 38rem) { .card { padding-inline: 1.1rem; } .fl.a { right: -.5rem; } .fl.b { left: -.4rem; } .fl :global(.tile) { font-size: 54px !important; } .mo i { width: 2rem; height: 2rem; } .btn { width: 100%; } }
+</style>
