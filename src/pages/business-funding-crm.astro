@@ -29,7 +29,7 @@ const funding: [TileName, TileColor, string, string][] = [
   ['report', 'blue', 'Invoice Factoring', 'Advance Amounts Based Upon Future Receivables'], ['wallet', 'gold', 'Merchant Cash Advance', 'An Advance Repaid From Future Sales'],
 ];
 ---
-<Base title="Business Funding Partner Program" description={`Offer business funding with the ${site.name} Partner Program: real-time deal tracking, AI-powered analysis, a partner portal and a full range of funding solutions.`} crumbs={[{ label: 'Business Funding', href: '/business-funding-crm/' }]}>
+<Base title="Business Funding Partner Program" description={`Offer business funding with the ${site.name} Partner Program: real-time deal tracking, AI-powered analysis, a partner portal and a full range of funding solutions.`} crumbs={[{ label: 'Business Funding', href: '/business-funding-crm/' }]} footer={false}>
   <section class="hero wash"><div class="wrap">
     <div><h1>Two Industries. <span class="hue">One Revolutionary Platform.</span></h1>
       <p class="lede">{site.name} Partners are independent financial services businesses that use our technology, infrastructure and team to offer business funding and earn commissions on qualifying transactions.</p>
@@ -58,10 +58,6 @@ const funding: [TileName, TileColor, string, string][] = [
 
   <section class="section wash"><div class="wrap"><div class="head"><h2>A Full Range of <span class="hue">Funding Solutions</span></h2></div>
     <ul class="fs">{funding.map(([n, c, t, d], i) => <li><Tile name={n} color={c} size={66} tilt={i % 2 ? 4 : -4} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
-
-  <section class="section"><div class="wrap"><div class="rdy"><h2>Ready to Get Started?</h2>
-    <div class="tri" aria-hidden="true"><Tile name="trend" color="green" size={84} tilt={-14} /><Tile name="bolt" color="purple" size={116} tilt={-4} /><Tile name="dollar" color="gold" size={84} tilt={10} /></div>
-    <a class="btn" href={apply}>Complete Partner Application<Icon name="arrow" size={20} /></a></div></div></section>
 </Base>
 <style>
   .section + .section { padding-top: var(--section) !important; } .head { max-width: 58rem; } .btn { min-height: 3.4rem; font-size: 1.0625rem; }
@@ -79,8 +75,7 @@ const funding: [TileName, TileColor, string, string][] = [
   .bar { display: flex; align-items: center; gap: .45rem; padding: .85rem 1.2rem; background: var(--ground-2); border-radius: 22px 22px 0 0; } .bar i { width: 11px; height: 11px; border-radius: 50%; background: #ea4a45; } .bar i:nth-child(2) { background: #f0a312; } .bar i:nth-child(3) { background: #128f4e; } .bar span { margin-left: .6rem; background: #fff; padding: .2rem 1rem; border-radius: 99px; font-size: .9375rem; color: var(--ink-2); } .win h3 { padding: 1.2rem 1.6rem .6rem; } .win ul { padding: 0 1.6rem 1.3rem; } .win li { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); } .win .pill { margin-left: auto; } .mk { display: grid; place-items: center; flex: none; width: 2.7rem; height: 2.7rem; border-radius: 10px; color: #fff; font: 760 1.15rem var(--display); }
   .go4 { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.25rem; padding-top: 2.5rem; } .go4 li { position: relative; text-align: center; padding: 0 1.25rem 1.75rem; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 22px 44px -30px rgb(60 40 140 / .5); } .num { position: absolute; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--action); color: #fff; font: 740 1rem var(--display); } .go4 li + li::before { content: ''; position: absolute; top: -4px; left: calc(-50% + 3.4rem); width: calc(100% - 5.6rem); border-top: 4px dotted #c3a9f5; }
   .fs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.1rem; } .fs li { text-align: center; background: #fff; border-radius: 20px; padding: 1.75rem 1.1rem 1.6rem; box-shadow: 0 20px 40px -30px rgb(60 40 140 / .55); } .fs h3 { font-size: 1.1875rem; margin: 1.1rem 0 .4rem; }
-  .rdy { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 2.5rem clamp(1.5rem,4vw,3.25rem); border-radius: 28px; background: radial-gradient(#c9bdf5 1.6px, transparent 1.8px) 0 0 / 20px 20px, linear-gradient(100deg, #e3edff, #f3e9ff 50%, #ffe8f3); } .tri { display: flex; align-items: center; margin-block: -4rem; } .tri :global(.tile + .tile) { margin-left: -.12em; } .tri :global(.tile:not(:nth-child(2))) { margin-top: 3.5rem; } .tri :global(.tile:nth-child(2)) { margin-bottom: 1.5rem; z-index: 1; }
   @media (max-width: 64rem) { .go4, .fs { grid-template-columns: repeat(2, minmax(0,1fr)); } .go4 { row-gap: 4rem; } .go4 li + li::before { display: none; } .why { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (max-width: 58rem) { .hero .wrap, .tk { grid-template-columns: minmax(0,1fr); } .art { max-width: 38rem; } .rdy { flex-direction: column; text-align: center; } .tri { margin-block: 0; } }
+  @media (max-width: 58rem) { .hero .wrap, .tk { grid-template-columns: minmax(0,1fr); } .art { max-width: 38rem; } }
   @media (max-width: 38rem) { .why, .go4 { grid-template-columns: minmax(0,1fr); } .fs { gap: .75rem; } .fs li { padding: 1.35rem .7rem 1.25rem; } .fs h3 { font-size: 1.0625rem; } .fs p { font-size: .9375rem; } .art { gap: 2rem; } .card { padding-inline: 1.1rem; } .fl.a { right: -.5rem; } .fl.b { left: -.4rem; } .fl :global(.tile) { font-size: 54px !important; } .win ul, .win h3 { padding-inline: 1.1rem; } .win li { gap: .7rem; } .st { font-size: .8125rem; } .btn { width: 100%; } }
 </style>
