@@ -26,8 +26,7 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
         </li>
       </ul>
       <div class="acts">
-        <a class="login" href={u('/login/')}>Log in</a>
-        <a class="btn quiet sm" href={u('/demo/')}>Book a demo</a>
+        <a class="btn quiet sm" href={u('/login/')}>Log In</a>
         <a class="btn sm" href={u('/get-started/')}>Get started</a>
       </div>
     </nav>
@@ -41,8 +40,8 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
   #site-nav { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; }
   .tabs, .acts { display: flex; align-items: center; flex: none; }
   .tabs > li { flex: none; } .acts { gap: .5rem; }
-  .tabs a, .more > button, .login { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
-  .tabs a:hover, .tabs a[aria-current], .login:hover, .more > button:hover { color: var(--credit-deep); }
+  .tabs a, .more > button { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding: 0 .6rem; border: 0; background: none; color: var(--ink); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+  .tabs a:hover, .tabs a[aria-current], .more > button:hover { color: var(--credit-deep); }
   .tabs > li > a::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--rainbow); opacity: 0; transition: opacity .15s; }
   .tabs > li > a:hover::after, .tabs > li > a[aria-current]::after { opacity: 1; }
   .more { position: relative; display: none; } .more :global(svg) { transition: transform .15s; } .more [aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
@@ -63,7 +62,7 @@ const tier: Record<string, number> = { Integrations: 1, 'Switch to Us': 1, Autom
     #site-nav { display: none; position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; flex-direction: column; align-items: stretch; justify-content: flex-start; background: var(--ground); padding: 1rem var(--gutter) 3rem; }
     .open #site-nav { display: flex; }
     .tabs { flex-direction: column; align-items: stretch; } .tabs > li { border-bottom: 1px solid var(--line); } .tabs > li > a { min-height: 3.25rem; padding: 0; font: 650 1.1875rem var(--display); } .tabs > li > a::after { display: none; }
-    .acts { flex-direction: column; align-items: stretch; margin-top: 1rem; } .login { order: 3; justify-content: center; font-size: 1rem; } .acts .btn:not(.quiet) { order: -1; }
+    .acts { flex-direction: column; align-items: stretch; margin-top: 1rem; } .acts .btn:not(.quiet) { order: -1; }
   }
 </style>
 
