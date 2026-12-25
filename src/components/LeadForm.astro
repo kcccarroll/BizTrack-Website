@@ -1,7 +1,7 @@
 ---
 /** Shared lead form. Field names are the API contract: see docs/forms.md before renaming. */
 import { u } from '~/config/site';
-interface Props { kind: 'get-started' | 'contact'; submit: string }
+interface Props { kind: 'contact'; submit: string }
 const { kind, submit } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const id = (n: string) => `${kind}-${n}`;
@@ -14,23 +14,13 @@ const id = (n: string) => `${kind}-${n}`;
   </div>
   <div class="fld"><label for={id('email')}>Work email</label><input id={id('email')} name="email" type="email" autocomplete="email" required maxlength="160" /></div>
   <div class="two">
-    <div class="fld"><label for={id('company')}>Company {kind === 'contact' && <i>(optional)</i>}</label><input id={id('company')} name="company" autocomplete="organization" required={kind !== 'contact'} maxlength="120" /></div>
+    <div class="fld"><label for={id('company')}>Company <i>(optional)</i></label><input id={id('company')} name="company" autocomplete="organization" maxlength="120" /></div>
     <div class="fld"><label for={id('phone')}>Phone <i>(optional)</i></label><input id={id('phone')} name="phone" type="tel" autocomplete="tel" maxlength="30" /></div>
   </div>
-  {kind !== 'contact' && (<>
-    <fieldset class="fld" data-group="services"><legend>Which services do you offer, or plan to offer?</legend>
-      <div class="opts">
-        <label><input type="checkbox" name="services" value="credit-repair" /> Credit repair</label>
-        <label><input type="checkbox" name="services" value="business-funding" /> Business funding</label>
-        <label><input type="checkbox" name="services" value="other" /> Something else</label>
-      </div></fieldset>
-    <div class="fld"><label for={id('teamSize')}>Team size</label>
-      <select id={id('teamSize')} name="teamSize" required><option value="">Choose one</option><option value="1">Just me</option><option value="2-5">2 to 5</option><option value="6-20">6 to 20</option><option value="21-100">21 to 100</option><option value="100+">More than 100</option></select></div>
-  </>)}
-  {kind === 'contact' && <div class="fld"><label for={id('topic')}>What is it about?</label>
-    <select id={id('topic')} name="topic" required><option value="">Choose one</option><option value="product">Product question</option><option value="migration">Moving from another system</option><option value="partnership">Integration or partnership</option><option value="security">Security or privacy</option><option value="press">Press</option><option value="other">Something else</option></select></div>}
-  <div class="fld"><label for={id('message')}>{kind === 'contact' ? 'Message' : 'What do you use today, and what would you change?'} {kind !== 'contact' && <i>(optional)</i>}</label>
-    <textarea id={id('message')} name="message" rows="4" required={kind === 'contact'} maxlength="2000" aria-describedby={id('hint')}></textarea>
+  <div class="fld"><label for={id('topic')}>What is it about?</label>
+    <select id={id('topic')} name="topic" required><option value="">Choose one</option><option value="product">Product question</option><option value="migration">Moving from another system</option><option value="partnership">Integration or partnership</option><option value="security">Security or privacy</option><option value="press">Press</option><option value="other">Something else</option></select></div>
+  <div class="fld"><label for={id('message')}>Message</label>
+    <textarea id={id('message')} name="message" rows="4" required maxlength="2000" aria-describedby={id('hint')}></textarea>
     <p class="hint" id={id('hint')}>Please leave out Social Security numbers, account numbers and client information.</p></div>
   <div class="trap" aria-hidden="true"><label for={id('website')}>Leave this empty</label><input id={id('website')} name="website" tabindex="-1" autocomplete="off" /></div>
   <div class="fld"><label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>You may contact me about this request. I have read the <a href={u('/legal/privacy/')}>Privacy Policy</a>.</span></label></div>
@@ -43,8 +33,7 @@ const id = (n: string) => `${kind}-${n}`;
   .fld { display: grid; gap: .4rem; align-content: start; } label, legend { font-weight: 600; } label i { font-style: normal; font-weight: 400; color: var(--ink-2); }
   fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .5rem; }
   input:not([type=checkbox]), select, textarea { width: 100%; min-height: 3rem; padding: .65rem .8rem; border: 1px solid var(--ink-3); border-radius: var(--r2); background: #fff; } textarea { resize: vertical; }
-  .opts { display: flex; flex-wrap: wrap; gap: .5rem; } .opts label { display: flex; align-items: center; gap: .55rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--line-2); border-radius: var(--r2); font-weight: 500; cursor: pointer; }
-  .opts label:has(:checked) { border-color: var(--credit-deep); background: var(--credit-tint); } input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--credit-deep); flex: none; margin: 0; }
+  input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--credit-deep); flex: none; margin: 0; }
   .chk { display: flex; gap: .7rem; font-weight: 400; } .chk input { margin-top: .2rem; }
   .hint { font-size: .9375rem; color: var(--ink-2); } .trap { position: absolute; left: -9999px; }
   form :global([aria-invalid='true']) { border-color: var(--bad) !important; box-shadow: 0 0 0 1px var(--bad); }

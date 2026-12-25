@@ -105,7 +105,7 @@ button { cursor: pointer; }
 .prose ul, .prose ol { padding-left: 1.3rem; list-style: disc; } .prose ol { list-style: decimal; }
 .prose li + li { margin-top: .5rem; }
 
-.table-scroll { overflow-x: auto; }
+.table-scroll { overflow-x: auto; position: relative; }
 table.data { width: 100%; border-collapse: collapse; font-size: 1rem; }
 table.data th, table.data td { text-align: left; vertical-align: top; padding: .95rem 1rem .95rem 0; border-bottom: 1px solid var(--line); }
 table.data thead th { font-size: .9375rem; border-bottom: 2px solid var(--ink); }

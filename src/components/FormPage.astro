@@ -1,7 +1,7 @@
 ---
 import Base from '~/layouts/Base.astro';
 import LeadForm from './LeadForm.astro';
-interface Props { kind: 'get-started' | 'contact'; title: string; description: string; h1: string; intro: string; submit: string; href: string; label: string }
+interface Props { kind: 'contact'; title: string; description: string; h1: string; intro: string; submit: string; href: string; label: string }
 const p = Astro.props;
 ---
 <Base title={p.title} description={p.description} crumbs={[{ label: p.label, href: p.href }]}>

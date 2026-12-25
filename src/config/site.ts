@@ -23,9 +23,6 @@ export const site = {
 
   /** Address of the future authenticated app, e.g. https://app.example.com. */
   appUrl: null as string | null,
-
-  /** Plans render on /pricing/ only when published is true. See src/data/pricing.ts. */
-  pricingPublished: false,
 };
 
 /** Prefix an internal path with the configured base folder. */

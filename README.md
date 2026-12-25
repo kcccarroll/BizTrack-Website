@@ -26,7 +26,7 @@ Settings are listed in `.env.example`.
 | What the site says is available or planned | `src/data/capabilities.ts` |
 | Feature, solution and FAQ copy | `src/data/features.ts`, `solutions.ts`, `faqs.ts` |
 | Tab row, product tabs, highlight cards | `src/data/nav.ts`, `screens.ts`, `highlights.ts` |
-| Plans and prices | `src/data/pricing.ts`, then `pricingPublished` in `site.ts` |
+| Plans and prices | `src/data/pricing.ts` |
 | Blog posts | `src/content/blog/*.md` |
 | Product previews | `src/components/mocks/` |
 | Social sharing image | `public/social-card.png` (contains the working name) |
