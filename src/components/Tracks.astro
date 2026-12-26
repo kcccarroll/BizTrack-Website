@@ -5,6 +5,8 @@
  * reduced motion, everything is simply shown.
  */
 import Tile, { type TileColor, type TileName } from './Tile.astro';
+interface Props { only?: 'cr' | 'bf' }
+const { only } = Astro.props;
 type Step = [TileName, TileColor, string];
 const lanes: { id: string; name: string; line?: string; icon: TileName; color: TileColor; steps: Step[] }[] = [
   { id: 'cr', name: 'Credit Repair', icon: 'report', color: 'blue', steps: [
@@ -24,7 +26,7 @@ const lanes: { id: string; name: string; line?: string; icon: TileName; color: T
 ];
 ---
 <div class="tracks" data-tracks>
-  {lanes.map((l) => (
+  {lanes.filter((l) => !only || l.id === only).map((l) => (
     <div class={`lane ${l.id}`} data-lane>
       <div class="who"><Tile name={l.icon} color={l.color} size={60} tilt={-5} /><div><h3>{l.name}</h3>{l.line && <p>{l.line}</p>}</div></div>
       <ol>{l.steps.map(([n, c, t], i) => (
@@ -66,7 +68,7 @@ const lanes: { id: string; name: string; line?: string; icon: TileName; color: T
 <script>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // Each box plays once per visit, then stays finished: on the way back up, after a reload, and on return to the page.
-    const key = (lane: Element) => `stage-played-${[...document.querySelectorAll('[data-lane]')].indexOf(lane)}`;
+    const key = (lane: Element) => `stage-played-${location.pathname}-${[...document.querySelectorAll('[data-lane]')].indexOf(lane)}`;
     const played = (lane: Element) => { try { return sessionStorage.getItem(key(lane)) === '1'; } catch { return false; } };
     const io = new IntersectionObserver((entries) => entries.forEach(({ target, intersectionRatio, intersectionRect }) => {
       // It only gets one play, so wait until most of the box shows (or it fills most of a short screen).
