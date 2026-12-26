@@ -5,30 +5,30 @@
  * reduced motion, everything is simply shown.
  */
 import Tile, { type TileColor, type TileName } from './Tile.astro';
-type Step = [TileName, TileColor, string, string];
-const lanes: { id: string; name: string; line: string; icon: TileName; color: TileColor; steps: Step[] }[] = [
-  { id: 'cr', name: 'Credit Repair', line: 'From first call to results', icon: 'report', color: 'blue', steps: [
-    ['call', 'blue', 'Consultation', 'Meet your new client'],
-    ['sign', 'teal', 'Agreement', 'Signed online in minutes'],
-    ['eye', 'purple', 'Report Review', 'All three bureaus compared'],
-    ['mail', 'orange', 'Dispute Rounds', 'Letters out, replies tracked'],
-    ['trend', 'green', 'Results Review', 'Show them what changed'],
+type Step = [TileName, TileColor, string];
+const lanes: { id: string; name: string; line?: string; icon: TileName; color: TileColor; steps: Step[] }[] = [
+  { id: 'cr', name: 'Credit Repair', icon: 'report', color: 'blue', steps: [
+    ['call', 'blue', 'Consultation'],
+    ['sign', 'teal', 'Agreement'],
+    ['eye', 'purple', 'Report Review'],
+    ['mail', 'orange', 'Dispute Rounds'],
+    ['trend', 'green', 'Results Review'],
   ] },
   { id: 'bf', name: 'Business Funding', line: 'From application to funded', icon: 'dollar', color: 'pink', steps: [
-    ['form', 'pink', 'Application', 'Filled out online'],
-    ['report', 'coral', 'Documents', 'Uploaded from any phone'],
-    ['send', 'purple', 'Submissions', 'Out to several providers'],
-    ['wallet', 'gold', 'Offers', 'Compared side by side'],
-    ['dollar', 'green', 'Funding & Renewal', 'Closed, next one planned'],
+    ['form', 'pink', 'Application'],
+    ['report', 'coral', 'Documents'],
+    ['send', 'purple', 'Submissions'],
+    ['wallet', 'gold', 'Offers'],
+    ['dollar', 'green', 'Funding & Renewal'],
   ] },
 ];
 ---
 <div class="tracks" data-tracks>
   {lanes.map((l) => (
     <div class={`lane ${l.id}`} data-lane>
-      <div class="who"><Tile name={l.icon} color={l.color} size={60} tilt={-5} /><div><h3>{l.name}</h3><p>{l.line}</p></div></div>
-      <ol>{l.steps.map(([n, c, t, d], i) => (
-        <li style={`--i:${i}`}><span class="ic"><Tile name={n} color={c} size={84} tilt={i % 2 ? 5 : -5} /><span class="ok" aria-hidden="true"></span></span><span class="tx"><b>{t}</b>{d}</span></li>
+      <div class="who"><Tile name={l.icon} color={l.color} size={60} tilt={-5} /><div><h3>{l.name}</h3>{l.line && <p>{l.line}</p>}</div></div>
+      <ol>{l.steps.map(([n, c, t], i) => (
+        <li style={`--i:${i}`}><span class="ic"><Tile name={n} color={c} size={84} tilt={i % 2 ? 5 : -5} /><span class="ok" aria-hidden="true"></span></span><b>{t}</b></li>
       ))}</ol>
     </div>
   ))}
@@ -46,7 +46,7 @@ const lanes: { id: string; name: string; line: string; icon: TileName; color: Ti
   .ic { position: relative; z-index: 1; transition: transform .2s; } li:hover .ic { transform: translateY(-7px) scale(1.07); }
   .ok { position: absolute; top: -9px; right: -11px; width: 29px; height: 29px; border: 3px solid #fff; border-radius: 50%; background: #0f9d4f; box-shadow: 0 4px 10px -3px rgb(0 0 0 / .4); } .ok::after { content: ''; position: absolute; left: 7.5px; top: 3.5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
   li:last-child .ic::before { content: ''; position: absolute; inset: -4px; border-radius: 28px; opacity: 0; box-shadow: 0 0 0 5px var(--glow); }
-  .tx { line-height: 1.4; color: var(--ink-2); } b { display: block; font: 740 1.1875rem/1.3 var(--display); color: var(--ink); }
+  b { display: block; font: 740 1.1875rem/1.3 var(--display); color: var(--ink); }
 
   .wait .ic { opacity: .25; transform: scale(.8); } .wait .ok { opacity: 0; } .wait li + li::before { transform: scaleX(0); }
   .play li { --at: calc(var(--from) + var(--i) * var(--step)); }
