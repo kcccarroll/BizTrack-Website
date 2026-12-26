@@ -1,5 +1,5 @@
 ---
-/** Homepage feature showcase: tabs on top, a collage of product screens, and a checklist. One per service. */
+/** Homepage feature showcase: tabs on top, a collage of product screens below. One per service. */
 import Master from './mocks/Master.astro';
 import Reports from './mocks/Reports.astro';
 import Disputes from './mocks/Disputes.astro';
@@ -20,29 +20,29 @@ import DealTrack from './DealTrack.astro';
 import { u } from '~/config/site';
 const menu = ['Dashboard', 'Clients', 'Disputes', 'Deals', 'Messages', 'Portals', 'Automations', 'Billing'];
 type Shot = { back: any; front: any; phone: 'scores' | 'funding' | 'chat' | 'portal' | 'offers' | 'dealchat' | 'paid'; on: number; alt: string };
-type Tab = { t: string; h: string; s: string; l: string[] } & (Shot | { part: 'deal' | 'agent' });
+type Tab = { t: string } & (Shot | { part: 'deal' | 'agent' });
 interface Props { side: 'credit' | 'funding' }
 const { side } = Astro.props;
 const credit: Tab[] = [
-  { t: 'All-in-One System', back: Master, front: Disputes, phone: 'scores', on: 0, h: 'Your credit business, one screen', s: 'Every client, every round, one place', l: ['One file for every client', 'Leads, tasks and reminders', 'Dispute rounds with evidence attached', 'Reports compared across bureaus', 'Texts, emails and calls together', 'Branded client and partner portals', 'Billing that follows the work'], alt: 'a business dashboard, a dispute round and a client’s score screen on a phone' },
-  { t: 'Reports & Disputes', back: Reports, front: Disputes, phone: 'scores', on: 2, h: 'From report to letter, faster', s: 'Three bureaus, one clear view', l: ['Three-bureau report import', 'Side-by-side comparison', 'Reasons and evidence on every item', 'AI drafts your team approves', 'Metro 2 field checks', 'Print and mail with tracking', 'Response dates set for you'], alt: 'a bureau comparison, a dispute round and a score screen on a phone' },
-  { t: 'Email & Texting', back: Inbox, front: Assistant, phone: 'chat', on: 4, h: 'One conversation, every channel', s: 'Your team always has the full story', l: ['Two-way texting', 'Gmail and Outlook connection', 'Shared inbox for the whole team', 'Templates and campaigns', 'Consent and opt-outs recorded', 'Conversation summaries', 'Tasks suggested from messages'], alt: 'a shared inbox, an assistant answer and a chat on a phone' },
-  { t: 'Client Portal', back: Forms, front: Portals, phone: 'portal', on: 5, h: 'Your brand, in their pocket', s: 'Fewer calls asking for an update', l: ['Your logo, colors and web address', 'Progress on every round', 'Photo uploads from a phone', 'Agreements signed on screen', 'Letters to read and approve', 'Invoices and payments', 'Private messages'], alt: 'an intake form, two client portal screens and a to-do list on a phone' },
-  { t: 'Automation', back: Workflow, front: Mailing, phone: 'chat', on: 6, h: 'Follow-up that never forgets', s: 'Build it once and let it run', l: ['Visual workflow builder', 'Email and text campaigns', 'Document reminders', 'Automatic task assignment', 'Ready-made templates', 'Test mode before you publish', 'History of every step'], alt: 'a workflow, a mailing list with delivery status and a chat on a phone' },
+  { t: 'All-in-One System', back: Master, front: Disputes, phone: 'scores', on: 0, alt: 'a business dashboard, a dispute round and a client’s score screen on a phone' },
+  { t: 'Reports & Disputes', back: Reports, front: Disputes, phone: 'scores', on: 2, alt: 'a bureau comparison, a dispute round and a score screen on a phone' },
+  { t: 'Email & Texting', back: Inbox, front: Assistant, phone: 'chat', on: 4, alt: 'a shared inbox, an assistant answer and a chat on a phone' },
+  { t: 'Client Portal', back: Forms, front: Portals, phone: 'portal', on: 5, alt: 'an intake form, two client portal screens and a to-do list on a phone' },
+  { t: 'Automation', back: Workflow, front: Mailing, phone: 'chat', on: 6, alt: 'a workflow, a mailing list with delivery status and a chat on a phone' },
 ];
 const funding: Tab[] = [
-  { t: 'Deal Tracking', part: 'deal', h: 'Complete Deal Transparency', s: 'Every step, from application to funded', l: ['Live status on every deal', 'Deal board with your own stages', 'Notes on every action', 'Documents tracked in one place', 'Text and email updates', 'Renewal reminders'] },
-  { t: 'Applications', back: Forms, front: Application, phone: 'funding', on: 3, h: 'A complete file, the first time', s: 'Digital applications and documents', l: ['Digital applications', 'E-signature built in', 'Document checklists by program', 'Uploads from any phone', 'Automatic reminders', 'Owners and use of funds'], alt: 'an intake form, a funding application with its checklist and an application status on a phone' },
-  { t: 'Lender Matching', back: Deals, front: Matching, phone: 'dealchat', on: 3, h: 'Send it where it fits', s: 'Check a file against the criteria', l: ['Lender criteria in one database', 'What is on file, what is missing', 'Several submissions from one file', 'Status for every lender', 'Your broker decides', 'Submission history'], alt: 'a funding deal board, a program criteria check and a chat on a phone' },
-  { t: 'Offers', back: Deals, front: Offers, phone: 'offers', on: 3, h: 'Compare offers in the same terms', s: 'Side by side, easy to explain', l: ['Amount, term and payment', 'Guarantees and expiry dates', 'Share with the client', 'Client choice recorded', 'Offer documents attached', 'Expiry reminders'], alt: 'a funding deal board, an offer comparison and two offers on a phone' },
-  { t: 'AI Agent', part: 'agent', h: 'AI Agent Communications', s: 'Everyone stays in the loop', l: ['Emails to your client, with you copied', 'Texts to you and your client', 'Missing document requests', 'Offer alerts', 'Every message on the deal', 'Your team can step in anytime'] },
-  { t: 'Commissions', back: Affiliates, front: Billing, phone: 'paid', on: 7, h: 'Know what you earned', s: 'Commissions, splits and referral partners', l: ['Commission on every deal', 'Splits for your team', 'Referral partner payouts', 'Due, paid and held', 'Statements to download', 'Renewals tracked'], alt: 'a referral partner list, invoices with a commission and commission amounts on a phone' },
+  { t: 'Deal Tracking', part: 'deal' },
+  { t: 'Applications', back: Forms, front: Application, phone: 'funding', on: 3, alt: 'an intake form, a funding application with its checklist and an application status on a phone' },
+  { t: 'Lender Matching', back: Deals, front: Matching, phone: 'dealchat', on: 3, alt: 'a funding deal board, a program criteria check and a chat on a phone' },
+  { t: 'Offers', back: Deals, front: Offers, phone: 'offers', on: 3, alt: 'a funding deal board, an offer comparison and two offers on a phone' },
+  { t: 'AI Agent', part: 'agent' },
+  { t: 'Commissions', back: Affiliates, front: Billing, phone: 'paid', on: 7, alt: 'a referral partner list, invoices with a commission and commission amounts on a phone' },
 ];
 const tabs = side === 'credit' ? credit : funding, id = side === 'credit' ? 'sc' : 'fn';
 ---
 <div data-tabs class={side}>
   <div class="tl" role="tablist" aria-label={side === 'credit' ? 'Credit repair features' : 'Funding process'}>{tabs.map((x, i) => <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.t}</button>)}</div>
-  {tabs.map((x, i) => (
+  <div class="stack">{tabs.map((x, i) => (
     <div class="pnl" role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0}>
       {'part' in x ? <DealTrack part={x.part} /> : <figure>
         <div class="col" role="img" aria-label={`Product preview with sample data: ${x.alt}.`}>
@@ -51,28 +51,26 @@ const tabs = side === 'credit' ? credit : funding, id = side === 'credit' ? 'sc'
           <div class="hand"><Phone kind={x.phone} /></div>
         </div>
       </figure>}
-      <div class="cp"><h3>{x.h}</h3><p class="sub">{x.s}</p><ul class="ticks">{x.l.map((y) => <li>{y}</li>)}</ul></div>
-    </div>))}
+    </div>))}</div>
 </div>
 <style>
   /* Sizes follow the panel, not the screen: the showcase sits beside another panel on wide windows. */
-  [data-tabs] { container-type: inline-size; }
+  [data-tabs] { container-type: inline-size; flex: 1; display: flex; flex-direction: column; } .stack { flex: 1; }
   .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 32rem; margin: 0 auto 1.75rem; }
   .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 99px; border: 2px solid #cfe0fb; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
   .tl button:not([aria-selected='true']):hover { border-color: var(--credit); } .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; color: var(--credit-deep); box-shadow: 0 10px 24px -10px rgb(0 104 255 / .6); }
-  .funding .tl button:not([aria-selected='true']) { border-color: #ff9dc0; } .funding .tl button:not([aria-selected='true']):hover { border-color: var(--funding); } .funding .tl [aria-selected='true'] { color: var(--funding-deep); box-shadow: 0 10px 24px -10px rgb(255 47 116 / .6); } .funding .sub { color: var(--funding-deep); }
-  .pnl { display: grid; gap: 1.5rem; justify-items: center; } .pnl[hidden] { display: none; }
+  .funding .tl button:not([aria-selected='true']) { border-color: #ff9dc0; } .funding .tl button:not([aria-selected='true']):hover { border-color: var(--funding); } .funding .tl [aria-selected='true'] { color: var(--funding-deep); box-shadow: 0 10px 24px -10px rgb(255 47 116 / .6); }
+  /* Every panel shares one spot, so the box keeps its height when the tab changes. */
+  .stack { display: grid; } .pnl { grid-area: 1 / 1; min-width: 0; display: grid; justify-items: center; align-content: center; } .pnl[hidden] { display: grid !important; visibility: hidden; }
   figure { margin: 0; }
   .col { position: relative; width: 720px; height: 500px; }
   .win { position: absolute; background: #fff; border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; box-shadow: 0 26px 54px -22px rgb(20 30 90 / .45); } .win .mock { border: 0; border-radius: 0; box-shadow: none; }
   .back { left: 56px; top: 0; width: 600px; height: 400px; } .back .mock { zoom: .68; }
   .nav { display: flex; align-items: center; gap: .85rem; padding: .5rem .8rem; border-bottom: 3px solid; border-image: var(--rainbow) 1; font-size: .6875rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; } .nav img { width: auto; height: 20px; margin-right: .3rem; } .nav .cur { color: var(--credit-deep); font-weight: 750; }
   .front { right: 0; bottom: 0; width: 430px; } .front .mock { zoom: .76; } .hand { position: absolute; left: 0; bottom: 8px; width: 158px; }
-  .cp { width: 100%; text-align: center; } .cp h3 { font-size: clamp(1.6rem,2.2vw,2.15rem); font-weight: 780; } .sub { font: 650 1.1875rem/1.35 var(--display); color: var(--credit-deep); margin: .3rem 0 .6rem; }
-  .cp .ticks { display: grid; grid-template-columns: repeat(2, fit-content(48%)); justify-content: center; gap: .55rem clamp(1.25rem, 5cqi, 3rem); margin: 1.1rem 0 .4rem; font-weight: 650; text-align: left; } .cp .ticks > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; } .cp .ticks > li + li { margin-top: 0; }
   @container (max-width: 45.5rem) { .col { zoom: .9; } } @container (max-width: 40.75rem) { .col { zoom: .84; } } @container (max-width: 38rem) { .col { zoom: .74; } } @container (max-width: 33.5rem) { .col { zoom: .63; } }
   @container (max-width: 28.5rem) {
-    .tl button { flex: 1 1 45%; padding-inline: .5rem; } .cp .ticks { grid-template-columns: fit-content(100%); } .cp .ticks > li:last-child:nth-child(odd) { justify-self: start; }
+    .tl button { flex: 1 1 45%; padding-inline: .5rem; } .pnl[hidden] { display: none !important; }
     figure { width: 100%; } .col { zoom: 1; width: 100%; height: auto; padding-bottom: 1.5rem; } .back { display: none; } .front { position: relative; right: auto; bottom: auto; width: 100%; } .front .mock { zoom: .9; } .hand { position: relative; left: auto; bottom: auto; margin: -2.5rem .5rem 0 auto; width: 158px; }
   }
 </style>
