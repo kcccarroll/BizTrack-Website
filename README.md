@@ -29,7 +29,7 @@ Settings are listed in `.env.example`.
 | Plans and prices | `src/data/pricing.ts` |
 | Blog posts | `src/content/blog/*.md` |
 | Product previews | `src/components/mocks/` |
-| Social sharing image | `public/social-card.png` (contains the working name) |
+| Social sharing image | `public/preview.jpg` |
 
 ## Before launch
 
