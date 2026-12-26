@@ -30,7 +30,7 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
   <div class="wrap"><ul class="three">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{id === 'rent' ? <a href={u('/rent-report/')}>{name}</a> : name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
 </Base>
 <style>
-  .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } .split-copy { container-type: inline-size; } h1 { font-size: min(10.4cqi, 3.75rem); white-space: nowrap; text-align: center; margin-bottom: 1.75rem; }
+  .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } .split-copy { container-type: inline-size; align-self: center; } h1 { font-size: min(10.4cqi, 3.75rem); white-space: nowrap; text-align: center; margin-bottom: 1.75rem; }
   .card { background: #fff; border-radius: 28px; padding: clamp(1.1rem, 2.5vw, 2rem); box-shadow: 0 36px 72px -36px rgb(60 40 140 / .5); }
   .srch { display: flex; align-items: center; gap: .75rem; padding: 0 1.1rem; margin-bottom: 1.1rem; border: 2px solid #c9cbe0; border-radius: 99px; color: var(--ink-2); } .srch:focus-within { border-color: var(--action); box-shadow: 0 0 0 4px rgb(106 43 224 / .2); } .srch input { flex: 1; min-height: 3.1rem; border: 0; background: none; outline: none; color: var(--ink); } .srch input::placeholder { color: var(--ink-3); }
   .tl { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .55rem; } .tl button { display: grid; justify-items: center; align-content: start; gap: .6rem; padding: .85rem .3rem .75rem; border: 2px solid #dcddec; border-radius: 16px; background: #fff; font-weight: 700; font-size: .9375rem; line-height: 1.25; transition: transform .16s, border-color .16s; } .tl button:hover { transform: translateY(-3px); border-color: #a78bfa; }
@@ -49,6 +49,19 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
   @media (max-width: 64rem) { .three { grid-template-columns: minmax(0,1fr); max-width: 40rem; margin-inline: auto; } }
 </style>
 <script>
+  // The title and picture are centred beside the question box, then held there so they do not move when a question opens.
+  const side = document.querySelector<HTMLElement>('.fq .split-copy')!;
+  let width = 0;
+  const hold = () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    side.style.alignSelf = side.style.marginTop = '';
+    const gap = side.getBoundingClientRect().top - side.parentElement!.getBoundingClientRect().top;
+    if (Math.abs(gap) > 1) { side.style.alignSelf = 'start'; side.style.marginTop = `${gap}px`; }
+  };
+  document.fonts.ready.then(hold);
+  addEventListener('resize', hold);
+
   import { initTabs } from '~/scripts/tabs';
   initTabs();
   const card = document.querySelector<HTMLElement>('.card[data-tabs]')!, input = card.querySelector<HTMLInputElement>('#faq-q')!, count = card.querySelector<HTMLElement>('[data-count]')!;
