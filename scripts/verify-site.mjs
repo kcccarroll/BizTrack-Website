@@ -12,6 +12,9 @@ const text = (s, re) => s.match(re)?.[1]?.trim();
 
 for (const [file, src] of html) {
   const bad = (m) => problems.push(`${file}: ${m}`);
+  // A moved page is only a pointer: check where it leads, not its content.
+  const to = text(src, /http-equiv="refresh" content="0;url=([^"]*)"/);
+  if (to) { if (!html.has(to.replace((process.env.BASE_PATH || '').replace(/\/$/, ''), '').replace(/^\//, '') + 'index.html')) bad(`redirects to a missing page ${to}`); continue; }
   const title = text(src, /<title>([^<]*)<\/title>/), desc = text(src, /<meta name="description" content="([^"]*)"/);
   if (!title) bad('no title'); else if (titles.has(title)) bad(`title repeated from ${titles.get(title)}`); else titles.set(title, file);
   if (!desc) bad('no description'); else if (descs.has(desc)) bad(`description repeated from ${descs.get(desc)}`); else descs.set(desc, file);
