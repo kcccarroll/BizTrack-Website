@@ -1,6 +1,6 @@
 ---
 import type { Faq } from '~/data/faqs';
-interface Props { items: Faq[] }
+interface Props { items: Pick<Faq, 'q' | 'a'>[] }
 ---
 <div class="faq">{Astro.props.items.map((f) => (
   <details data-faq><summary><span>{f.q}</span></summary><p>{f.a}</p></details>

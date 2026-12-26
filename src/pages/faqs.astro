@@ -2,18 +2,24 @@
 import Base from '~/layouts/Base.astro';
 import FaqList from '~/components/FaqList.astro';
 import Go from '~/components/Go.astro';
-import Tile from '~/components/Tile.astro';
-import { faqs } from '~/data/faqs';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import { faqs, serviceFaqs } from '~/data/faqs';
 import { site, u } from '~/config/site';
+const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['credit', 'Credit', 'report', 'blue'], ['funding', 'Funding', 'dollar', 'pink'], ['rent', 'Rent Report', 'home', 'green']];
 ---
 <Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}>
   <section class="fq wash"><div class="wrap split">
     <div class="split-copy"><Tile name="ask" color="purple" size={84} tilt={-5} /><h1>Questions People <span class="hue">Ask First</span></h1>
       <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p><Go href="/resources/faq/">All questions</Go></div>
     <div class="card"><FaqList items={faqs.filter((f) => f.home)} /></div>
-  </div></section>
+  </div>
+  <div class="wrap"><ul class="three">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
 </Base>
 <style>
   .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } h1 { font-size: clamp(2.35rem, 4.2vw, 3.5rem); }
   .card { background: #fff; border-radius: 28px; padding: clamp(1.1rem, 2.5vw, 2rem); box-shadow: 0 36px 72px -36px rgb(60 40 140 / .5); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.5rem 1.5rem; margin-top: clamp(5.5rem, 8vw, 7rem); } .three > li { padding: 0 1.4rem 1.5rem; border-radius: 28px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); box-shadow: 0 30px 60px -36px rgb(60 40 140 / .5); }
+  .three > li > :global(.tile) { display: grid; margin: -.5em auto 0; } h2 { font-size: 1.75rem; text-align: center; margin: 1.1rem 0 1.25rem; } .three :global(details p) { padding-right: 0; }
+  .credit { --bg: #dfeaff; --dot: #c0d5fb; } .funding { --bg: #ffe0ec; --dot: #ffc2d8; } .rent { --bg: #dcf5e7; --dot: #b9e6cc; }
+  @media (max-width: 64rem) { .three { grid-template-columns: minmax(0,1fr); max-width: 40rem; margin-inline: auto; } }
 </style>
