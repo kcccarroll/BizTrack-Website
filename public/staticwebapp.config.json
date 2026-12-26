@@ -5,11 +5,6 @@
       "route": "/login",
       "redirect": "https://credtech-crm-cve6fkd2hrcceghc.westus3-01.azurewebsites.net/login",
       "statusCode": 302
-    },
-    {
-      "route": "/login/",
-      "redirect": "https://credtech-crm-cve6fkd2hrcceghc.westus3-01.azurewebsites.net/login",
-      "statusCode": 302
     }
   ],
   "responseOverrides": {
