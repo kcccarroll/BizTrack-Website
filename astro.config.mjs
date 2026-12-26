@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://www.example.com',
+  site: process.env.SITE_URL || 'https://www.credtech.com',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'always',
   // Styles and scripts live inside each page. Every publish replaces the files in _astro, so a page a browser
