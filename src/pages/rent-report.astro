@@ -31,7 +31,7 @@ const steps: [TileName, TileColor, string, string][] = [
     <ul class="three why">{why.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={82} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
   <section class="section wash"><div class="wrap"><div class="head"><h2>From Rent Payment to Reported History in <span class="hue">Three Clear Steps</span></h2></div>
     <ol class="three how">{steps.map(([n, c, t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><Tile name={n} color={c} size={82} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ol>
-    <p class="fine">RentReport is a separate service with its own sign-up. It is not a credit repair organization or lender. Credit outcomes vary and are never guaranteed.</p></div></section>
+    <p class="fine">RentReport is CredTech’s sister company, under the same ownership, and has its own sign-up. It is not a credit repair organization or lender. Credit outcomes vary and are never guaranteed.</p></div></section>
 </Base>
 <style>
   .section + .section { padding-top: var(--section) !important; } .head { max-width: 54rem; }
