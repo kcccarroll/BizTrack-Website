@@ -7,7 +7,7 @@ import { integrations } from '~/data/integrations';
 const label = { credit: 'Credit repair', funding: 'Funding', shared: 'Both' } as const;
 ---
 <Base title="Integrations" description="Planned integrations by category: credit monitoring, print and mail, funding providers, email, texting, payments, accounting, calendars and API." crumbs={[{ label: 'Integrations', href: '/integrations/' }]}>
-  <PageHero title="What will connect, and what each connection depends on" intro="No integrations are live, and no partnerships have been announced. This is the list we are working toward. Providers will be named here once their connection works."><CtaButtons /></PageHero>
+  <PageHero title="What will connect, and what each connection depends on" intro="No integrations are live, and no outside partnerships have been announced. This is the list we are working toward. Providers will be named here once their connection works."><CtaButtons /></PageHero>
   <section class="section" style="padding-top:0"><div class="wrap"><div class="list">
     <div class="hd" aria-hidden="true"><span>Category</span><span>What it will do</span><span>Depends on</span><span>Used by</span></div>
     {integrations.map((i) => <article><h2>{i.name}</h2><p>{i.does}</p><p class="muted"><span class="m">Depends on: </span>{i.needs}</p><p><span class={`tag ${i.side[0] === 's' ? '' : i.side[0]}`}>{label[i.side]}</span></p></article>)}
