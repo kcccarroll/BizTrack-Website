@@ -1,6 +1,4 @@
----
-draft: true
----
+**Effective Date:** December 26, 2026
 
 This Cookie Policy explains how CredTech LLC (“CredTech,” “we,” “us,” or “our”) uses cookies and similar technologies on this website. It covers the public website only. It should be read together with our Privacy Policy.
 
