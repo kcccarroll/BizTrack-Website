@@ -14,7 +14,7 @@ const cols = [
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="home" href={u('/')} aria-label={`${site.name}, ${site.logoLine}, home`}><Logo size={3.25} lazy /></a>
+        <a class="home" href={u('/')} aria-label={`${site.name}, ${site.logoLine}, home`}><Logo size={3.9} lazy /></a>
         <address>{site.address?.map((l) => <span>{l}</span>)}{site.phone && <a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>}</address>
       </div>
       {cols.map((c) => <nav aria-label={c.h}><h2>{c.h}</h2><ul>{c.links.map(([l, h]) => <li>{h.startsWith('https:') ? <a href={h} target="_blank" rel="noopener">{l}</a> : h ? <a href={u(h)}>{l}</a> : <span>{l}</span>}</li>)}</ul></nav>)}
