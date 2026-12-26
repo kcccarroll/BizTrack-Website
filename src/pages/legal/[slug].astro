@@ -8,7 +8,7 @@
 import Base from '~/layouts/Base.astro';
 import { legal } from '~/data/legal';
 import { legalLinks } from '~/data/nav';
-import { site, u } from '~/config/site';
+import { u } from '~/config/site';
 export const getStaticPaths = () => legal.map((d) => ({ params: { slug: d.slug }, props: { d } }));
 const { d } = Astro.props;
 type Doc = { frontmatter: { draft?: boolean }; Content: any; getHeadings: () => { depth: number; slug: string; text: string }[] };
@@ -18,7 +18,7 @@ const toc = final ? final.getHeadings().filter((h) => h.depth === 2).map((h) => 
 const others = legalLinks.filter((l) => l.href !== `/legal/${d.slug}/`);
 ---
 <Base title={d.name} description={d.description} crumbs={[{ label: d.name, href: `/legal/${d.slug}/` }]} noindex>
-  <section class="top wash"><div class="wrap"><h1>{site.name} <span class="hue">{d.name}</span></h1></div></section>
+  <section class="top wash"><div class="wrap"><h1><span class="hue">{d.name}</span></h1></div></section>
   <div class="wrap g">
     <details class="toc" open><summary>On This Page</summary><nav aria-label="Sections"><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav></details>
     <article>
