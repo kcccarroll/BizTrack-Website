@@ -3,11 +3,11 @@ import { site, u } from '~/config/site';
 import Logo from './Logo.astro';
 /** Centered areas. */
 const cols = [
-  { h: 'Compliance', links: [['Fair Credit Reporting Act', 'https://freedompath.com/assets_home/download/FCRA.pdf'], ['Consumer Credit File Rights', '/legal/consumer-credit-file-rights/'], ['Truth In Advertising', ''], ['Telephone Sales Rule', 'https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule'], ['Data and Security', '/legal/security-and-data-protection/'], ['Terms of Service', '/legal/terms/'], ['Acceptable Use', '/legal/acceptable-use/'], ['Privacy Policy', '/legal/privacy/'], ['Cookie Policy', '/legal/cookies/']] },
+  { h: 'Compliance', links: [['Fair Credit Reporting Act', 'https://freedompath.com/assets_home/download/FCRA.pdf'], ['Consumer Credit File Rights', '/legal/consumer-credit-file-rights/'], ['Truth In Advertising', ''], ['Telephone Sales Rule', 'https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule'], ['Cookie Policy', '/legal/cookies/']] },
   { h: 'Company', links: [['Contact Us', '/contact/'], ['Resources', '/resources/'], ["FAQ's", '/faqs/']] },
   { h: 'CRM Features', links: [['Credit Repair', '/credit-repair-crm/'], ['Business Funding', '/business-funding-crm/']] },
-  // Words only until the owner decides where each one should lead.
-  { h: 'Legal', links: [['Fair Credit Reporting Act', 'https://freedompath.com/assets_home/download/FCRA.pdf'], ['Consumer Credit File Rights', '/legal/consumer-credit-file-rights/'], ['Truth in Advertising', ''], ['Terms of Service', '/legal/terms/'], ['Privacy Policy', '/legal/privacy/'], ['Acceptable Use', '/legal/acceptable-use/']] },
+  // Words only until the owner gives an address for each one.
+  { h: 'Legal', links: [['Terms of Service', '/legal/terms/'], ['Privacy Policy', '/legal/privacy/'], ['Acceptable Use', '/legal/acceptable-use/'], ['Data and Security', '/legal/security-and-data-protection/']] },
 ];
 ---
 <footer>
@@ -23,7 +23,7 @@ const cols = [
 </footer>
 <style>
   footer { padding-block: clamp(2.75rem, 4.5vw, 4rem); text-align: center; font-size: 1.0625rem; color: var(--ink-2); background: var(--ground-2); border-top: 1px solid var(--line); }
-  .cols { display: grid; grid-template-columns: 1.25fr 1.3fr .8fr .95fr 1.3fr; gap: 2.5rem 1rem; align-items: start; }
+  .cols { display: grid; grid-template-columns: 1.25fr 1.3fr .9fr 1fr 1fr; gap: 2.5rem 1rem; align-items: start; }
   .home { display: inline-block; } .home:hover { text-decoration: none; }
   address { font-style: normal; margin-top: .9rem; line-height: 1.75; } address span { display: block; }
   h2 { font: 780 1.3125rem/1.3 var(--display); color: var(--ink); margin-bottom: .6rem; }
