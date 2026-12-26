@@ -200,7 +200,7 @@ PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS, INCLUDING YOUR
 
 **18.3 Rules and Administrator.** Arbitration will be administered by the American Arbitration Association (“AAA”) under its Commercial Arbitration Rules in effect when the arbitration is started, as modified by this Section. If the AAA is unavailable, the parties will agree on another administrator, or a court will appoint one. The arbitration will be heard by a single neutral arbitrator who is a licensed attorney.
 
-**18.4 Seat and Hearing.** The seat and legal place of arbitration is Montgomery County, Alabama. Hearings will take place there, except that the parties may agree to a hearing by video or telephone, or on documents only, to reduce cost.
+**18.4 Seat and Hearing.** The seat and legal place of arbitration is Montgomery, Alabama. Hearings will take place there, except that the parties may agree to a hearing by video or telephone, or on documents only, to reduce cost.
 
 **18.5 Delegation.** The arbitrator, and not a court, will decide all questions about whether a Dispute is covered by this Section and whether this Section is valid and enforceable, except that a court will decide questions about the Class Action Waiver in Section 18.7.
 
