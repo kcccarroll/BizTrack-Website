@@ -1,5 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
+import Agree from '~/components/Agree.astro';
 import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
@@ -56,8 +57,7 @@ const services = [
             <div class="fld full"><label for="e-email">Work email</label><div class="fi"><input id="e-email" name="email" type="email" autocomplete="email" required maxlength="160" /></div></div>
             <div class="fld full"><label for="e-phone">Mobile phone <i>(optional)</i></label><div class="fi"><input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></div></div>
             <div class="legal full">
-              <div class="fld"><label class="chk"><input type="checkbox" name="terms" value="yes" required /> <span data-terms-wording>I certify that I am a US Resident over the age of 18 and agree to the <a href={u('/legal/terms/')} target="_blank" rel="noopener">Terms of Use<span class="sr"> (opens in a new tab)</span></a> and <a href={u('/legal/privacy/')} target="_blank" rel="noopener">Privacy Policy<span class="sr"> (opens in a new tab)</span></a>. If you are a California resident <a href={u('/legal/privacy/#united-states-state-privacy-rights')} target="_blank" rel="noopener">Click Here<span class="sr"> (opens in a new tab)</span></a> for important information regarding your rights under the CCPA.</span></label></div>
-              <div class="fld"><label class="chk"><input type="checkbox" name="texts" value="yes" /> <span data-texts-wording>I agree to receive recurring SMS text messages from CredTech regarding my account, enrollment, feature announcements and other important operational updates in accordance with CredTech’s <a href={u('/legal/terms/')} target="_blank" rel="noopener">Terms of Service<span class="sr"> (opens in a new tab)</span></a> and <a href={u('/legal/privacy/')} target="_blank" rel="noopener">Privacy Policy<span class="sr"> (opens in a new tab)</span></a>. Message frequency varies. Message and data rates may apply. Consent is voluntary and is not a condition of purchase or enrollment. Reply HELP for assistance or STOP to opt out.</span></label></div>
+              <Agree />
             </div>
           </div>}
           {s.id === 'business' && <div class="flds">
@@ -108,7 +108,7 @@ const services = [
   [aria-current] { color: var(--ink); font-weight: 750; } [aria-current] .dot { border-color: var(--action); background: var(--action); color: #fff; box-shadow: 0 0 0 5px rgb(106 43 224 / .16); }
   li:global(.done) .dot { border-color: var(--action); color: transparent; background: var(--action) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-8.7'/%3E%3C/svg%3E") center / 1.6rem no-repeat; }
   .cnt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  /* Links in the agreement wording carry the same rainbow line as the menu tabs. */
+
   .chk a { padding-bottom: 3px; text-decoration: none; background: var(--rainbow) 0 100% / 100% 2.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .15s; } .chk a:hover { background-size: 100% 4px; }
   .legal { display: grid; gap: .9rem; margin-top: .35rem; } .legal i { font-style: normal; color: var(--ink-2); }
   .box { border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); } @media (min-width: 75rem) { .box { border-radius: 0 14px 14px 0; } }

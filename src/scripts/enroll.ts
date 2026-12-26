@@ -1,4 +1,4 @@
-import { problem, show, type Field } from './lead-form';
+import { agreements, problem, show, type Field } from './lead-form';
 
 const KEY = 'enroll-draft';
 const serviceNames: Record<string, string> = { 'credit-repair': 'Credit Repair', 'business-funding': 'Business Funding', both: 'Credit Repair and Business Funding' };
@@ -106,16 +106,7 @@ export function initEnroll(root: HTMLElement) {
   };
 
   restore();
-  // Agreeing to texts needs a number to text.
-  const phone = form.querySelector<HTMLInputElement>('[name=phone]')!, texts = form.querySelector<HTMLInputElement>('[name=texts]')!;
-  /** The exact words shown beside a box, kept with the record of the agreement. */
-  const wording = (k: string) => form.querySelector(`[data-${k}-wording]`)!.textContent!.replaceAll(' (opens in a new tab)', '');
-  const agreedAt: Record<string, string> = {};
-  form.addEventListener('change', (e) => {
-    const f = e.target as HTMLInputElement;
-    if (f.name === 'terms' || f.name === 'texts') agreedAt[f.name] = f.checked ? new Date().toISOString() : '';
-    if (f === texts) { phone.required = texts.checked; if (!texts.checked && phone.getAttribute('aria-invalid')) check(phone); }
-  });
+  const agreed = agreements(form, check);
   // Choices made on another page arrive as ?plan= and ?service=
   const query = new URLSearchParams(location.search);
   form.querySelectorAll<HTMLInputElement>('[name=plan],[name=service]').forEach((r) => { if (r.value === query.get(r.name)) r.checked = true; });
@@ -151,8 +142,7 @@ export function initEnroll(root: HTMLElement) {
           details: { state: val('state'), stage: val('stage'), website: opt('site'), services: val('service') === 'both' ? ['credit-repair', 'business-funding'] : [val('service')], teamSize: val('teamSize'), activeClients: val('clients'), currentSoftware: opt('current'), needs: vals('needs'), plan: val('plan') },
           consent: {
             contact: true, at: new Date().toISOString(),
-            terms: { agreed: true, at: agreedAt.terms, wording: wording('terms') },
-            texts: texts.checked ? { agreed: true, at: agreedAt.texts, wording: wording('texts') } : { agreed: false },
+            ...agreed(),
           },
           source: { page: location.pathname, referrer: document.referrer || undefined, utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))) },
         }),

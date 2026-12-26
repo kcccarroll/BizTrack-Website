@@ -27,6 +27,23 @@ export function show(target: Element, box: Element, id: string, text: string) {
   if (others.length) target.setAttribute('aria-describedby', others.join(' ')); else target.removeAttribute('aria-describedby');
 }
 
+/** The two agreement boxes (Agree.astro). Agreeing to texts needs a number to text. Returns the record to send: what was agreed, when, and the exact words shown. */
+export function agreements(form: HTMLFormElement, check: (f: Field) => boolean) {
+  const phone = form.querySelector<HTMLInputElement>('[name=phone]')!, texts = form.querySelector<HTMLInputElement>('[name=texts]')!;
+  const at: Record<string, string> = {};
+  const words = (k: string) => form.querySelector(`[data-${k}-wording]`)!.textContent!.replaceAll(' (opens in a new tab)', '');
+  form.addEventListener('change', (e) => {
+    const f = e.target as HTMLInputElement;
+    if (f.name === 'terms' || f.name === 'texts') at[f.name] = f.checked ? new Date().toISOString() : '';
+    if (f === texts) { phone.required = texts.checked; if (!texts.checked && phone.getAttribute('aria-invalid')) check(phone); }
+  });
+  form.addEventListener('reset', () => { phone.required = false; });
+  return () => ({
+    terms: { agreed: true, at: at.terms, wording: words('terms') },
+    texts: texts.checked ? { agreed: true, at: at.texts, wording: words('texts') } : { agreed: false },
+  });
+}
+
 export function initLeadForm(form: HTMLFormElement) {
   const msg = form.querySelector<HTMLElement>('[data-msg]')!;
   const button = form.querySelector<HTMLButtonElement>('[type=submit]')!;
@@ -35,6 +52,7 @@ export function initLeadForm(form: HTMLFormElement) {
   let tried = false;
 
   const check = (f: Field) => { const p = problem(f); show(f, f.closest('.fld')!, `${kind}-${f.name}-error`, p); return !p; };
+  const agreed = agreements(form, check);
   const say = (text: string, tone = '') => { msg.className = `${msg.className.replace(/\b(ok|bad)\b/g, '').trim()} ${tone}`; msg.textContent = text; };
 
   // Clear an error as soon as it is fixed. New errors wait a moment after blur: a message appearing or
@@ -66,7 +84,7 @@ export function initLeadForm(form: HTMLFormElement) {
           schemaVersion: 1, form: kind,
           contact: { firstName: text('firstName'), lastName: text('lastName'), email: text('email'), phone: text('phone'), company: text('company') },
           details: { topic: text('topic'), message: text('message') },
-          consent: { contact: true, at: new Date().toISOString() },
+          consent: { contact: true, at: new Date().toISOString(), ...agreed() },
           source: { page: location.pathname, referrer: document.referrer || undefined, utm },
         }),
       });
