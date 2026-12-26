@@ -1,6 +1,6 @@
 ---
 /** Shared lead form. Field names are the API contract: see docs/forms.md before renaming. */
-import { u } from '~/config/site';
+import Agree from './Agree.astro';
 import Icon from './Icon.astro';
 interface Props { kind: 'contact'; submit: string }
 const { kind, submit } = Astro.props;
@@ -25,7 +25,7 @@ const id = (n: string) => `${kind}-${n}`;
   <div class="fld"><label for={id('message')}>Message</label>
     <textarea id={id('message')} name="message" rows="3" required maxlength="2000"></textarea></div>
   <div class="trap" aria-hidden="true"><label for={id('website')}>Leave this empty</label><input id={id('website')} name="website" tabindex="-1" autocomplete="off" /></div>
-  <div class="fld"><label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>You may contact me about this request. I have read the <a href={u('/legal/privacy/')}>Privacy Policy</a>.</span></label></div>
+  <Agree />
   <button class="btn fill" type="submit">{submit}<Icon name="arrow" size={20} /></button>
   <p class="msg" role="status" data-msg></p>
 </form>
@@ -35,12 +35,10 @@ const id = (n: string) => `${kind}-${n}`;
   .fld { display: grid; gap: .4rem; align-content: start; } label, legend { font-weight: 600; } label i { font-style: normal; font-weight: 400; color: var(--ink-2); }
   fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .5rem; }
   input:not([type=checkbox]), select, textarea { width: 100%; min-height: 3.25rem; padding: .65rem .95rem; border: 1px solid var(--ink-3); border-radius: 14px; background: #fff; } textarea { resize: vertical; }
-  input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--credit-deep); flex: none; margin: 0; }
-  .chk { display: flex; gap: .7rem; font-weight: 400; } .chk input { margin-top: .2rem; }
   .trap { position: absolute; left: -9999px; }
   form :global([aria-invalid='true']) { border-color: var(--bad) !important; box-shadow: 0 0 0 1px var(--bad); }
   form :global(.err) { color: var(--bad); font-size: .9375rem; font-weight: 500; margin: 0; }
-  .btn { width: 100%; min-height: 3.5rem; font-size: 1.0625rem; } .btn[disabled] { opacity: .6; cursor: wait; }
+  .btn { justify-self: center; width: 16rem; max-width: 100%; min-height: 3.5rem; font-size: 1.0625rem; } .btn[disabled] { opacity: .6; cursor: wait; }
   .msg:not(:empty) { padding: 1rem 1.1rem; border-radius: var(--r2); background: var(--ground-2); } .msg:global(.ok) { background: var(--credit-tint) !important; } .msg:global(.bad) { background: var(--bad-tint) !important; } .msg:empty { display: none; }
   .nojs { padding: 1rem; background: var(--warn-tint); border-radius: var(--r2); }
 </style>

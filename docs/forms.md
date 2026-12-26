@@ -13,7 +13,7 @@ Set `PUBLIC_FORM_ENDPOINT` at build time to an HTTPS address that accepts a JSON
   "form": "enrollment",
   "contact": { "firstName": "", "lastName": "", "email": "", "phone": "", "company": "" },
   "details": { "state": "Texas", "stage": "Open 1 to 3 years", "website": "", "services": ["credit-repair", "business-funding"], "teamSize": "2 to 5", "activeClients": "51 to 200", "currentSoftware": "", "needs": ["Moving my clients over"], "plan": "scale" },
-  "consent": { "contact": true, "at": "2027-01-01T12:00:00.000Z" },
+  "consent": { "contact": true, "at": "2027-01-01T12:00:00.000Z", "terms": { "agreed": true, "at": "2027-01-01T11:59:00.000Z", "wording": "exact words shown" }, "texts": { "agreed": false } },
   "source": { "page": "/get-started/", "referrer": "", "utm": { "utm_source": "" } }
 }
 ```
