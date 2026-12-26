@@ -8,12 +8,13 @@ export const planFeatures = {
   credit: ['Custom Credit Analysis', 'Dispute Rounds & Letters', 'Auto Mail Service', 'Credit Client Portal'],
   funding: ['Funding Workspace', 'Digital Applications', 'Deal Pipeline', 'Offer Comparison'],
 };
-/** STAND-IN: Scale and White-Label repeat Base's limits until their own are decided. */
+/** STAND-IN: lead and client limits for Scale, Pro and WhiteLabel, and WhiteLabel's users, repeat Base until the owner decides them. */
 const baseLimits = { users: 1, leads: 500, clients: 150 };
 export const plans: Plan[] = [
   { id: 'base', name: 'Base', monthly: 99, yearly: null, ...baseLimits },
-  { id: 'scale', name: 'Scale', monthly: 299, yearly: null, ...baseLimits },
-  { id: 'white-label', name: 'WhiteLabel', monthly: 499, yearly: null, perk: 'Add Your Own Logo', ...baseLimits },
+  { id: 'scale', name: 'Scale', monthly: 299, yearly: null, ...baseLimits, users: 3 },
+  { id: 'pro', name: 'Pro', monthly: 499, yearly: null, ...baseLimits, users: 5 },
+  { id: 'white-label', name: 'WhiteLabel', monthly: 999, yearly: null, perk: 'Add Your Own Logo', ...baseLimits },
 ];
 export const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 /** "Base is $99 a month, Scale is $299 a month, and ..." */
