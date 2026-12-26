@@ -2,17 +2,22 @@
 import Tone from './Tone.astro';
 import Tile from './Tile.astro';
 import CtaButtons from './CtaButtons.astro';
-interface Props { title?: string; accent?: string; text?: string }
-const { accent, title = 'See whether it fits your business', text = 'Join the early access list and we will contact you when there is something to try.' } = Astro.props;
+import Icon from './Icon.astro';
+import { u } from '~/config/site';
+interface Props { title?: string; accent?: string; text?: string; /** Homepage: headline on one line, big button below. */ launch?: string }
+const { launch, accent, title = 'See whether it fits your business', text = 'Join the early access list and we will contact you when there is something to try.' } = Astro.props;
 ---
-<section class="band"><div class="wrap"><div class="in">
+<section class="band"><div class="wrap"><div class:list={['in', { one: launch }]}>
   <div class="tx"><h2>{accent ? <>{title} <span class="hue">{accent}</span></> : <Tone text={title} />}</h2><p>{text}</p></div>
   <div class="tri" aria-hidden="true"><Tile name="report" color="blue" size={76} tilt={-13} /><Tile name="bolt" color="purple" size={106} tilt={-4} /><Tile name="dollar" color="green" size={76} tilt={11} /></div>
-  <CtaButtons />
+  {launch ? <a class="btn fill go-big" href={u('/get-started/')}>{launch}<Icon name="arrow" size={26} /></a> : <CtaButtons />}
 </div></div></section>
 <style>
   .band { padding-block: clamp(3.5rem, 6.5vw, 5.5rem); } .in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; padding: 2.5rem clamp(1.4rem,3.5vw,3rem); border-radius: 28px; background: var(--dots), linear-gradient(100deg, #e3edff, #f1e8ff 50%, #ffe8f3); }
   .tx { max-width: 32rem; } h2 { font-size: clamp(1.55rem,2.6vw,2.05rem); } p { margin-top: .8rem; color: var(--ink-2); }
   .tri { display: flex; align-items: center; margin-block: -4.5rem; } .tri :global(.tile + .tile) { margin-left: -.12em; } .tri :global(.tile:not(:nth-child(2))) { margin-top: 3.25rem; } .tri :global(.tile:nth-child(2)) { margin-bottom: 1.5rem; z-index: 1; }
   @media (max-width: 60rem) { .in { flex-direction: column; text-align: center; } .tri { margin-block: 0; } }
+  .one { flex-direction: column; text-align: center; padding-block: 3.25rem 3rem; } .one .tx { max-width: none; } .one .tri { margin-block: 0; }
+  .one h2 { font-size: clamp(1.75rem, 3.45vw, 2.85rem); } @media (min-width: 48rem) { .one h2 { white-space: nowrap; } }
+  .go-big { min-height: 4.75rem; padding: 1rem 2.75rem; gap: .9rem; font-size: clamp(1.1875rem, 2vw, 1.5rem); font-weight: 750; box-shadow: 0 22px 44px -16px rgb(20 0 60 / .6); } .go-big :global(svg) { transition: transform .2s; } .go-big:hover :global(svg) { transform: translateX(7px); } @media (max-width: 30rem) { .go-big { width: 100%; padding-inline: 1rem; } }
 </style>
