@@ -17,8 +17,8 @@ export const site = {
 
   /** Leave null until real. Nothing is shown to visitors while a value is null. */
   contactEmail: null as string | null,
-  phone: null as string | null,
-  address: null as string | null,
+  phone: '(800) 674-9027' as string | null,
+  address: ['2835 Zelda Road Ste 2', 'Montgomery, AL 36106'] as string[] | null,
   social: [] as { label: string; href: string }[],
 
   /** Address of the future authenticated app, e.g. https://app.example.com. */
