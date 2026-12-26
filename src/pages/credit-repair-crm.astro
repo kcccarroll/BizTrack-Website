@@ -1,16 +1,109 @@
 ---
-import ProductPage from '~/components/ProductPage.astro';
+/** One page that shows the whole credit repair side: a clickable tour instead of a long scroll. */
+import Base from '~/layouts/Base.astro';
+import Icon from '~/components/Icon.astro';
+import LaunchBand from '~/components/LaunchBand.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import Tracks from '~/components/Tracks.astro';
+import Analytics from '~/components/mocks/Analytics.astro';
+import Billing from '~/components/mocks/Billing.astro';
+import Disputes from '~/components/mocks/Disputes.astro';
+import File from '~/components/mocks/File.astro';
+import Inbox from '~/components/mocks/Inbox.astro';
+import Leads from '~/components/mocks/Leads.astro';
+import Letter from '~/components/mocks/Letter.astro';
+import Mailing from '~/components/mocks/Mailing.astro';
+import Phone from '~/components/mocks/Phone.astro';
+import Portals from '~/components/mocks/Portals.astro';
+import Reports from '~/components/mocks/Reports.astro';
+import Team from '~/components/mocks/Team.astro';
+import Workflow from '~/components/mocks/Workflow.astro';
+import { u } from '~/config/site';
+type Stop = { id: string; name: string; icon: TileName; color: TileColor; h: string; screen: any; alt: string; points: string[]; more: string };
+const tour: Stop[] = [
+  { id: 'leads', name: 'Leads', icon: 'leads', color: 'pink', h: 'Capture And Convert Every Lead', screen: Leads, alt: 'A lead list with source, interest, score and owner.', points: ['Website and referral forms', 'Lead scores and owners', 'Automatic follow-up', 'One-click enrollment'], more: 'lead-management' },
+  { id: 'clients', name: 'Client File', icon: 'client', color: 'coral', h: 'The Whole Client On One Screen', screen: File, alt: 'A client file with stages, bureau scores, documents and next steps.', points: ['Scores from all three bureaus', 'Progress through each stage', 'Documents and agreements', 'Notes, tasks and next steps'], more: 'client-management' },
+  { id: 'reports', name: 'Credit Reports', icon: 'report', color: 'blue', h: 'Three Bureaus, Side By Side', screen: Reports, alt: 'One account compared across three bureaus with differences highlighted.', points: ['Report import', 'Differences highlighted for you', 'New report compared to old', 'Start a dispute from any line'], more: 'credit-report-management' },
+  { id: 'disputes', name: 'Disputes', icon: 'dispute', color: 'purple', h: 'Run Every Round With Confidence', screen: Disputes, alt: 'A dispute round listing items, recipients, evidence, status and days.', points: ['Bureaus, creditors and collectors', 'Evidence kept with each item', 'Response countdowns', 'Full round history'], more: 'dispute-management' },
+  { id: 'letters', name: 'AI Letters', icon: 'ai', color: 'orange', h: 'Letters Drafted From The Facts', screen: Letter, alt: 'A drafted dispute letter beside an approval checklist.', points: ['AI drafts from the client file', 'Your own letter templates', 'Built-in approval checklist', 'Nothing mails without your okay'], more: 'dispute-management' },
+  { id: 'mail', name: 'Auto Mail', icon: 'mail', color: 'gold', h: 'Print And Mail Without The Post Office', screen: Mailing, alt: 'A mailing list with service, delivery status and dates.', points: ['Send letters in batches', 'First class or certified', 'Delivery tracking', 'Automatic follow-up tasks'], more: 'printing-and-mailing' },
+  { id: 'messages', name: 'Messages', icon: 'chat', color: 'teal', h: 'Every Conversation In One Inbox', screen: Inbox, alt: 'A shared inbox with texts, emails, calls and portal messages.', points: ['Text, email and calls', 'Portal messages', 'Shared by your whole team', 'Saved to the client file'], more: 'communications-center' },
+  { id: 'billing', name: 'Billing', icon: 'billing', color: 'green', h: 'Get Paid For Completed Work', screen: Billing, alt: 'Invoices with status, including one held until work is complete.', points: ['Invoices and payments', 'Holds until work is complete', 'Billing rules you set', 'Reminders for late payments'], more: 'billing-and-payments' },
+  { id: 'reporting', name: 'Reporting', icon: 'chart', color: 'blue', h: 'Know Your Numbers', screen: Analytics, alt: 'A business overview with revenue and a lead to client funnel.', points: ['Revenue at a glance', 'Lead to client conversion', 'Client retention', 'Results by team member'], more: 'analytics-and-reporting' },
+  { id: 'team', name: 'Team', icon: 'team', color: 'purple', h: 'The Right Access For Everyone', screen: Team, alt: 'A permission table comparing staff roles.', points: ['Roles and permissions', 'Private data kept private', 'Tasks and assignments', 'A record of who did what'], more: 'team-management' },
+];
+const credit = new Set(['messages', 'billing']);
+const all: [string, TileName, TileColor, string[]][] = [
+  ['Leads And Clients', 'client', 'coral', ['Lead forms and scoring', 'Client onboarding', 'Digital agreements', 'Document requests', 'Notes and tasks', 'Referral partners']],
+  ['Reports And Disputes', 'dispute', 'purple', ['Three-bureau comparison', 'Dispute rounds', 'AI letter drafts', 'Letter templates', 'Print and mail', 'Response tracking']],
+  ['Client Experience', 'portal', 'blue', ['Branded client portal', 'Mobile friendly', 'Progress updates', 'Secure uploads', 'Two-way messages', 'Learning resources']],
+  ['Your Business', 'trend', 'green', ['Billing and invoices', 'Automations', 'Team roles', 'Reporting', 'Partner commissions', 'Your own branding']],
+];
 ---
-<ProductPage side="credit" name="Credit Repair CRM" href="/credit-repair-crm/" title="Credit Repair CRM Software" hero="reports"
-  description="A planned credit repair CRM for businesses: three-bureau reports, factual disputes, letter approval, mailing, client portals and billing rules."
-  h1="A credit repair CRM that keeps the facts attached" intro="From the first report to the last response, every dispute carries its reason, its evidence and its history. Your team moves faster because nobody has to go looking."
-  flow={{ h: 'From consultation to completed round', steps: [['Enroll', 'Capture the lead, sign the agreement and collect identification.'], ['Review', 'Compare what the three bureaus report and confirm the facts with the client.'], ['Dispute', 'Prepare, approve and mail letters with support attached.'], ['Track', 'Follow response windows and record what changed.'], ['Report', 'Show the client what was done, and what comes next.']] }}
-  chapters={[
-    { h: 'Handle a round as a unit', p: ['Work through items by status instead of by client folder. You can see at a glance what is waiting on evidence, on approval or on a bureau.'], points: ['Bureau, creditor and furnisher disputes', 'Reasons and instructions you write', 'Batch actions with a review step'], mock: 'disputes', link: ['Dispute management', '/features/dispute-management/'] },
-    { h: 'Review letters, not blank pages', p: ['The assistant prepares a draft from facts on file and marks its sources. A reviewer edits, approves or sends it back.'], points: ['Your own template library', 'Sources visible beside each draft', 'No mailing without approval'], mock: 'letter', link: ['How we approach AI', '/ai/'] },
-    { h: 'Know when every letter arrived', p: ['Send through a mail partner or your own printer. Delivery dates set the follow-up, so response windows do not depend on memory.'], points: ['Standard and certified options', 'Address problems caught early', 'Every mailed document archived'], mock: 'mailing', link: ['Printing and mailing', '/features/printing-and-mailing/'] },
-    { h: 'Give clients their own view', p: ['Clients see each round, approve letters and read plain explanations. Your staff spend less time answering the same question.'], points: ['Your logo, colors and domain', 'Uploads and signatures from a phone', 'Educational content you choose'], mock: 'portals', link: ['Client portals', '/features/client-portals/'] },
-  ]}
-  care={{ h: 'Accuracy is part of the workflow', p: ['Disputes should rest on facts the client has confirmed. The software is designed to ask for a reason and support before a letter can be approved, and it will not generate false identity theft claims.', 'Billing rules are designed to hold a charge until work is recorded as complete. Your company remains responsible for following CROA, the Telemarketing Sales Rule and state law.'] }}
-  groups={['reports', 'disputes', 'mailing', 'portal-credit']} features={['credit-report-management', 'dispute-management', 'printing-and-mailing', 'billing-and-payments', 'affiliate-management']}
-  other={{ h: 'Some of your clients own businesses', p: 'Add business funding when you are ready. Their record is already there.', link: ['See Business Funding CRM', '/business-funding-crm/'] }} />
+<Base title="Credit Repair CRM Software" description="See the whole credit repair CRM on one page: leads, client files, three-bureau reports, disputes, AI letters, mailing, client portal, billing and automations." crumbs={[{ label: 'Credit Repair', href: '/credit-repair-crm/' }]}>
+  <section class="hero wash"><div class="wrap">
+    <div class="say"><h1>Your Entire Credit Repair Business. <span class="hue">One Powerful System.</span></h1>
+      <p class="lede">From the first call to the final result, everything your team needs is in one place.</p>
+      <div class="btns"><a class="btn outline" href="#tour"><span>Take The Tour</span></a><a class="btn" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div></div>
+    <div class="art" role="img" aria-label="Preview with sample data: a client file with three credit scores on a laptop, and the client portal on a phone.">
+      <div class="lap"><div class="mock"><File /></div></div><div class="deck"></div><div class="tel"><Phone kind="scores" /></div>
+      <span class="fl a"><Tile name="trend" color="green" size={76} tilt={8} /></span><span class="fl b"><Tile name="mail" color="orange" size={66} tilt={-7} /></span>
+    </div>
+  </div></section>
+
+  <section class="section" id="tour"><div class="wrap">
+    <div class="head one"><h2>See <span class="hue">Everything Inside</span></h2></div>
+    <div class="tour" data-tabs>
+      <div class="tl" role="tablist" aria-label="Parts of the system">{tour.map((t, i) => <button type="button" role="tab" id={`tr-t${i}`} aria-controls={`tr-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><Tile name={t.icon} color={t.color} size={42} /><span>{t.name}</span></button>)}</div>
+      {tour.map((t, i) => { const Screen = t.screen; return (
+        <div class="pn" role="tabpanel" id={`tr-p${i}`} aria-labelledby={`tr-t${i}`} hidden={i !== 0}>
+          <div class:list={['win', t.id]} role="img" aria-label={`Preview with sample data. ${t.alt}`}><div class="dots"><i></i><i></i><i></i></div><div class="mock">{credit.has(t.id) ? <Screen credit /> : <Screen />}</div></div>
+          <div class="tx"><h3>{t.h}</h3><ul class="ticks">{t.points.map((x) => <li>{x}</li>)}</ul><a class="more" href={u(`/features/${t.more}/`)}>See More<span class="sr"> about {t.name}</span><Icon name="arrow" size={18} /></a></div>
+        </div>); })}
+    </div>
+    <p class="fine">Screens show sample data. Features are being released in stages.</p>
+  </div></section>
+
+  <section class="section tight"><div class="wrap">
+    <div class="head one"><h2>Follow Every Client, <span class="hue">Start To Finish</span></h2></div>
+    <Tracks only="cr" />
+  </div></section>
+
+  <section class="section tight"><div class="wrap duo">
+    <div class="bx p"><h2>Your Own <span class="hue">Client Portal</span></h2><ul class="ticks two">{['Your logo and colors', 'Works on any phone', 'Upload documents', 'Approve letters', 'See live progress', 'Message your team'].map((x) => <li>{x}</li>)}</ul><div class="shot mock" role="img" aria-label="Preview with sample data: two client portal screens on phones."><Portals credit /></div></div>
+    <div class="bx w"><h2>Automations That <span class="hue">Do The Work</span></h2><ul class="ticks two">{['Welcome messages', 'Document reminders', 'Round follow-ups', 'Task assignments', 'Progress updates', 'Payment reminders'].map((x) => <li>{x}</li>)}</ul><div class="shot mock" role="img" aria-label="Preview with sample data: an automation that follows up thirty days after letters are mailed."><Workflow credit /></div></div>
+  </div></section>
+
+  <section class="section tight"><div class="wrap">
+    <div class="head one"><h2>All Of It, <span class="hue">In One Place</span></h2></div>
+    <ul class="all">{all.map(([t, n, c, l], i) => <li><Tile name={n} color={c} size={64} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><ul class="ticks">{l.map((x) => <li>{x}</li>)}</ul></li>)}</ul>
+  </div></section>
+
+  <LaunchBand />
+</Base>
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(2.75rem,5vw,4.5rem) clamp(5rem,8vw,7.5rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4vw), 0 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0 -12% 0 60%; background: linear-gradient(100deg, #00d5e0, #00a8ff 25%, #2f6bff 55%, #8a4dff); transform: skewX(-14deg); transform-origin: top; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); gap: 3rem clamp(2rem,4vw,4.5rem); align-items: center; }
+  .say h1 { font-size: clamp(2.1rem,3.6vw,3.35rem); } .say h1 .hue { display: block; } .say .lede { margin-top: 1.2rem; } .say .btns { margin-top: 1.7rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; }
+  .art { position: relative; padding: 0 5.5rem 1rem 0; } .lap { border: 10px solid #fff; border-bottom-width: 14px; border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -22px rgb(60 40 140 / .45); overflow: hidden; } .lap .mock { border: 0; border-radius: 6px; box-shadow: none; zoom: .8; }
+  .deck { height: 13px; margin: 0 -1.6rem; border-radius: 2px 2px 14px 14px; background: linear-gradient(#fbfbfe, #cfd3e4); } .tel { position: absolute; right: 0; bottom: -1.5rem; width: 10.5rem; } .fl { position: absolute; z-index: 2; } .fl.a { top: -1.7rem; right: 1rem; } .fl.b { left: -1.7rem; bottom: -1.1rem; }
+  .tight { padding-top: 0; } .fine { margin-top: 1.25rem; text-align: center; color: var(--ink-2); font-size: .9375rem; }
+  /* The tour: ten screens in the space of one. */
+  .tour { scroll-margin-top: calc(var(--header) + 1rem); } .tl { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: .6rem; margin-bottom: 1.25rem; }
+  .tl button { display: grid; justify-items: center; align-content: start; gap: .6rem; padding: .85rem .25rem .7rem; border: 2px solid #dcddec; border-radius: 16px; background: #fff; color: var(--ink); font-weight: 650; font-size: .9375rem; line-height: 1.2; cursor: pointer; transition: transform .15s, border-color .15s; } .tl button:hover { transform: translateY(-3px); border-color: #a78bfa; }
+  .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(120deg,#e9f1ff,#f3eaff 55%,#ffeaf4) padding-box, var(--blue-pink) border-box; box-shadow: 0 14px 26px -16px rgb(106 43 224 / .9); }
+  .pn { display: grid; grid-template-columns: minmax(0,1.9fr) minmax(0,1fr); gap: clamp(1.5rem,3vw,3rem); align-items: center; padding: clamp(1.1rem,2.4vw,2.25rem); border-radius: 28px; background: linear-gradient(110deg, #d9f3ff, #e2e6ff 45%, #f3e2ff); } .pn[hidden] { display: none; } @media (min-width: 60.01rem) { .pn { min-height: 31rem; } }
+  .win { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -28px rgb(60 40 140 / .6); } .win .mock { border: 0; border-radius: 0; box-shadow: none; } .win.clients .mock { zoom: .85; } .dots { display: flex; gap: .4rem; padding: .65rem .9rem; border-bottom: 1px solid var(--line); } .dots i { width: .65rem; height: .65rem; border-radius: 50%; background: #ff5f7a; } .dots i:nth-child(2) { background: #ffc22e; } .dots i:nth-child(3) { background: #28c76f; }
+  .tx h3 { color: var(--ink); font-size: clamp(1.5rem,2.2vw,1.95rem); line-height: 1.2; text-wrap: balance; } .tx .ticks { margin-top: 1.25rem; font-size: 1.0625rem; } .more { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; margin-top: 1rem; color: var(--credit-deep); font-weight: 700; text-decoration: none; } .more:hover { text-decoration: underline; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .bx { display: flex; flex-direction: column; padding: clamp(1.5rem,2.8vw,2.5rem) clamp(1.1rem,2.4vw,2.25rem); border-radius: 28px; } .bx.p { background: linear-gradient(120deg, #d8f0ff, #e3e4ff); } .bx.w { background: linear-gradient(120deg, #f0e3ff, #ffe2f1); }
+  .bx h2 { text-align: center; font-size: clamp(1.6rem,2.6vw,2.2rem); } .two { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: .55rem 2rem; margin: 1.25rem 0 1.6rem; } .two > li + li { margin-top: 0; } .shot { margin-block: auto; box-shadow: 0 26px 50px -30px rgb(60 40 140 / .6); }
+  .all { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.25rem; margin-top: 3.25rem; } .all > li { padding: 0 1.35rem 1.6rem; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 26px 50px -34px rgb(60 40 140 / .55); } .all > li > :global(.tile) { display: grid; margin: -.5em auto 0; } .all h3 { margin: 1rem 0 1.1rem; text-align: center; font-size: 1.25rem; } .all .ticks { width: max-content; max-width: 100%; margin-inline: auto; }
+  @media (max-width: 76rem) { .tl { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+  @media (max-width: 60rem) { .pn, .duo { grid-template-columns: minmax(0,1fr); } .hero .wrap { grid-template-columns: minmax(0,1fr); } .hero::before { inset: 55% -20% 0 0; transform: skewY(-8deg); } .all { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 3.5rem; } .say { text-align: center; } .say .btns { justify-content: center; } }
+  @media (max-width: 40rem) { .all { grid-template-columns: minmax(0,1fr); } .tl { grid-template-columns: repeat(3, minmax(0,1fr)); } .tl button:last-child { grid-column: 2; } .art { padding-right: 0; } .lap { max-height: 23rem; } .deck { margin-inline: -.5rem; } .tel { width: 8.75rem; right: -.25rem; } .fl :global(.tile) { font-size: 52px !important; } .fl.a { top: -1.2rem; right: -.2rem; } .fl.b { left: -.3rem; } .shot { zoom: .82; } .bx.w .shot { display: none; } .two, .all .ticks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem .75rem; width: auto; font-size: .9375rem; line-height: 1.35; } .all .ticks > li + li { margin-top: 0; } .all { row-gap: 3rem; } .all > li { padding-inline: 1rem; } }
+</style>
+<script>
+  import { initTabs } from '~/scripts/tabs';
+  initTabs();
+</script>
