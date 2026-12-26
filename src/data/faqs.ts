@@ -36,9 +36,9 @@ export const serviceFaqs: Record<'credit' | 'funding' | 'rent', QA[]> = {
     { q: 'How do partners earn?', a: 'Partners earn a commission when an application becomes a funded deal. The amount varies with the program, the lender and other factors.' },
   ],
   rent: [
-    { q: 'What does RentReport do?', a: 'RentReport, our sister company, verifies eligible rent payments and reports them, which can add positive payment history to a renter’s credit file. Results vary and are never guaranteed.' },
-    { q: 'How far back can rent be reported?', a: 'Up to 24 months of eligible history from the current lease. Verification and other program rules apply.' },
-    { q: 'Will signing up cause a hard inquiry?', a: 'No. Enrolling does not result in a hard inquiry on your credit report.' },
-    { q: 'Does my landlord need to participate?', a: 'In most cases, no. You upload your signed lease and securely connect your financial institution.' },
+    { q: 'How do I become a RentReport partner?', a: 'Apply through the Become a Partner button on our Rent Report page. RentReport is our sister company. Once you are a partner, you get a Partner Backoffice and your own enrollment link.' },
+    { q: 'How do I earn?', a: 'You earn on every qualifying enrollment that comes through your personal link.' },
+    { q: 'What do I have to do for each client?', a: 'Share your link. RentReport handles enrollment, rent verification and monthly reporting from there.' },
+    { q: 'What can I tell my clients?', a: 'Enrolling does not cause a hard inquiry, up to 24 months of eligible past rent can be reported, and in most cases their landlord does not need to participate. Results vary, so never promise a score increase.' },
   ],
 };
