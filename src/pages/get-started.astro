@@ -36,7 +36,7 @@ const services = [
     <aside aria-label="Progress">
       <div class="tp"><p class="cheer" data-cheer>Let’s Do This!</p><p class="cnt" data-count>Step 1 of {steps.length}</p></div>
       <div class="meter" aria-hidden="true"><i data-bar style={`width:${100 / steps.length}%`}></i></div>
-      <ol>{steps.map((s, i) => <li data-nav={i} aria-current={i === 0 ? 'step' : undefined}><Tile name={s.icon} color={s.color} size={54} tilt={i % 2 ? 4 : -4} /><span class="nm">{s.nav}</span><span class="tk" aria-hidden="true"></span></li>)}</ol>
+      <ol>{steps.map((s, i) => <li data-nav={i} aria-current={i === 0 ? 'step' : undefined}><span class="nm">{s.nav}</span></li>)}</ol>
     </aside>
 
     <form novalidate class="card" data-form>
@@ -87,10 +87,8 @@ const services = [
   aside { padding: clamp(1.4rem,2.6vw,2.1rem) clamp(1.15rem,4vw,3.25rem) 1.5rem; border-radius: 14px 14px 0 0; background: var(--rainbow-button); color: #fff; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
   .tp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.5rem; margin-bottom: .8rem; }
   .cheer { font: 780 clamp(1.6rem,3vw,2.1rem)/1.2 var(--display); letter-spacing: -.02em; margin: 0; overflow-wrap: anywhere; transform-origin: left; } .cheer:global(.hop) { animation: hop .5s cubic-bezier(.3,1.6,.5,1); } .cnt { font-weight: 650; margin: 0; }
-  .meter { height: 14px; border-radius: 7px; background: rgb(0 0 0 / .22); overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ffe45c, #fff); transition: width .6s cubic-bezier(.3,1.3,.5,1); }
-  ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; margin: 1.15rem 0 1.1rem; } ol li { position: relative; display: grid; justify-items: center; gap: .55rem; padding: .8rem .3rem .65rem; border-radius: 16px; font: 680 1rem/1.3 var(--display); text-align: center; transition: background .25s, transform .25s; }
-  ol [aria-current] { background: #fff; color: var(--ink); transform: scale(1.05); box-shadow: 0 14px 28px -14px rgb(0 0 0 / .5); } ol [aria-current] :global(.tile) { animation: hop .5s cubic-bezier(.3,1.6,.5,1); }
-  .tk { position: absolute; top: .3rem; left: calc(50% + 15px); width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #0f9d4f; border: 2px solid #fff; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.8,.5,1); } .tk::after { content: ''; position: absolute; left: .47rem; top: .2rem; width: .36rem; height: .68rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); } ol .done .tk { transform: none; }
+  .meter { height: 10px; border-radius: 5px; background: rgb(0 0 0 / .24); overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 5px; background: #fff; transition: width .4s ease; }
+  ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); margin: .8rem 0 0; font-weight: 500; font-size: 1rem; line-height: 1.3; text-align: center; } ol [aria-current] { font-weight: 750; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
  
 
   .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,6vw,5rem) clamp(1.75rem,3.4vw,2.75rem); }
@@ -116,7 +114,7 @@ const services = [
   .fi:has(:global([aria-invalid='true'])) { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); } form :global(.err) { color: var(--bad); font-size: .9375rem; font-weight: 550; margin: 0; } .chk input:global([aria-invalid='true']) { outline: 2px solid var(--bad); outline-offset: 2px; }
   .msg { margin-top: 1.25rem; text-align: center; } .msg:empty { display: none; } .msg:not(:empty) { padding: 1rem 1.1rem; border-radius: 14px; background: #f0e8ff; } .msg:global(.bad) { background: var(--bad-tint) !important; }
   @keyframes slide { from { transform: translateX(34px); } } @keyframes drop { from { opacity: 0; transform: translateY(-34px) scale(.5) rotate(-25deg); } } @keyframes hop { 40% { transform: scale(1.16) rotate(-4deg); } }
-  @media (max-width: 46rem) { ol { gap: .2rem; margin-block: 1rem .9rem; } ol li { padding: .4rem 0; } ol :global(.tile) { font-size: 38px !important; } .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .tk { top: -4px; left: calc(50% + 6px); width: 1.35rem; height: 1.35rem; } .tk::after { left: .33rem; top: .1rem; width: .3rem; height: .56rem; } }
+  @media (max-width: 46rem) { ol { margin: 0; } .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (max-width: 44rem) { .chips, .teamSize, .clients { grid-template-columns: repeat(2,minmax(0,1fr)); } .teamSize .chip:last-child, .clients .chip:last-child { grid-column: 1 / -1; } }
   @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } .acts [type=submit] { flex: 1; } }
 </style>
