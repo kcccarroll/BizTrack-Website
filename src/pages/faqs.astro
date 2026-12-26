@@ -13,7 +13,7 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
 <Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}
   schema={[{ '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
   <section class="fq wash"><div class="wrap split">
-    <div class="split-copy"><h1>Questions People <span class="hue">Ask First</span></h1>
+    <div class="split-copy"><h1><span class="hue">Common Questions</span></h1>
       <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p>
       <div class="scene" aria-hidden="true">
         <span class="fl f2"><Tile name="dollar" color="green" size={70} tilt={10} /></span>
