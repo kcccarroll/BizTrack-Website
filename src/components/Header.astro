@@ -5,6 +5,8 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Tile from './Tile.astro';
 const path = Astro.url.pathname;
+/** Some pages sit in both dropdowns: only the first tab lights up. */
+const active = tabs.findIndex((t) => t.items?.some((x) => path === u(x.href)));
 const current = (href: string) => (path === u(href) ? ('page' as const) : undefined);
 ---
 <header class="site-header" data-header>
@@ -17,8 +19,8 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
       <ul class="tabs">
         {tabs.map((t, i) => t.items ? (
           <li class="dd" data-dd>
-            <button type="button" class:list={{ on: t.items.some((x) => current(x.href)) }} aria-expanded="false" aria-controls={`menu-${i}`}>{t.label}<Icon name="chevron" size={16} /></button>
-            <ul id={`menu-${i}`}>{t.items.map((x) => <li><a href={u(x.href)} aria-current={current(x.href)}><Tile name={x.icon} color={x.color} size={36} />{x.label}</a></li>)}</ul>
+            <button type="button" class:list={{ on: i === active }} aria-expanded="false" aria-controls={`menu-${i}`}>{t.label}<Icon name="chevron" size={16} /></button>
+            <ul id={`menu-${i}`}>{t.items.map((x) => <li><a href={u(x.href)} aria-current={current(x.href)}><Tile name={x.icon} color={x.color} size={30} />{x.label}</a></li>)}</ul>
           </li>) : <li><a href={u(t.href!)} aria-current={current(t.href!)}>{t.label}</a></li>)}
       </ul>
       <div class="acts">
@@ -41,11 +43,11 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
   .tabs > li > a::after, .dd > button::after { content: ''; position: absolute; inset: auto .5rem 0; height: 4px; border-radius: 4px; background: var(--rainbow); opacity: 0; transition: opacity .15s; }
   .tabs > li > a:hover::after, .tabs > li > a[aria-current]::after, .dd > button:hover::after, .dd > button.on::after, .dd > button[aria-expanded='true']::after { opacity: 1; }
   .dd { position: relative; } .dd > button :global(svg) { transition: transform .15s; } .dd > [aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
-  .dd ul { display: none; } .dd > [aria-expanded='true'] + ul { display: grid; gap: .15rem; } .dd ul a { display: flex; align-items: center; gap: .9rem; padding: .55rem .85rem .55rem .65rem; border-radius: 12px; color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; } .dd ul a:hover, .dd ul a[aria-current] { background: var(--ground-2); }
+  .dd ul { display: none; } .dd > [aria-expanded='true'] + ul { display: grid; gap: .15rem; } .dd ul a { display: flex; align-items: center; gap: .85rem; padding: .4rem .85rem .4rem .65rem; border-radius: 12px; color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; white-space: nowrap; } .dd ul a:hover, .dd ul a[aria-current] { background: var(--ground-2); }
   .burger { display: none; }
   @media (min-width: 64.01rem) {
-    .dd ul { position: absolute; top: calc(100% + .7rem); left: 50%; translate: -50% 0; min-width: 18rem; padding: .7rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 60px -24px rgb(60 40 140 / .5); }
-    .dd ul::before { content: ''; position: absolute; inset: -1rem 0 auto; height: 1rem; } /* keeps the menu open while the pointer crosses the gap */
+    .dd ul { position: absolute; top: calc(100% + .7rem); left: 50%; translate: -50% 0; min-width: 18rem; padding: .7rem; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 30px 60px -24px rgb(60 40 140 / .5); max-height: calc(100dvh - var(--header) - 1.5rem); overflow-y: auto; }
+    .dd:has([aria-expanded='true'])::after { content: ''; position: absolute; top: 100%; left: 50%; translate: -50% 0; width: 18rem; height: 1rem; } /* keeps the menu open while the pointer crosses the gap */
   }
 
   @media (max-width: 64rem) {
