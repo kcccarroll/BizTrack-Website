@@ -13,7 +13,7 @@ const baseLimits = { users: 1, leads: 500, clients: 150 };
 export const plans: Plan[] = [
   { id: 'base', name: 'Base', monthly: 99, yearly: null, ...baseLimits },
   { id: 'scale', name: 'Scale', monthly: 299, yearly: null, ...baseLimits },
-  { id: 'white-label', name: 'White-Label', monthly: 499, yearly: null, perk: 'Add Your Own Logo', ...baseLimits },
+  { id: 'white-label', name: 'WhiteLabel', monthly: 499, yearly: null, perk: 'Add Your Own Logo', ...baseLimits },
 ];
 export const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 /** "Base is $99 a month, Scale is $299 a month, and ..." */
