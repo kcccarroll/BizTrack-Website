@@ -112,6 +112,7 @@ export const tabs: Tab[] = [
   },
   { label: 'Rent Report', href: '/rent-report/' },
   { label: 'Pricing', href: '/pricing/' },
+  { label: "FAQ's", href: '/faqs/' },
 ];
 
 export const legalLinks: NavLink[] = [
