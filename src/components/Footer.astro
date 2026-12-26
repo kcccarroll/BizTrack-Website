@@ -1,43 +1,48 @@
 ---
-import { menus, legalLinks } from '~/data/nav';
+import { legalLinks, tabs, type NavLink } from '~/data/nav';
 import { site, u } from '~/config/site';
-const [platform, features, solutions, resources] = menus;
-const cols = [
-  { h: 'Platform', links: platform.columns.flatMap((c) => c.links) },
-  { h: 'Features', links: [...features.columns.flatMap((c) => c.links), { label: 'All features', href: '/features/' }] },
-  { h: 'Solutions', links: solutions.columns.flatMap((c) => c.links) },
-  { h: 'Resources', links: resources.columns.flatMap((c) => c.links) },
-  { h: 'Company', links: [{ label: 'About us', href: '/about/' }, { label: 'Pricing', href: '/pricing/' }, { label: 'Get started', href: '/get-started/' }, { label: 'Log in', href: '/login/' }] },
+import Tile, { type TileColor, type TileName } from './Tile.astro';
+/** Same groups as the top menu. Pages listed twice there appear once here, under the fuller name. */
+const menu = (label: string): NavLink[] => {
+  const seen = new Set<string>();
+  return tabs.find((t) => t.label === label)!.items!.filter((x) => !seen.has(x.href) && seen.add(x.href));
+};
+const cols: { h: string; href?: string; icon: TileName; color: TileColor; links: NavLink[] }[] = [
+  { h: 'Credit Repair', href: '/credit-repair-crm/', icon: 'report', color: 'blue', links: menu('Credit Repair') },
+  { h: 'Business Funding', href: '/business-funding-crm/', icon: 'dollar', color: 'pink', links: menu('Business Funding') },
+  { h: 'Company', icon: 'team', color: 'purple', links: [
+    { label: 'Resource Center', href: '/resources/' }, { label: 'Who We Help', href: '/solutions/' }, { label: 'Integrations', href: '/integrations/' }, { label: 'Rent Report', href: '/rent-report/' }, { label: 'All Features', href: '/features/' }, { label: 'Contact Us', href: '/contact/' },
+    { label: 'About Us', href: '/about/' }, { label: 'Pricing', href: '/pricing/' }, { label: "FAQ's", href: '/faqs/' },
+  ] },
 ];
 ---
 <footer>
   <div class="wrap">
     <div class="cols">
+      <div class="brand">
+        <a href={u('/')} aria-label={`${site.name} home`}><img src={u('/logo-round.png')} width="132" height="132" alt={site.name} loading="lazy" /></a>
+        <p>{site.name} builds software for credit repair and business funding companies. Business funding is offered through Bolt Funding and rent reporting through RentReport, our sister companies under the same ownership. We do not provide credit repair services.</p>
+      </div>
       {cols.map((c) => (
         <nav aria-label={`${c.h} links`}>
-          <h2>{c.h}</h2>
+          <h2><Tile name={c.icon} color={c.color} size={36} tilt={-4} />{c.href ? <a href={u(c.href)}>{c.h}</a> : c.h}</h2>
           <ul>{c.links.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
         </nav>
       ))}
     </div>
     <div class="base">
-      <a href={u('/')} aria-label={`${site.name} home`} class="home"><img src={u('/logo-round.png')} width="112" height="112" alt={site.name} loading="lazy" /></a>
-      <p>{site.name} builds software for credit repair and business funding companies. Business funding is offered through Bolt Funding and rent reporting through RentReport, our sister companies under the same ownership. We do not provide credit repair services.</p>
-      <ul class="legal">{legalLinks.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
       <p>© {new Date().getFullYear()} {site.legalName}</p>
+      <ul>{legalLinks.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
     </div>
   </div>
 </footer>
 <style>
-  footer { padding-block: clamp(3rem, 6vw, 5rem) 2.5rem; font-size: .9875rem; background: var(--ground-2); border-top: 1px solid var(--line); }
-  .cols { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 2.5rem 1.5rem; }
-  h2 { font: 600 1rem var(--body); letter-spacing: 0; margin-bottom: .6rem; }
-  a { color: var(--ink-2); text-decoration: none; display: inline-block; padding: .28rem 0; }
-  a:hover { color: var(--credit-deep); text-decoration: underline; }
-  .home { color: var(--ink); } .home:hover { text-decoration: none; }
-  .base { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line-2); display: grid; gap: 1rem; color: var(--ink-2); }
-  .base p { max-width: 46rem; margin: 0; }
-  .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-  @media (max-width: 60rem) { .cols { grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); } }
-  @media (max-width: 40rem) { .cols a, .legal a { padding: .55rem 0; } }
+  footer { padding-block: clamp(3rem, 5vw, 4.25rem) 1.75rem; font-size: 1rem; background: var(--ground-2); border-top: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: minmax(0,1.5fr) repeat(3, minmax(0,1fr)); gap: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem); }
+  .brand a { display: inline-block; } .brand p { margin-top: 1.1rem; font-size: .9375rem; line-height: 1.6; color: var(--ink-2); max-width: 26rem; }
+  h2 { display: flex; align-items: center; gap: .75rem; font: 720 1.1875rem/1.3 var(--display); margin-bottom: .75rem; } h2 a { text-decoration: none; }
+  li a { display: inline-block; padding: .3rem 0; color: var(--ink-2); text-decoration: none; } a:hover { color: var(--credit-deep); text-decoration: underline; }
+  .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-top: 2.5rem; padding-top: 1.35rem; border-top: 1px solid var(--line-2); font-size: .9375rem; color: var(--ink-2); } .base p { margin: 0; } .base ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  @media (max-width: 64rem) { .cols { grid-template-columns: repeat(3, minmax(0,1fr)); } .brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.75rem; } .brand a { flex: none; } .brand p { margin: 0; max-width: 40rem; } }
+  @media (max-width: 46rem) { .cols { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.25rem 1.25rem; } .brand { display: block; text-align: center; } .brand p { margin: 1rem auto 0; } h2 { font-size: 1.0625rem; gap: .6rem; } li a { padding: .5rem 0; } nav:last-child { grid-column: 1 / -1; } nav:last-child ul { columns: 2; column-gap: 1.25rem; } nav:last-child li { break-inside: avoid; } .base { flex-direction: column-reverse; text-align: center; } .base ul { justify-content: center; } }
 </style>
