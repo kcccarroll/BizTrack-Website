@@ -1,0 +1,92 @@
+---
+/** Communication Manager for business funding: one conversation per deal, and who hears what at each stage. Sample conversation. */
+import Base from '~/layouts/Base.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import { u } from '~/config/site';
+type Msg = [who: string, how: 'Text' | 'Email', icon: TileName, color: TileColor, says: string];
+const stages: { t: string; icon: TileName; color: TileColor; msgs: Msg[] }[] = [
+  { t: 'Application In', icon: 'form', color: 'orange', msgs: [
+    ['Your Client', 'Email', 'mail', 'blue', 'Thanks, we have your application. Next, we need your last three bank statements.'],
+    ['You', 'Text', 'chat', 'pink', 'Kapoor Dental just applied for a $150,000 term loan.'],
+    ['Your Team', 'Email', 'team', 'purple', 'New file assigned to Renee. First review is due today.']] },
+  { t: 'Documents', icon: 'report', color: 'blue', msgs: [
+    ['Your Client', 'Text', 'chat', 'blue', 'One statement is still missing. You can snap a photo and send it right here.'],
+    ['You', 'Text', 'chat', 'pink', 'Kapoor Dental sent the last statement. The file is complete.'],
+    ['Your Team', 'Email', 'team', 'purple', 'All documents are in. Ready to send to lenders.']] },
+  { t: 'With Lenders', icon: 'send', color: 'purple', msgs: [
+    ['Your Client', 'Text', 'chat', 'blue', 'Your file is with our lenders. We will text you as soon as we hear back.'],
+    ['You', 'Email', 'mail', 'pink', 'Three lenders have the Kapoor Dental file. Follow each one in your pipeline.'],
+    ['The Lender', 'Email', 'bank', 'green', 'Complete file attached for Kapoor Dental, term loan, $150,000.']] },
+  { t: 'Offers', icon: 'wallet', color: 'gold', msgs: [
+    ['Your Client', 'Text', 'chat', 'blue', 'Good news, you have two offers. Let’s pick a time to go over them.'],
+    ['You', 'Text', 'chat', 'pink', 'Two offers came in for Kapoor Dental. Open them side by side.'],
+    ['Your Team', 'Email', 'team', 'purple', 'Offer call booked with Dr. Kapoor for 2:00 PM tomorrow.']] },
+  { t: 'Funded', icon: 'dollar', color: 'green', msgs: [
+    ['Your Client', 'Email', 'mail', 'blue', 'Congratulations, your business is funded! Your final documents are attached.'],
+    ['You', 'Text', 'coins', 'green', 'Kapoor Dental is funded. Your commission is on the way.'],
+    ['Your Team', 'Email', 'team', 'purple', 'Deal closed. Renewal check-in is on the calendar.']] },
+];
+const talk: ['in' | 'out', TileName, TileColor, string][] = [
+  ['out', 'chat', 'blue', 'Hi Anita! Two offers just came in for Kapoor Dental.'],
+  ['in', 'chat', 'blue', 'Already? That was fast!'],
+  ['out', 'mail', 'orange', 'I emailed both so you can compare them.'],
+  ['in', 'call', 'green', 'Perfect. Can we talk at 2?'],
+];
+const ways: [TileName, TileColor, string, string][] = [
+  ['chat', 'blue', 'Texting', 'Two-way, from your business number.'],
+  ['mail', 'orange', 'Email', 'Gmail and Outlook, saved to the deal.'],
+  ['call', 'green', 'Calls', 'Every call, with notes on the file.'],
+  ['agent', 'purple', 'AI Agent', 'Sends updates and chases documents.'],
+  ['portal', 'pink', 'Client Portal', 'Private messages and file uploads.'],
+  ['bank', 'teal', 'Lenders', 'Every submission and reply in one place.'],
+];
+---
+<Base title="Communication Manager" description="Texts, emails and calls on every funding deal in one conversation. See who hears what, from application to funded." crumbs={[{ label: 'Communication Manager', href: '/funding-communications/' }]} footer={false}>
+  <section class="hero wash"><div class="wrap">
+    <div class="say"><h1>Every Deal. <br /><span class="hue">One Conversation.</span></h1>
+      <p class="lede">Clients, lenders and your team, all talking in one place.</p>
+      <div class="btns"><a class="btn" href="#updates">See How It Works</a><a class="btn quiet" href={u('/get-started/?service=business-funding')}>Get Started</a></div></div>
+    <div class="talk" role="img" aria-label="Sample conversation on a funding deal, moving between text, email and a call.">
+      <span class="pop k1"><Tile name="chat" color="blue" size={84} tilt={-10} /></span><span class="pop k2"><Tile name="mail" color="orange" size={76} tilt={10} /></span><span class="pop k3"><Tile name="call" color="green" size={80} tilt={-8} /></span><span class="pop k4"><Tile name="agent" color="purple" size={92} tilt={8} /></span>
+      <div class="bar"><span class="ini">AK</span><span><b>Anita Kapoor</b>Kapoor Dental</span><em>Offers In</em></div>
+      <div class="msgs">{talk.map(([w, ic, co, t], i) => <p class={`say-${w}`} style={`--i:${i}`}><Tile name={ic} color={co} size={30} /><span>{t}</span></p>)}
+        <p class="say-out tick" style="--i:4"><Tile name="agent" color="purple" size={30} /><span>Booked! See you at 2:00 PM.</span></p></div>
+    </div>
+  </div></section>
+
+  <section class="section" id="updates"><div class="wrap"><div class="head"><h2>Everyone Knows <span class="hue">What’s Next</span></h2></div>
+    <div data-tabs class="flow">
+      <div class="steps" role="tablist" aria-label="Deal stage">{stages.map((s, i) => <button type="button" role="tab" id={`cm-t${i}`} aria-controls={`cm-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><Tile name={s.icon} color={s.color} size={72} tilt={i % 2 ? 4 : -4} /><span>{s.t}</span></button>)}</div>
+      <div class="stack">{stages.map((s, i) => <div class="pnl" role="tabpanel" id={`cm-p${i}`} aria-labelledby={`cm-t${i}`} hidden={i !== 0}><ul>{s.msgs.map(([who, how, ic, co, t], k) => (
+        <li class={co} style={`--i:${k}`}><div class="to"><Tile name={ic} color={co} size={60} tilt={k % 2 ? 4 : -4} /><h3><small>{how} to</small>{who}</h3></div><p>{t}</p><span class="ai"><Tile name="agent" color="purple" size={24} />Sent by your AI Agent</span></li>))}</ul></div>)}</div>
+    </div></div></section>
+
+  <section class="section wash last"><div class="wrap"><div class="head"><h2>Every Way You Talk. <span class="hue">All in One Inbox.</span></h2></div>
+    <ul class="ways">{ways.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={92} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+</Base>
+<style>
+  .section + .section { padding-top: var(--section) !important; } .head { max-width: 60rem; } h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); }
+  .hero { padding-block: clamp(3rem, 5.5vw, 5rem) clamp(4rem, 7vw, 6.5rem); } .hero .wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 4.5rem clamp(2.5rem, 6vw, 6rem); align-items: center; } .say .lede { margin: 1.4rem 0 1.9rem; } .say .btn { min-height: 3.5rem; font-size: 1.0625rem; }
+  .talk { position: relative; border-radius: 30px; background: #fff; box-shadow: 0 44px 84px -36px rgb(60 40 140 / .65); }
+  .pop { position: absolute; z-index: 2; animation: bob 4.6s ease-in-out infinite; } .k1 { top: -2.4rem; left: -2.3rem; } .k2 { top: 5.6rem; right: -2.5rem; animation-delay: -1.3s; } .k3 { bottom: 5rem; left: -2.8rem; animation-delay: -2.4s; } .k4 { bottom: -3.4rem; right: -2.2rem; animation-delay: -3.4s; } @keyframes bob { 50% { transform: translateY(-11px); } }
+  .bar { display: flex; align-items: center; gap: .9rem; padding: 1.2rem 1.5rem 1.2rem 3.6rem; border-radius: 30px 30px 0 0; background: var(--rainbow-button); color: #fff; line-height: 1.35; } .bar b { display: block; font: 740 1.25rem/1.25 var(--display); } .ini { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: #fff; color: #4d1bab; font: 780 1.0625rem var(--display); } .bar em { margin-left: auto; padding: .4rem 1rem; border-radius: 99px; background: #ffe45c; color: var(--ink); font-style: normal; font-weight: 720; white-space: nowrap; }
+  .msgs { display: grid; gap: .9rem; padding: 1.6rem clamp(1.6rem, 4vw, 3.4rem) 3.1rem; } .msgs p { display: flex; align-items: flex-end; gap: .6rem; margin: 0; max-width: 88%; animation: rise .5s cubic-bezier(.3,1.4,.5,1) backwards; animation-delay: calc(var(--i) * .45s + .2s); } .msgs p > span:last-child { padding: .75rem 1.1rem; border-radius: 20px; font-weight: 600; line-height: 1.4; }
+  .say-in > span:last-child { background: #eef0fb; border-bottom-left-radius: 5px; } .say-out { justify-self: end; flex-direction: row-reverse; } .say-out > span:last-child { background: linear-gradient(115deg, #1a5cff, #7a26f0); color: #fff; border-bottom-right-radius: 5px; } .tick > span:last-child { background: #0b7a40; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.94); } }
+
+  .steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .75rem; margin-bottom: 2rem; } .steps::before { content: ''; position: absolute; left: 10%; right: 10%; top: 3.6rem; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #ff9a3c, #1a5cff 28%, #8a2bff 52%, #ffc21a 76%, #0fb868); }
+  .steps button { position: relative; display: grid; justify-items: center; gap: .9rem; padding: 1.35rem .5rem 1.1rem; border: 3px solid transparent; border-radius: 22px; background: none; font: 730 1.1875rem/1.25 var(--display); color: var(--ink); transition: transform .18s; } .steps button:hover { transform: translateY(-4px); }
+  .steps [aria-selected='true'] { background: linear-gradient(#fff, #fff) padding-box, var(--blue-pink) border-box; box-shadow: 0 22px 40px -22px rgb(106 43 224 / .9); } .steps [aria-selected='true'] :global(.tile) { animation: hop .5s cubic-bezier(.3,1.6,.5,1); } @keyframes hop { 40% { transform: scale(1.18) rotate(-5deg); } }
+  .stack { display: grid; } .pnl { grid-area: 1 / 1; min-width: 0; } .pnl[hidden] { display: block !important; visibility: hidden; } .pnl:not([hidden]) li { animation: rise .45s cubic-bezier(.3,1.4,.5,1) backwards; animation-delay: calc(var(--i) * .12s); }
+  .pnl ul { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; height: 100%; } .pnl li, .ways li { --bg: #dfebff; --bg2: #eef1ff; --dot: rgb(31 107 255 / .13); border-radius: 26px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, linear-gradient(140deg, var(--bg), var(--bg2)); box-shadow: 0 30px 54px -38px rgb(60 40 140 / .7); }
+  .pnl .pink, .ways .pink { --bg: #ffdfee; --bg2: #ffebf0; --dot: rgb(214 23 127 / .13); } .pnl .purple, .ways .purple { --bg: #eae0ff; --bg2: #f8ebff; --dot: rgb(106 43 224 / .13); } .pnl .green, .ways .green { --bg: #d6f5e3; --bg2: #e6f8f3; --dot: rgb(18 143 78 / .16); } .ways .orange { --bg: #ffe8c6; --bg2: #fff0e2; --dot: rgb(238 122 18 / .17); } .ways .teal { --bg: #d2f4f5; --bg2: #e4f0ff; --dot: rgb(10 147 166 / .16); }
+  .pnl li { display: flex; flex-direction: column; padding: 1.5rem; } .to { display: flex; align-items: center; gap: 1rem; } .to h3 { font-size: 1.4375rem; line-height: 1.2; } .to small { display: block; font: 600 1rem var(--body); letter-spacing: 0; color: var(--ink-2); } .pnl li p { flex: 1; margin: 1.15rem 0 1.1rem; padding: 1rem 1.2rem; border-radius: 6px 20px 20px; background: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.45; } .ai { display: flex; align-items: center; gap: .55rem; font-weight: 650; color: #4d1bab; }
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.25rem 1.5rem; padding-top: 2.75rem; } .ways li { padding: 0 1.4rem 1.9rem; text-align: center; } .ways :global(.tile) { margin-top: -.5em; } .ways h3 { margin: 1rem 0 .4rem; font-size: 1.5rem; } .ways p { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.45; }
+  @media (max-width: 60rem) { .hero .wrap, .pnl ul { grid-template-columns: minmax(0,1fr); } .talk { margin-inline: 1.25rem; } .ways { grid-template-columns: repeat(2, minmax(0,1fr)); } .steps button { font-size: 1rem; } .pnl[hidden] { display: none !important; } }
+  @media (max-width: 40rem) { .say .btn { width: 100%; } .talk { margin-inline: 0; } .pop :global(.tile) { font-size: 54px !important; } .k1 { top: -1.7rem; left: -.4rem; } .k2, .k3 { display: none; } .k4 { bottom: -2.1rem; right: -.2rem; } .bar { padding: 1.6rem 1rem 1rem; } .bar em { padding: .3rem .7rem; font-size: .9375rem; } .msgs { padding-inline: 1rem; } .msgs p { max-width: 94%; }
+    .steps { grid-template-columns: repeat(6, minmax(0,1fr)); gap: .5rem; } .steps::before { display: none; } .steps button { grid-column: span 2; padding: .9rem .2rem .75rem; border-color: #e2e2f0; background: #fff; gap: .6rem; } .steps [aria-selected='true'] { border-color: transparent; } .steps button:nth-child(n+4) { grid-column: span 3; } .steps :global(.tile) { font-size: 52px !important; } .ways { grid-template-columns: minmax(0,1fr); gap: 3.75rem; } }
+</style>
+<script>
+  import { initTabs } from '~/scripts/tabs';
+  initTabs();
+</script>

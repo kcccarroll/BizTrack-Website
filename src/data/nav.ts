@@ -28,7 +28,7 @@ export const tabs: Tab[] = [
     label: 'Business Funding',
     // Longest label first, as displayed.
     items: [
-      { label: 'Communication Manager', href: '/features/communications-center/', icon: 'chat', color: 'gold' },
+      { label: 'Communication Manager', href: '/funding-communications/', icon: 'chat', color: 'gold' },
       { label: 'Funding Dashboard', href: '/business-funding-crm/', icon: 'chart', color: 'pink' },
       { label: 'Deal Management', href: '/features/funding-deal-management/', icon: 'deal', color: 'orange' },
       { label: 'Referral Partners', href: '/features/affiliate-management/', icon: 'affiliate', color: 'purple' },
