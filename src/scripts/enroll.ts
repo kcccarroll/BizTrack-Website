@@ -65,12 +65,14 @@ export function initEnroll(root: HTMLElement) {
     } catch { /* ignore a damaged draft */ }
   };
 
+  /** Capital letter on every word of our own wording. Never used on what the person typed. */
+  const caps = (t: string) => t.replace(/(^|\s)([a-z])/g, (_, a, b) => a + b.toUpperCase());
   const summary = () => {
     const rows: [string, string, string][] = [
       ['You', [`${val('firstName')} ${val('lastName')}`, val('email'), val('phone')].filter(Boolean).join('\n'), 'you'],
-      ['Business', [val('company'), val('state'), val('stage'), val('site')].filter(Boolean).join('\n'), 'business'],
-      ['Services', serviceNames[val('service')] ?? '', 'services'],
-      ['Setup', [`Team: ${val('teamSize')}`, `Active clients: ${val('clients')}`, val('current') && `Using now: ${val('current')}`, vals('needs').length ? `Help with: ${vals('needs').join(', ')}` : ''].filter(Boolean).join('\n'), 'setup'],
+      ['Business', [val('company'), val('state'), caps(val('stage')), val('site')].filter(Boolean).join('\n'), 'business'],
+      ['Services', caps(serviceNames[val('service')] ?? ''), 'services'],
+      ['Setup', [`Team: ${caps(val('teamSize'))}`, `Active Clients: ${caps(val('clients'))}`, val('current') && `Using Now: ${val('current')}`, vals('needs').length ? `Help With: ${caps(vals('needs').join(', '))}` : ''].filter(Boolean).join('\n'), 'setup'],
       ['Plan', form.querySelector<HTMLInputElement>('[name=plan]:checked')?.dataset.label ?? '', 'plan'],
     ];
     const dl = form.querySelector('[data-summary]')!;
