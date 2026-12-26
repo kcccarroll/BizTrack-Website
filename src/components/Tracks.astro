@@ -1,7 +1,7 @@
 ---
 /**
  * Two journeys side by side in time: each step's icon pops in as the line reaches it.
- * It plays once when scrolled into view, with a replay button. Without JavaScript, or with
+ * Each box plays every time it is scrolled into view. Without JavaScript, or with
  * reduced motion, everything is simply shown.
  */
 import Tile, { type TileColor, type TileName } from './Tile.astro';
@@ -25,17 +25,16 @@ const lanes: { id: string; name: string; line: string; icon: TileName; color: Ti
 ---
 <div class="tracks" data-tracks>
   {lanes.map((l) => (
-    <div class={`lane ${l.id}`}>
+    <div class={`lane ${l.id}`} data-lane>
       <div class="who"><Tile name={l.icon} color={l.color} size={60} tilt={-5} /><div><h3>{l.name}</h3><p>{l.line}</p></div></div>
       <ol>{l.steps.map(([n, c, t, d], i) => (
         <li style={`--i:${i}`}><span class="ic"><Tile name={n} color={c} size={84} tilt={i % 2 ? 5 : -5} /><span class="ok" aria-hidden="true"></span></span><span class="tx"><b>{t}</b>{d}</span></li>
       ))}</ol>
     </div>
   ))}
-  <button type="button" class="again" data-again hidden>Play It Again</button>
 </div>
 <style>
-  .tracks { display: grid; gap: 1.75rem; }
+  .tracks { display: grid; gap: clamp(3rem, 5vw, 4.5rem); }
   .lane { --step: .42s; padding: clamp(1.5rem,2.6vw,2.25rem) clamp(1.1rem,2.6vw,2.5rem) clamp(1.75rem,3vw,2.5rem); border-radius: 28px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); box-shadow: 0 34px 64px -40px var(--glow); }
   .cr { --bg: linear-gradient(100deg, #d3f4ff, #dce7ff 50%, #eadfff); --dot: rgb(31 107 255 / .13); --glow: #1f6bff; --road: linear-gradient(90deg, #00bdff, #2f7bff 45%, #8a4dff); --from: 0s; }
   .bf { --bg: linear-gradient(100deg, #ffdcf3, #ffe0e6 50%, #ffeccb); --dot: rgb(255 47 116 / .13); --glow: #ff2f74; --road: linear-gradient(90deg, #f531c4, #ff4f6a 45%, #ff9d1f); --from: .5s; }
@@ -48,7 +47,6 @@ const lanes: { id: string; name: string; line: string; icon: TileName; color: Ti
   .ok { position: absolute; top: -9px; right: -11px; width: 29px; height: 29px; border: 3px solid #fff; border-radius: 50%; background: #0f9d4f; box-shadow: 0 4px 10px -3px rgb(0 0 0 / .4); } .ok::after { content: ''; position: absolute; left: 7.5px; top: 3.5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
   li:last-child .ic::before { content: ''; position: absolute; inset: -4px; border-radius: 28px; opacity: 0; box-shadow: 0 0 0 5px var(--glow); }
   .tx { line-height: 1.4; color: var(--ink-2); } b { display: block; font: 740 1.1875rem/1.3 var(--display); color: var(--ink); }
-  .again { justify-self: center; min-height: 3rem; padding: .5rem 1.6rem; border: 2px solid transparent; border-radius: 99px; background: linear-gradient(#fff,#fff) padding-box, var(--blue-pink) border-box; color: var(--ink); font-weight: 650; transition: box-shadow .15s; } .again:hover { box-shadow: 0 10px 22px -10px rgb(138 43 255 / .7); }
 
   .wait .ic { opacity: .25; transform: scale(.8); } .wait .ok { opacity: 0; } .wait li + li::before { transform: scaleX(0); }
   .play li { --at: calc(var(--from) + var(--i) * var(--step)); }
@@ -66,15 +64,12 @@ const lanes: { id: string; name: string; line: string; icon: TileName; color: Ti
   }
 </style>
 <script>
-  const root = document.querySelector<HTMLElement>('[data-tracks]');
-  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const again = root.querySelector<HTMLButtonElement>('[data-again]')!;
-    const play = () => { root.classList.remove('wait', 'play'); void root.offsetWidth; root.classList.add('play'); };
-    root.classList.add('wait');
-    new IntersectionObserver((entries, io) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect(); play(); again.hidden = false;
-    }, { threshold: 0.3 }).observe(root);
-    again.addEventListener('click', play);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Start once a good part of the box shows; rewind only when it has left the screen, so nothing blinks in view.
+    const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting, intersectionRatio: seen }) => {
+      if (!isIntersecting) { target.classList.remove('play'); target.classList.add('wait'); }
+      else if (seen >= 0.35 && target.classList.contains('wait')) { target.classList.remove('wait'); target.classList.add('play'); }
+    }), { threshold: [0, 0.35] });
+    document.querySelectorAll('[data-lane]').forEach((lane) => { lane.classList.add('wait'); io.observe(lane); });
   }
 </script>
