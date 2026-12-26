@@ -1,12 +1,13 @@
 ---
 /** The big closing banner on the homepage: one-line headline, large button, and one cluster of 3D art that pops out of the box. */
 import Icon from './Icon.astro';
+import Tile from './Tile.astro';
 import ResultsArt from './ResultsArt.astro';
 import { u } from '~/config/site';
 ---
 <section class="bright launch"><div class="row">
   <div class="say"><h2>Everything your business needs. <span class="hue">Finally, in one place.</span></h2>
-    <a class="btn fill go-big" href={u('/get-started/')}>Launch Your Account Now<Icon name="arrow" size={26} /></a></div>
+    <a class="lift go-big" href={u('/get-started/')}><span class="rk"><Tile name="rocket" color="pink" size={92} tilt={-8} /></span><span class="wd">Launch Your Account Now</span><span class="ar"><Icon name="arrow" size={26} /></span></a></div>
   <div class="pop"><ResultsArt /></div>
 </div></section>
 <style>
@@ -14,9 +15,15 @@ import { u } from '~/config/site';
   .row { display: grid; grid-template-columns: minmax(0,1fr) clamp(22rem, 30vw, 30rem); align-items: center; gap: clamp(1.5rem, 3vw, 4rem); max-width: 104rem; margin-inline: auto; padding: clamp(3.5rem, 4.3vw, 5rem) clamp(1.25rem, 3.5vw, 4rem); }
   .say { container-type: inline-size; text-align: center; } h2 { font-size: min(3.1rem, 3.8cqi); white-space: nowrap; }
   .pop { position: relative; z-index: 2; margin-block: -12rem; }
-  .go-big { min-height: 4.75rem; margin-top: 1.9rem; padding: 1rem 2.75rem; gap: .9rem; font-size: clamp(1.1875rem, 2vw, 1.5rem); font-weight: 750; box-shadow: 0 22px 44px -16px rgb(20 0 60 / .6); } .go-big :global(svg) { transition: transform .2s; } .go-big:hover :global(svg) { transform: translateX(7px); }
+  /* Raised 3D button: rainbow rim, solid edge underneath that presses in, rocket breaking out of the left side. */
+  .lift { --edge: 9px; position: relative; display: inline-flex; align-items: center; gap: 1.1rem; min-height: 5.25rem; margin: 2.1rem 0 var(--edge) 2.4rem; padding: .8rem 1.1rem .8rem 4.6rem; border: 4px solid transparent; border-radius: 99px; background: linear-gradient(180deg, #fff 45%, #efe6ff) padding-box, linear-gradient(100deg, #ffe45c, #ff9a3c 35%, #ff5fb0 68%, #5cf2ff) border-box; color: var(--ink); font: 780 clamp(1.25rem, 1.75vw, 1.6rem)/1.15 var(--display); letter-spacing: -.012em; text-decoration: none; white-space: nowrap; box-shadow: 0 var(--edge) 0 #4a12a8, 0 calc(var(--edge) + 20px) 38px -8px rgb(20 0 60 / .65); transition: transform .14s, box-shadow .14s; }
+  .lift:hover { --edge: 12px; transform: translateY(-3px); } .lift:active { --edge: 2px; transform: translateY(7px); }
+  .rk { position: absolute; left: -2.6rem; top: 50%; margin-top: -3.05rem; animation: hover-bob 3.4s ease-in-out infinite; } .lift:hover .rk { animation: go .55s cubic-bezier(.3,1.5,.5,1) forwards; }
+  .ar { display: grid; place-items: center; flex: none; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: linear-gradient(135deg, #1a5cff, #8a2bff 50%, #e0009a); color: #fff; box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), 0 6px 14px -5px rgb(90 20 190 / .8); transition: transform .2s; } .lift:hover .ar { transform: translateX(4px) scale(1.07); }
+  @keyframes hover-bob { 50% { transform: translateY(-7px) rotate(3deg); } } @keyframes go { to { transform: translate(6px, -14px) rotate(8deg) scale(1.08); } }
   /* Narrow screens: the art sits on the top edge, words below. */
   @media (max-width: 68rem) { .launch.launch { margin-top: 6.5rem; } .row { grid-template-columns: minmax(0,1fr); gap: 1.75rem; padding-block: 0 3.75rem; } .pop { order: -1; width: min(82%, 23rem); margin: -5.5rem auto 0; } h2 { font-size: min(2.85rem, 3.8cqi); } }
   @media (max-width: 48rem) { h2 { font-size: clamp(1.6rem, 7.6cqi, 2.4rem); white-space: normal; } }
-  @media (max-width: 30rem) { .go-big { width: 100%; padding-inline: .8rem; gap: .5rem; font-size: 1.125rem; white-space: nowrap; } }
+  @media (max-width: 34rem) { .lift { margin-left: 1.1rem; gap: .6rem; min-height: 4.6rem; padding: .6rem .6rem .6rem 3.2rem; font-size: clamp(.9375rem, 4.5cqi, 1.1875rem); } .rk { left: -1.5rem; margin-top: -2.3rem; } .rk :global(.tile) { font-size: 68px !important; } .ar { width: 2.6rem; height: 2.6rem; } }
+  @media (max-width: 23rem) { .lift { white-space: normal; text-align: left; } }
 </style>
