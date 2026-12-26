@@ -1,11 +1,16 @@
-<div class="top"><span class="fx"><span class="t">Funding document follow-up</span><span class="tag">Template</span></span><span class="fx"><span class="mbtn">Test run</span><span class="mbtn on">Publish</span></span></div>
+---
+/** `credit` shows a dispute follow-up instead of a funding one. */
+interface Props { credit?: boolean }
+const c = Astro.props.credit;
+---
+<div class="top"><span class="fx"><span class="t">{c ? 'Dispute round follow-up' : 'Funding document follow-up'}</span><span class="tag">Template</span></span><span class="fx"><span class="mbtn">Test run</span><span class="mbtn on">Publish</span></span></div>
 <div class="flow">
-  <div class="n"><small>When</small><b>Application is started</b></div>
-  <div class="n"><small>Wait</small><b>2 business days</b></div>
-  <div class="n q"><small>If</small><b>Any required document is missing</b></div>
+  <div class="n"><small>When</small><b>{c ? 'Round letters are mailed' : 'Application is started'}</b></div>
+  <div class="n"><small>Wait</small><b>{c ? '30 days' : '2 business days'}</b></div>
+  <div class="n q"><small>If</small><b>{c ? 'A bureau has not replied' : 'Any required document is missing'}</b></div>
   <div class="fork">
-    <div><span class="tag f">Yes</span><div class="n"><small>Send</small><b>Text and email listing what is missing</b></div><div class="n"><small>Then</small><b>Create a call task for the deal owner</b></div></div>
-    <div><span class="tag c">No</span><div class="n"><small>Set</small><b>Stage to Ready for review</b></div><div class="n"><small>Notify</small><b>Submissions team</b></div></div>
+    <div><span class="tag f">Yes</span><div class="n"><small>Send</small><b>{c ? 'Update to the client by text and email' : 'Text and email listing what is missing'}</b></div><div class="n"><small>Then</small><b>{c ? 'Create a task to plan the next step' : 'Create a call task for the deal owner'}</b></div></div>
+    <div><span class="tag c">No</span><div class="n"><small>Set</small><b>{c ? 'Stage to Results review' : 'Stage to Ready for review'}</b></div><div class="n"><small>Notify</small><b>{c ? 'Dispute specialist' : 'Submissions team'}</b></div></div>
   </div>
 </div>
 <style>

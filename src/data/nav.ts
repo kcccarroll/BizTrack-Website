@@ -32,7 +32,7 @@ export const tabs: Tab[] = [
       { label: 'Funding Dashboard', href: '/business-funding-crm/', icon: 'chart', color: 'pink' },
       { label: 'Deal Management', href: '/features/funding-deal-management/', icon: 'deal', color: 'orange' },
       { label: 'Referral Partners', href: '/features/affiliate-management/', icon: 'affiliate', color: 'purple' },
-      { label: 'Commissions', href: '/features/billing-and-payments/', icon: 'coins', color: 'green' },
+      { label: 'Commissions', href: '/commissions/', icon: 'coins', color: 'green' },
       { label: 'Applications', href: '/features/funding-applications/', icon: 'form', color: 'teal' },
     ],
   },

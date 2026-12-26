@@ -1,10 +1,10 @@
 ---
-interface Props { kind: 'scores' | 'funding' | 'chat' | 'portal' }
+interface Props { kind: 'scores' | 'funding' | 'chat' | 'portal' | 'offers' | 'dealchat' | 'paid' }
 const { kind } = Astro.props;
 const cols = ['#ff2f74', '#ff8a1f', '#ffc61a', '#00bdff', '#2f7bff'];
 const pt = (a: number) => `${(50 - 40 * Math.cos(a)).toFixed(1)} ${(50 - 40 * Math.sin(a)).toFixed(1)}`;
 const seg = (i: number) => `M${pt(Math.PI * (i / 5) + 0.03)}A40 40 0 0 1 ${pt(Math.PI * ((i + 1) / 5) - 0.03)}`;
-const head = { scores: 'Hi, Maria', funding: 'Your application', chat: 'Messages', portal: 'To do' }[kind];
+const head = { scores: 'Hi, Maria', funding: 'Your application', chat: 'Messages', portal: 'To do', offers: 'Your offers', dealchat: 'Messages', paid: 'Commissions' }[kind];
 ---
 <div class="ph mock">
   <div class="hd">{head}</div>
@@ -14,7 +14,10 @@ const head = { scores: 'Hi, Maria', funding: 'Your application', chat: 'Messages
     {kind === 'funding' && <><div class="box"><span class="dim">Equipment financing</span><b>$85,000 requested</b></div><ol><li class="d">Application</li><li class="d">Documents</li><li class="n">Submitted</li><li>Offers</li><li>Funded</li></ol></>}
     {kind === 'chat' && <><p class="i">Hi Maria, your round 2 letters went out today.</p><p class="o">Great, thank you!</p><p class="i">We will message you when a reply arrives.</p><p class="o">Can I still upload my ID?</p><p class="i">Yes, right here in the portal.</p></>}
     {kind === 'portal' && <><div class="box"><b>Approve your letter</b><span class="dim">Round 2</span></div><div class="box"><b>Upload statement</b><span class="dim">November</span></div><div class="box"><b>Sign agreement</b><span class="dim">Done Dec 22</span></div></>}
-    <div class="ac">{{ scores: 'View report', funding: 'Upload file', chat: 'Write a message', portal: 'Take a photo' }[kind]}</div>
+    {kind === 'offers' && <><div class="box"><b>$150,000</b><span class="dim">60 months, monthly</span></div><div class="box"><b>$125,000</b><span class="dim">36 months, weekly</span></div><div class="box"><span class="dim">First to expire</span><b>Jan 3</b></div></>}
+    {kind === 'dealchat' && <><p class="i">Hi Terrence, one bank statement is missing.</p><p class="o">I can upload it tonight.</p><p class="i">Perfect. Then your file is complete.</p><p class="o">What happens next?</p><p class="i">We send it to matching lenders.</p></>}
+    {kind === 'paid' && <><div class="box"><span class="dim">Kapoor Dental</span><b>$4,500</b><span class="dim">Due at closing</span></div><div class="box"><span class="dim">Tran & Daughters</span><b>$2,700</b><span class="dim">Paid Dec 20</span></div></>}
+    <div class="ac">{{ scores: 'View report', funding: 'Upload file', chat: 'Write a message', portal: 'Take a photo', offers: 'Compare offers', dealchat: 'Write a message', paid: 'View statement' }[kind]}</div>
   </div>
 </div>
 <style>

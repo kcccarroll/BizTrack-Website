@@ -1,5 +1,5 @@
 ---
-/** Homepage feature showcase: tabs on top, a collage of product screens, and a checklist. */
+/** Homepage feature showcase: tabs on top, a collage of product screens, and a checklist. One per service. */
 import Master from './mocks/Master.astro';
 import Reports from './mocks/Reports.astro';
 import Disputes from './mocks/Disputes.astro';
@@ -12,39 +12,58 @@ import Portals from './mocks/Portals.astro';
 import Workflow from './mocks/Workflow.astro';
 import Mailing from './mocks/Mailing.astro';
 import Phone from './mocks/Phone.astro';
+import Application from './mocks/Application.astro';
+import Matching from './mocks/Matching.astro';
+import Affiliates from './mocks/Affiliates.astro';
+import Billing from './mocks/Billing.astro';
+import DealTrack from './DealTrack.astro';
 import { u } from '~/config/site';
 const menu = ['Dashboard', 'Clients', 'Disputes', 'Deals', 'Messages', 'Portals', 'Automations', 'Billing'];
-const tabs = [
-  { t: 'All-in-One System', back: Master, front: Disputes, phone: 'scores', on: 0, h: 'The whole business, one screen', s: 'Credit repair and funding, side by side', p: 'Start the day knowing what came in, what is due and who needs a call.', l: ['One client file for both services', 'Leads, tasks and reminders', 'Dispute rounds with evidence attached', 'Funding deals, offers and commissions', 'Texts, emails and calls together', 'Branded client and partner portals', 'Billing that follows the work'], alt: 'a business dashboard, a dispute round and a client’s score screen on a phone' },
+type Shot = { back: any; front: any; phone: 'scores' | 'funding' | 'chat' | 'portal' | 'offers' | 'dealchat' | 'paid'; on: number; alt: string };
+type Tab = { t: string; h: string; s: string; p: string; l: string[] } & (Shot | { part: 'deal' | 'agent' });
+interface Props { side: 'credit' | 'funding' }
+const { side } = Astro.props;
+const credit: Tab[] = [
+  { t: 'All-in-One System', back: Master, front: Disputes, phone: 'scores', on: 0, h: 'Your credit business, one screen', s: 'Every client, every round, one place', p: 'Start the day knowing what came in, what is due and who needs a call.', l: ['One file for every client', 'Leads, tasks and reminders', 'Dispute rounds with evidence attached', 'Reports compared across bureaus', 'Texts, emails and calls together', 'Branded client and partner portals', 'Billing that follows the work'], alt: 'a business dashboard, a dispute round and a client’s score screen on a phone' },
   { t: 'Reports & Disputes', back: Reports, front: Disputes, phone: 'scores', on: 2, h: 'From report to letter, faster', s: 'Three bureaus, one clear view', p: 'See where the bureaus disagree, confirm the facts and move the round forward.', l: ['Three-bureau report import', 'Side-by-side comparison', 'Reasons and evidence on every item', 'AI drafts your team approves', 'Metro 2 field checks', 'Print and mail with tracking', 'Response dates set for you'], alt: 'a bureau comparison, a dispute round and a score screen on a phone' },
-  { t: 'Funding Deals', back: Deals, front: Offers, phone: 'funding', on: 3, h: 'Every deal in plain sight', s: 'Applications, offers and commissions', p: 'Collect a complete file, send it to several providers and compare what comes back.', l: ['Digital applications with e-signature', 'Document checklists by program', 'Deal board with your own stages', 'Provider criteria in one database', 'Offers compared in the same terms', 'Commission and split tracking', 'Renewal reminders'], alt: 'a funding deal board, an offer comparison and an application status on a phone' },
   { t: 'Email & Texting', back: Inbox, front: Assistant, phone: 'chat', on: 4, h: 'One conversation, every channel', s: 'Your team always has the full story', p: 'Texts, emails, calls and portal messages land in one shared inbox.', l: ['Two-way texting', 'Gmail and Outlook connection', 'Shared inbox for the whole team', 'Templates and campaigns', 'Consent and opt-outs recorded', 'Conversation summaries', 'Tasks suggested from messages'], alt: 'a shared inbox, an assistant answer and a chat on a phone' },
-  { t: 'Client Portal', back: Forms, front: Portals, phone: 'portal', on: 5, h: 'Your brand, in their pocket', s: 'Fewer calls asking for an update', p: 'Clients check progress, sign, upload and message you from any device.', l: ['Your logo, colors and web address', 'Progress for both services', 'Photo uploads from a phone', 'Agreements signed on screen', 'Letters to read and approve', 'Invoices and payments', 'Private messages'], alt: 'an intake form, two client portal screens and a to-do list on a phone' },
+  { t: 'Client Portal', back: Forms, front: Portals, phone: 'portal', on: 5, h: 'Your brand, in their pocket', s: 'Fewer calls asking for an update', p: 'Clients check progress, sign, upload and message you from any device.', l: ['Your logo, colors and web address', 'Progress on every round', 'Photo uploads from a phone', 'Agreements signed on screen', 'Letters to read and approve', 'Invoices and payments', 'Private messages'], alt: 'an intake form, two client portal screens and a to-do list on a phone' },
   { t: 'Automation', back: Workflow, front: Mailing, phone: 'chat', on: 6, h: 'Follow-up that never forgets', s: 'Build it once and let it run', p: 'Reminders, assignments and updates go out on time and stop when the client responds.', l: ['Visual workflow builder', 'Email and text campaigns', 'Document reminders', 'Automatic task assignment', 'Ready-made templates', 'Test mode before you publish', 'History of every step'], alt: 'a workflow, a mailing list with delivery status and a chat on a phone' },
-] as const;
+];
+const funding: Tab[] = [
+  { t: 'Deal Tracking', part: 'deal', h: 'Complete Deal Transparency', s: 'Every step, from application to funded', p: 'Open any deal and see where it stands, what just happened and what comes next.', l: ['Live status on every deal', 'Deal board with your own stages', 'Notes on every action', 'Documents tracked in one place', 'Text and email updates', 'Renewal reminders'] },
+  { t: 'Applications', back: Forms, front: Application, phone: 'funding', on: 3, h: 'A complete file, the first time', s: 'Digital applications and documents', p: 'Clients apply online, upload from a phone and sign on screen. You see what is missing.', l: ['Digital applications', 'E-signature built in', 'Document checklists by program', 'Uploads from any phone', 'Automatic reminders', 'Owners and use of funds'], alt: 'an intake form, a funding application with its checklist and an application status on a phone' },
+  { t: 'Lender Matching', back: Deals, front: Matching, phone: 'dealchat', on: 3, h: 'Send it where it fits', s: 'Check a file against the criteria', p: 'See which lender requirements are met, and which are missing, before you submit.', l: ['Lender criteria in one database', 'What is on file, what is missing', 'Several submissions from one file', 'Status for every lender', 'Your broker decides', 'Submission history'], alt: 'a funding deal board, a program criteria check and a chat on a phone' },
+  { t: 'Offers', back: Deals, front: Offers, phone: 'offers', on: 3, h: 'Compare offers in the same terms', s: 'Side by side, easy to explain', p: 'Put every offer in one view and share it with your client in a click.', l: ['Amount, term and payment', 'Guarantees and expiry dates', 'Share with the client', 'Client choice recorded', 'Offer documents attached', 'Expiry reminders'], alt: 'a funding deal board, an offer comparison and two offers on a phone' },
+  { t: 'AI Agent', part: 'agent', h: 'AI Agent Communications', s: 'Everyone stays in the loop', p: 'Your AI Agent emails and texts you and your client as each deal moves forward.', l: ['Emails to your client, with you copied', 'Texts to you and your client', 'Missing document requests', 'Offer alerts', 'Every message on the deal', 'Your team can step in anytime'] },
+  { t: 'Commissions', back: Affiliates, front: Billing, phone: 'paid', on: 7, h: 'Know what you earned', s: 'Commissions, splits and referral partners', p: 'Track what is due, what is paid and who gets a share of every funded deal.', l: ['Commission on every deal', 'Splits for your team', 'Referral partner payouts', 'Due, paid and held', 'Statements to download', 'Renewals tracked'], alt: 'a referral partner list, invoices with a commission and commission amounts on a phone' },
+];
+const tabs = side === 'credit' ? credit : funding, id = side === 'credit' ? 'sc' : 'fn';
+const start = u(`/get-started/?service=${side === 'credit' ? 'credit-repair' : 'business-funding'}`);
 ---
-<div data-tabs>
-  <div class="tl" role="tablist" aria-label="Feature areas">{tabs.map((x, i) => <button type="button" role="tab" id={`sc-t${i}`} aria-controls={`sc-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.t}</button>)}</div>
-  {tabs.map((x, i) => { const Back = x.back, Front = x.front; return (
-    <div class="pnl" role="tabpanel" id={`sc-p${i}`} aria-labelledby={`sc-t${i}`} hidden={i !== 0}>
-      <figure>
+<div data-tabs class={side}>
+  <div class="tl" role="tablist" aria-label={side === 'credit' ? 'Credit repair features' : 'Funding process'}>{tabs.map((x, i) => <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.t}</button>)}</div>
+  {tabs.map((x, i) => (
+    <div class="pnl" role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0}>
+      {'part' in x ? <DealTrack part={x.part} /> : <figure>
         <div class="col" role="img" aria-label={`Product preview with sample data: ${x.alt}.`}>
-          <div class="win back"><div class="nav"><img src={u('/logo.png')} width="111" height="26" alt="" />{menu.map((m, k) => <span class={k === x.on ? 'cur' : undefined}>{m}</span>)}</div><div class="mock"><Back /></div></div>
-          <div class="win front"><div class="mock"><Front /></div></div>
+          <div class="win back"><div class="nav"><img src={u('/logo.png')} width="111" height="26" alt="" />{menu.map((m, k) => <span class={k === x.on ? 'cur' : undefined}>{m}</span>)}</div><div class="mock"><x.back credit={side === 'credit'} /></div></div>
+          <div class="win front"><div class="mock"><x.front credit={side === 'credit'} /></div></div>
           <div class="hand"><Phone kind={x.phone} /></div>
         </div>
         <figcaption>Product preview with sample data</figcaption>
-      </figure>
+      </figure>}
       <div class="cp"><h3>{x.h}</h3><p class="sub">{x.s}</p><p class="muted">{x.p}</p><ul class="ticks">{x.l.map((y) => <li>{y}</li>)}</ul>
-        <div class="btns"><a class="btn" href={u('/tour/')}>Take the tour</a><a class="btn quiet" href={u('/pricing/')}>See pricing</a></div></div>
-    </div>); })}
+        <div class="btns"><a class="btn" href={start}>Get Started</a><a class="btn quiet" href={u('/pricing/')}>See Pricing</a></div></div>
+    </div>))}
 </div>
 <style>
   /* Sizes follow the panel, not the screen: the showcase sits beside another panel on wide windows. */
   [data-tabs] { container-type: inline-size; }
-  .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 1.75rem; }
+  .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 32rem; margin: 0 auto 1.75rem; }
   .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 99px; border: 2px solid #cfe0fb; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
   .tl button:not([aria-selected='true']):hover { border-color: var(--credit); } .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; color: var(--credit-deep); box-shadow: 0 10px 24px -10px rgb(0 104 255 / .6); }
+  .funding .tl button:not([aria-selected='true']) { border-color: #ff9dc0; } .funding .tl button:not([aria-selected='true']):hover { border-color: var(--funding); } .funding .tl [aria-selected='true'] { color: var(--funding-deep); box-shadow: 0 10px 24px -10px rgb(255 47 116 / .6); } .funding .sub { color: var(--funding-deep); }
   .pnl { display: grid; gap: 1.5rem; justify-items: center; } .pnl[hidden] { display: none; }
   figure { margin: 0; } figcaption { font-size: .8125rem; color: var(--ink-3); text-align: center; margin-top: .75rem; }
   .col { position: relative; width: 720px; height: 500px; }
