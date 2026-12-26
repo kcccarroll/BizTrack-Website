@@ -1,8 +1,13 @@
 /**
  * Plans, in US dollars. Everything that shows a plan or price reads from here: the pricing page, the enrollment funnel and the FAQ.
- * yearly: null hides the monthly/yearly switch. Every feature is in every plan, so only users, leads and clients are listed.
+ * yearly: null hides the monthly/yearly switch. Every feature is in every plan; only users, leads and clients differ.
  */
 export type Plan = { id: string; name: string; monthly: number; yearly: number | null; featured?: boolean; users: number; leads: number; clients: number };
+/** The same in every plan: left and right halves of each pricing card. */
+export const planFeatures = {
+  credit: ['Custom Credit Analysis', 'Dispute Rounds & Letters', 'Auto Mail Service', 'Credit Client Portal'],
+  funding: ['Funding Workspace', 'Digital Applications', 'Deal Pipeline', 'Offer Comparison'],
+};
 /** STAND-IN: Scale and White-Label repeat Base's limits until their own are decided. */
 const baseLimits = { users: 1, leads: 500, clients: 150 };
 export const plans: Plan[] = [
