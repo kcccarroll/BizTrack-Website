@@ -1,10 +1,37 @@
 ---
-import FormPage from '~/components/FormPage.astro';
-import Go from '~/components/Go.astro';
-import { site } from '~/config/site';
+import Base from '~/layouts/Base.astro';
+import LeadForm from '~/components/LeadForm.astro';
+import Tile from '~/components/Tile.astro';
+import { site, u } from '~/config/site';
 ---
-<FormPage kind="contact" href="/contact/" label="Contact us" title="Contact Us" description="Send a question about the product, moving from another system, integrations, security or press." h1="Contact us" intro="Send a question about the product, moving your data, integrations or security. A person will read it." submit="Send message">
-  {(site.contactEmail || site.phone || site.address) && <div>{site.contactEmail && <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}{site.phone && <p><a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a></p>}{site.address && <p>{site.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}</div>}
-  <h2>You may find it faster here</h2><p><Go href="/resources/faq/">Frequently asked questions</Go><br /><Go href="/resources/migration/">Migration assistance</Go><br /><Go href="/tour/">Take the tour</Go></p>
-  <h2>Looking for help with your own credit?</h2><p class="muted">We make software and do not offer credit repair. If a credit repair company is already helping you, please contact them directly. Business funding is offered through our sister company, Bolt Funding.</p>
-</FormPage>
+<Base title="Contact Us" description={`Call, visit or send a message to ${site.name}.`} crumbs={[{ label: 'Contact us', href: '/contact/' }]}>
+  <section class="ct wash"><div class="wrap">
+    <div class="box">
+      <div class="card">
+        <span class="top"><Tile name="mail" color="purple" size={76} tilt={-5} /></span>
+        <h1>Contact <span class="hue">Us</span></h1><p class="sub">Send us a message</p>
+        <LeadForm kind="contact" submit="Send Message" />
+      </div>
+      <div class="side">
+        <h2>Let’s Talk About Your Business</h2>
+        <ul>
+          {site.phone && <li><a href={`tel:+1${site.phone.replace(/\D/g, '')}`}><Tile name="call" color="green" size={54} tilt={-5} /><span><b>Call Us</b>{site.phone}</span></a></li>}
+          {site.address && <li><div><Tile name="pin" color="coral" size={54} tilt={5} /><span><b>Visit Us</b>{site.address.map((l) => <span class="adr">{l}</span>)}</span></div></li>}
+          <li><a href={u('/faqs/')}><Tile name="ask" color="purple" size={54} tilt={-5} /><span><b>Quick Answers</b>Read the FAQ's</span></a></li>
+          <li><a href={u('/resources/migration/')}><Tile name="send" color="blue" size={54} tilt={5} /><span><b>Switching Software?</b>See how moving your data works</span></a></li>
+          <li><a href={u('/tour/')}><Tile name="eye" color="gold" size={54} tilt={-5} /><span><b>See It In Action</b>Take the tour</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="own"><strong>Looking for help with your own credit?</strong> We make software and do not offer credit repair. If a credit repair company is already helping you, please contact them directly.</p>
+  </div></section>
+</Base>
+<style>
+  .ct { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  .box { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); max-width: 72rem; margin-inline: auto; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
+  .side { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,3.5vw,3rem); background: var(--rainbow-button); color: #fff; } .side h2 { text-align: center; font-size: clamp(1.75rem,3vw,2.35rem); }
+  .side ul { display: grid; gap: .85rem; } .side li > * { display: flex; align-items: center; gap: 1.1rem; padding: .85rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); line-height: 1.4; text-decoration: none; transition: transform .15s; } .side a:hover { transform: translateY(-2px); } .side a:hover b { color: var(--credit-deep); } .side b { display: block; color: var(--ink); font: 720 1.125rem/1.35 var(--display); } .adr { display: block; } .side :focus-visible { outline-color: #fff; }
+  .card { padding: clamp(1.75rem,4vw,3.25rem); } .top { display: grid; justify-items: center; margin-bottom: 1.1rem; } h1 { text-align: center; font-size: clamp(2rem,3.4vw,2.6rem); } .sub { text-align: center; color: var(--ink-2); margin: .5rem 0 1.75rem; }
+  .own { max-width: 46rem; margin: 2.25rem auto 0; text-align: center; color: var(--ink-2); } .own strong { display: block; color: var(--ink); }
+  @media (max-width: 58rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 38rem; } .side { order: 0; } }
+</style>
