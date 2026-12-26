@@ -2,7 +2,7 @@ export type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 export const messages: Record<string, string> = {
   firstName: 'Enter your first name.', lastName: 'Enter your last name.', email: 'Enter your work email.', company: 'Enter your company name.',
-  teamSize: 'Choose your team size.', state: 'Choose your state.', stage: 'Choose one.', clients: 'Choose one.', start: 'Choose one.', topic: 'Choose a topic.', message: 'Write a short message.', consent: 'Tick the box so we can reply to you.',
+  teamSize: 'Choose your team size.', state: 'Choose your state.', stage: 'Choose one.', clients: 'Choose one.', start: 'Choose one.', topic: 'Choose a topic.', message: 'Write a short message.', terms: 'Check this box to continue.', phone: 'Enter your mobile phone, or uncheck the text message box.', consent: 'Tick the box so we can reply to you.',
 };
 
 export function problem(el: Field): string {

@@ -3,7 +3,6 @@ import { problem, show, type Field } from './lead-form';
 const KEY = 'enroll-draft';
 const serviceNames: Record<string, string> = { 'credit-repair': 'Credit Repair', 'business-funding': 'Business Funding', both: 'Credit Repair and Business Funding' };
 const groupError: Record<string, string> = { service: 'Choose what you want to run.', plan: 'Choose a plan.', stage: 'Choose where you are today.', teamSize: 'Choose your team size.', clients: 'Choose how many clients you have.' };
-const cheers = ['Let’s Do This!', 'Nice to Meet You{name}!', 'Looking Good!', 'Halfway There!', 'Almost Done!', 'One Last Look!'];
 const confetti = ['#1f6bff', '#8a2bff', '#f0179f', '#ff8a1f', '#ffd21a', '#0fb868', '#00bdff'];
 
 /** A quick burst of confetti from the middle of an element. Skipped when motion is turned off. */
@@ -45,11 +44,11 @@ export function initEnroll(root: HTMLElement) {
   };
   const say = (text: string, bad = false) => { msg.textContent = text; msg.classList.toggle('bad', bad); };
 
-  /** Drafts stay in this browser tab only, so a refresh does not lose the answers. */
+  /** Drafts stay in this browser tab only, so a refresh does not lose the answers. Agreements are never saved: they must be ticked by the person. */
   const save = () => {
     try {
       const d: Record<string, string[]> = {};
-      new FormData(form).forEach((v, k) => { if (k !== 'fax' && k !== 'consent') (d[k] ??= []).push(String(v)); });
+      new FormData(form).forEach((v, k) => { if (!['fax', 'consent', 'terms', 'texts'].includes(k)) (d[k] ??= []).push(String(v)); });
       sessionStorage.setItem(KEY, JSON.stringify(d));
     } catch { /* storage is optional */ }
   };
@@ -86,18 +85,12 @@ export function initEnroll(root: HTMLElement) {
     }));
   };
 
-  const cheer = (text: string) => {
-    const el = root.querySelector<HTMLElement>('[data-cheer]')!;
-    el.textContent = text; el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
-  };
   const render = (i: number, focus = true) => {
     const fresh = i > reached;
     at = i; reached = Math.max(reached, i);
-    cheer(cheers[i].replace('{name}', val('firstName') ? `, ${val('firstName')}` : ''));
     steps.forEach((s, k) => { s.hidden = k !== i; });
     nav.forEach((n, k) => { n.classList.toggle('done', k < i); if (k === i) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current'); });
     root.querySelector('[data-count]')!.textContent = `Step ${i + 1} of ${steps.length}`;
-    root.querySelector<HTMLElement>('[data-bar]')!.style.width = `${((i + 1) / steps.length) * 100}%`;
     say('');
     if (steps[i].dataset.step === 'review') summary();
     if (focus) { scrollTo({ top: 0 }); steps[i].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true }); }
@@ -113,6 +106,14 @@ export function initEnroll(root: HTMLElement) {
   };
 
   restore();
+  // Agreeing to texts needs a number to text.
+  const phone = form.querySelector<HTMLInputElement>('[name=phone]')!, texts = form.querySelector<HTMLInputElement>('[name=texts]')!;
+  const agreedAt: Record<string, string> = {};
+  form.addEventListener('change', (e) => {
+    const f = e.target as HTMLInputElement;
+    if (f.name === 'terms' || f.name === 'texts') agreedAt[f.name] = f.checked ? new Date().toISOString() : '';
+    if (f === texts) { phone.required = texts.checked; if (!texts.checked && phone.getAttribute('aria-invalid')) check(phone); }
+  });
   // Choices made on another page arrive as ?plan= and ?service=
   const query = new URLSearchParams(location.search);
   form.querySelectorAll<HTMLInputElement>('[name=plan],[name=service]').forEach((r) => { if (r.value === query.get(r.name)) r.checked = true; });
@@ -146,7 +147,11 @@ export function initEnroll(root: HTMLElement) {
           schemaVersion: 1, form: 'enrollment',
           contact: { firstName: val('firstName'), lastName: val('lastName'), email: val('email'), phone: opt('phone'), company: val('company') },
           details: { state: val('state'), stage: val('stage'), website: opt('site'), services: val('service') === 'both' ? ['credit-repair', 'business-funding'] : [val('service')], teamSize: val('teamSize'), activeClients: val('clients'), currentSoftware: opt('current'), needs: vals('needs'), plan: val('plan') },
-          consent: { contact: true, at: new Date().toISOString() },
+          consent: {
+            contact: true, at: new Date().toISOString(),
+            terms: { agreed: true, at: agreedAt.terms },
+            texts: texts.checked ? { agreed: true, at: agreedAt.texts, wording: form.querySelector('[data-texts-wording]')!.textContent } : { agreed: false },
+          },
           source: { page: location.pathname, referrer: document.referrer || undefined, utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))) },
         }),
       });
@@ -157,7 +162,6 @@ export function initEnroll(root: HTMLElement) {
       steps[at].hidden = true; done.hidden = false; say('');
       nav.forEach((n) => { n.classList.add('done'); n.removeAttribute('aria-current'); });
       root.querySelector('[data-count]')!.textContent = 'All done';
-      cheer('You Did It!');
       try { sessionStorage.removeItem(KEY); } catch { /* fine */ }
       scrollTo({ top: 0 }); done.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
       burst(done.querySelector('.big')!, 140);
