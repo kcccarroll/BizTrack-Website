@@ -39,7 +39,6 @@ const funding: Tab[] = [
   { t: 'Commissions', back: Affiliates, front: Billing, phone: 'paid', on: 7, h: 'Know what you earned', s: 'Commissions, splits and referral partners', p: 'Track what is due, what is paid and who gets a share of every funded deal.', l: ['Commission on every deal', 'Splits for your team', 'Referral partner payouts', 'Due, paid and held', 'Statements to download', 'Renewals tracked'], alt: 'a referral partner list, invoices with a commission and commission amounts on a phone' },
 ];
 const tabs = side === 'credit' ? credit : funding, id = side === 'credit' ? 'sc' : 'fn';
-const start = u(`/get-started/?service=${side === 'credit' ? 'credit-repair' : 'business-funding'}`);
 ---
 <div data-tabs class={side}>
   <div class="tl" role="tablist" aria-label={side === 'credit' ? 'Credit repair features' : 'Funding process'}>{tabs.map((x, i) => <button type="button" role="tab" id={`${id}-t${i}`} aria-controls={`${id}-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.t}</button>)}</div>
@@ -53,8 +52,7 @@ const start = u(`/get-started/?service=${side === 'credit' ? 'credit-repair' : '
         </div>
         <figcaption>Product preview with sample data</figcaption>
       </figure>}
-      <div class="cp"><h3>{x.h}</h3><p class="sub">{x.s}</p><p class="muted">{x.p}</p><ul class="ticks">{x.l.map((y) => <li>{y}</li>)}</ul>
-        <div class="btns"><a class="btn" href={start}>Get Started</a><a class="btn quiet" href={u('/pricing/')}>See Pricing</a></div></div>
+      <div class="cp"><h3>{x.h}</h3><p class="sub">{x.s}</p><p class="muted">{x.p}</p><ul class="ticks">{x.l.map((y) => <li>{y}</li>)}</ul></div>
     </div>))}
 </div>
 <style>
@@ -71,11 +69,11 @@ const start = u(`/get-started/?service=${side === 'credit' ? 'credit-repair' : '
   .back { left: 56px; top: 0; width: 600px; height: 400px; } .back .mock { zoom: .68; }
   .nav { display: flex; align-items: center; gap: .85rem; padding: .5rem .8rem; border-bottom: 3px solid; border-image: var(--rainbow) 1; font-size: .6875rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; } .nav img { width: auto; height: 20px; margin-right: .3rem; } .nav .cur { color: var(--credit-deep); font-weight: 750; }
   .front { right: 0; bottom: 0; width: 430px; } .front .mock { zoom: .76; } .hand { position: absolute; left: 0; bottom: 8px; width: 158px; }
-  .cp { width: 100%; } .cp h3 { font-size: clamp(1.6rem,2.2vw,2.15rem); font-weight: 780; } .sub { font: 650 1.1875rem/1.35 var(--display); color: var(--credit-deep); margin: .3rem 0 .6rem; }
-  .cp .ticks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem 1.25rem; margin: 1rem 0 1.4rem; font-weight: 650; } .cp .ticks > li + li { margin-top: 0; }
+  .cp { width: 100%; text-align: center; } .cp h3 { font-size: clamp(1.6rem,2.2vw,2.15rem); font-weight: 780; } .sub { font: 650 1.1875rem/1.35 var(--display); color: var(--credit-deep); margin: .3rem 0 .6rem; }
+  .cp .ticks { display: grid; grid-template-columns: repeat(2, fit-content(48%)); justify-content: center; gap: .55rem clamp(1.25rem, 5cqi, 3rem); margin: 1.1rem 0 .4rem; font-weight: 650; text-align: left; } .cp .ticks > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; } .cp .ticks > li + li { margin-top: 0; }
   @container (max-width: 45.5rem) { .col { zoom: .9; } } @container (max-width: 40.75rem) { .col { zoom: .84; } } @container (max-width: 38rem) { .col { zoom: .74; } } @container (max-width: 33.5rem) { .col { zoom: .63; } }
   @container (max-width: 28.5rem) {
-    .tl button { flex: 1 1 45%; padding-inline: .5rem; } .cp .ticks { grid-template-columns: minmax(0,1fr); }
+    .tl button { flex: 1 1 45%; padding-inline: .5rem; } .cp .ticks { grid-template-columns: fit-content(100%); } .cp .ticks > li:last-child:nth-child(odd) { justify-self: start; }
     figure { width: 100%; } .col { zoom: 1; width: 100%; height: auto; padding-bottom: 1.5rem; } .back { display: none; } .front { position: relative; right: auto; bottom: auto; width: 100%; } .front .mock { zoom: .9; } .hand { position: relative; left: auto; bottom: auto; margin: -2.5rem .5rem 0 auto; width: 158px; }
   }
 </style>
