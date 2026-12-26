@@ -6,7 +6,7 @@ export type Plan = { id: string; name: string; monthly: number; yearly: number |
 const baseDetails = {
   limits: ['1 User', 'Up to 150 Clients', 'Up to 500 Leads'],
   extra: 'Additional users $49 / mo',
-  credit: ['Custom Credit Analysis', 'Dispute Rounds and Letters', 'Auto Mail Service', 'Credit Client Portal'],
+  credit: ['Custom Credit Analysis', 'Dispute Rounds & Letters', 'Auto Mail Service', 'Credit Client Portal'],
   funding: ['Funding Workspace', 'Digital Applications', 'Deal Pipeline', 'Offer Comparison'],
   both: ['Integrated Billing', 'AI Marketing Suite', 'Automated Workflows', 'Unlimited Integrations', 'Much More!'],
 };

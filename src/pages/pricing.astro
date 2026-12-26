@@ -9,7 +9,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
 <Base title="Pricing" description={`CredTech plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]} footer={false}>
   <section class="top wash"><div class="wrap wide">
-    <div class="head"><h1>Pick a plan and <span class="hue">get going</span></h1></div>
+    <div class="head"><h1>Your Next Level <span class="hue">Starts Here</span></h1></div>
     {yearly && <fieldset class="sw" data-period><legend class="sr">Billing period</legend><label><input type="radio" name="period" value="monthly" checked /><span>Monthly</span></label><label><input type="radio" name="period" value="yearly" /><span>Yearly</span></label></fieldset>}
     <div class="plans">{plans.map((p) => (
       <article class:list={['plan', { featured: p.featured }]}>
@@ -27,23 +27,25 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   </div></section>
 </Base>
 <style>
-  .top { min-height: calc(100dvh - var(--header)); padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .top .head { margin-bottom: clamp(2rem,4vw,3.25rem); }
+  .top { min-height: calc(100dvh - var(--header) - 1px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(2rem,4vw,3.5rem); } .top .head { max-width: none; margin-bottom: clamp(1.75rem,3.2vw,2.75rem); }
   .sw { display: flex; width: fit-content; margin: -1rem auto 2.25rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
   .wide { max-width: 112rem; } .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; } .plan { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.2rem 1.75rem 1.75rem; }
   .plan.featured { padding: calc(2.2rem - 3px) calc(1.75rem - 3px) calc(1.75rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--blue-pink) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
   .hd { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } .hd h2 { font-size: 1.85rem; } .price { flex: none; } .price p { font-size: 1.125rem; color: var(--ink-2); white-space: nowrap; } .price strong { font: 780 3rem/1 var(--display); letter-spacing: -.03em; color: var(--ink); }
   .lim { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.1rem 0 1.25rem; } .lim li { padding: .35rem .8rem; border-radius: 99px; background: var(--ground-2); font-weight: 650; font-size: .9375rem; }
-  .halves { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); } .halves > div { padding: 1.35rem 1.2rem 1.5rem; } .cr { background: var(--dots), var(--credit-tint); border-radius: 14px 0 0 14px; } .fu { background: var(--dots), var(--funding-tint); border-radius: 0 14px 14px 0; }
+  .halves { display: grid; grid-template-columns: repeat(2, minmax(max-content,1fr)); } .halves > div { padding: 1.35rem clamp(.6rem, 3cqi, 1.2rem) 1.5rem; } .cr { background: var(--dots), var(--credit-tint); border-radius: 14px 0 0 14px; } .fu { background: var(--dots), var(--funding-tint); border-radius: 0 14px 14px 0; }
   .halves h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.25rem; font-weight: 760; margin-bottom: 1.1rem; } .cr h3 { color: var(--credit-deep); } .fu h3 { color: var(--funding-deep); }
-  .bo { padding: 1.35rem 1.2rem .25rem; } .bo h3 { text-align: center; font-size: 1.0625rem; font-weight: 740; margin-bottom: .9rem; } .bo .inc { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem 1.2rem; }
+  .bo { padding: 1.35rem 0 .25rem; } .bo h3 { text-align: center; font-size: 1.0625rem; font-weight: 740; margin-bottom: .9rem; } .bo .inc { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: .7rem clamp(.8rem, 5cqi, 2.2rem); }
   .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { width: 100%; min-height: 3.25rem; }
-  .inc li { position: relative; padding-left: 2.05rem; font-weight: 600; line-height: 1.4rem; } .halves .inc li + li { margin-top: .75rem; }
+  /* Every feature stays on one line: the text size follows the card width. */
+  .inc { font-size: clamp(.8125rem, 3.55cqi, 1.0625rem); } .inc li { position: relative; padding-left: 1.95em; font-weight: 600; line-height: 1.4em; white-space: nowrap; } .halves .inc li + li { margin-top: .75rem; }
   /* Green circle with a white x, by request, in place of a check mark. */
-  .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68rem .68rem no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68rem .68rem no-repeat, #0f9d4f; }
+  .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4em; height: 1.4em; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, #0f9d4f; }
   @media (max-width: 96rem) { .plan { padding-inline: 1.15rem; } .plan.featured { padding-inline: calc(1.15rem - 3px); } }
-  @media (max-width: 70rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
+  @media (max-width: 78rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
   /* Compact card contents, by card width rather than screen width. */
-  @container (max-width: 27rem) { .halves > div { padding: 1.1rem .7rem 1.25rem; } .halves h3 { font-size: 1.0625rem; gap: .35rem; } .halves h3 :global(.tile) { font-size: 28px !important; } .inc li { padding-left: 1.75rem; font-size: .9375rem; } .hd h2 { font-size: 1.5rem; } .price strong { font-size: 2.5rem; } .bo { padding-inline: .7rem; } .bo .inc { gap: .7rem .6rem; } }
+  @container (max-width: 27rem) { .halves h3 { font-size: 1.0625rem; gap: .35rem; } .halves h3 :global(.tile) { font-size: 28px !important; } .hd h2 { font-size: 1.5rem; } .price strong { font-size: 2.5rem; } }
+  @container (max-width: 22rem) { .inc { font-size: 1rem; } .halves { grid-template-columns: minmax(0,1fr); } .halves > div { padding-inline: 1.1rem; } .cr { border-radius: 14px 14px 0 0; } .fu { border-radius: 0 0 14px 14px; } .bo .inc { grid-template-columns: max-content; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {
