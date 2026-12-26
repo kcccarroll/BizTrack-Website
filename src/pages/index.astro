@@ -1,17 +1,12 @@
 ---
 import Base from '~/layouts/Base.astro';
-import Mock from '~/components/Mock.astro';
 import Devices from '~/components/Devices.astro';
 import Showcase from '~/components/Showcase.astro';
 import DealTrack from '~/components/DealTrack.astro';
 import Tracks from '~/components/Tracks.astro';
-import MailSteps from '~/components/MailSteps.astro';
-import Tone from '~/components/Tone.astro';
 import CtaBand from '~/components/CtaBand.astro';
-import Journey from '~/components/Journey.astro';
 import Icon from '~/components/Icon.astro';
 import Tile from '~/components/Tile.astro';
-import Go from '~/components/Go.astro';
 import { site, u } from '~/config/site';
 ---
 <Base title={`${site.name}: CRM for Credit Repair and Business Funding`} description={site.description}
@@ -34,31 +29,6 @@ import { site, u } from '~/config/site';
     <Tracks />
   </div></section>
 
-  <section class="section wash"><div class="wrap">
-    <div class="head"><h2>Follow one client <span class="hue">through both services</span></h2><p class="lede">Each service keeps its own team, stages and rules. The client stays one person, with one history.</p></div>
-    <Journey />
-    <p style="margin-top:2rem"><Go href="/unified-crm/">How the unified CRM works</Go></p>
-  </div></section>
-
-  <section class="section"><div class="wrap split flip">
-    <div class="split-copy"><h2><Tone text="AI prepares the work. Your team makes the call." /></h2>
-      <p class="muted">Reading reports, chasing documents and writing the same update for the fifth time today take hours that clients never see. That is the work we want to take off your desk.</p>
-      <table class="data ai"><thead><tr><th scope="col">Assistant prepares</th><th scope="col">Person decides</th></tr></thead><tbody>
-        <tr><td>A draft letter with sources marked</td><td>Whether it is accurate and goes out</td></tr><tr><td>Programs whose criteria seem to fit</td><td>Which ones to discuss with the client</td></tr><tr><td>A summary of a long conversation</td><td>What to promise next</td></tr></tbody></table>
-      <Go href="/ai/">What the AI will and will not do</Go></div>
-    <Mock name="letter" />
-  </div></section>
-
-  <section class="section" style="padding-top:0"><div class="wrap"><div class="head"><h2>Letters out the door, <span class="hue">without the post office</span></h2><p class="lede">Built-in mailing is planned through a print and mail partner.</p></div><MailSteps /></div></section>
-
-  <section class="section alt"><div class="wrap split">
-    <div class="split-copy"><h2><Tone text="Clients can see progress without calling you" /></h2>
-      <p class="muted">A portal in your brand shows where a dispute or application stands, what you still need and how to send it safely.</p>
-      <ul class="ticks"><li>Plain status for every round and application</li><li>Uploads from a phone, straight to the right file</li><li>Agreements signed and stored in one place</li><li>Private messages with your team</li></ul>
-      <Go href="/features/client-portals/">See client portals</Go></div>
-    <Mock name="portals" />
-  </div></section>
-
   <CtaBand title="Everything your business needs." accent="Finally, in one place." text="Take the tour, look through the features and register for early access." />
 </Base>
 <style>
@@ -72,7 +42,6 @@ import { site, u } from '~/config/site';
   @media (max-width: 70rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 52rem; } }
   .one { max-width: none; } @media (min-width: 60rem) { .one h2 { white-space: nowrap; } }
   .pa { display: flex; flex-direction: column; } .pa > :global(:last-child) { flex: 1; } .bx { display: flex; align-items: center; justify-content: center; gap: .9rem; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1.1; margin-bottom: 1.6rem; }
-  .ai td { width: 50%; }
   @media (max-width: 54rem) { .hero .wrap { grid-template-columns: minmax(0,1fr); } }
   @media (max-width: 40rem) { .say .btn { width: 100%; } }
 </style>
