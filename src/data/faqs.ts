@@ -19,3 +19,26 @@ export const faqs: Faq[] = [
   { topic: 'Compliance and security', q: 'Is the platform certified for security?', a: 'No. It is in development and has no certification or independent audit. Our security page lists the controls we are designing for.' },
   { topic: 'Compliance and security', q: 'Do you guarantee credit improvements or funding approvals?', a: 'No, and neither should any software provider. Bureaus, furnishers and funding providers make their own decisions.' },
 ];
+
+/** The three boxes on the FAQ's page. Funding is adapted from the Bolt FAQ, Rent Report from rentreport.com. */
+type QA = Pick<Faq, 'q' | 'a'>;
+export const serviceFaqs: Record<'credit' | 'funding' | 'rent', QA[]> = {
+  credit: [
+    { q: 'Can I compare all three bureaus?', a: 'Yes. Credit reports are designed to show Equifax, Experian and TransUnion side by side, with the differences highlighted.' },
+    { q: 'Who approves dispute letters?', a: 'A person on your team. The AI can prepare a draft from the report and the evidence, but nothing is mailed until a reviewer approves it.' },
+    { q: 'How do letters get mailed?', a: 'You will be able to print them at your office or send a batch through a print and mail partner, with delivery tracked on the client file.' },
+    { q: 'Can clients follow their progress?', a: 'Yes. The client portal is designed to show each round, the letters to approve and what you still need from them, under your own brand.' },
+  ],
+  funding: [
+    { q: 'How do I become a partner?', a: 'Complete a brief application about your company, industry specialty and funding objective. Our team reviews it, and if you are approved you are invited to set up your Partner Portal.' },
+    { q: 'What types of funding are offered?', a: 'Startup funding, business HELOCs, term loans, lines of credit, SBA loans, revenue-based funding, invoice factoring and merchant cash advances.' },
+    { q: 'How will I know what is happening with my deals?', a: 'Your Partner Portal shows the status and notes on every deal. You and your client also get emails and texts as the deal moves forward.' },
+    { q: 'How do partners earn?', a: 'Partners earn a commission when an application becomes a funded deal. The amount varies with the program, the lender and other factors.' },
+  ],
+  rent: [
+    { q: 'What does RentReport do?', a: 'RentReport verifies eligible rent payments and reports them, which can add positive payment history to a renter’s credit file. Results vary and are never guaranteed.' },
+    { q: 'How far back can rent be reported?', a: 'Up to 24 months of eligible history from the current lease. Verification and other program rules apply.' },
+    { q: 'Will signing up cause a hard inquiry?', a: 'No. Enrolling does not result in a hard inquiry on your credit report.' },
+    { q: 'Does my landlord need to participate?', a: 'In most cases, no. You upload your signed lease and securely connect your financial institution.' },
+  ],
+};
