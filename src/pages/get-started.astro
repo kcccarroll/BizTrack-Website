@@ -33,6 +33,12 @@ const services = [
 ---
 <Base title="Create Your Account" description="Enroll with CredTech in a few short steps: your details, your business, your services and your plan." focus crumbs={[{ label: 'Create your account', href: '/get-started/' }]}>
   <div class="en wash"><h1 class="sr">Create your {site.name} account</h1><div class="wrap g" data-enroll data-endpoint={endpoint}>
+    <div class="pitch">
+      <p class="get">You’re Getting Access To</p>
+      <h2>The Most Advanced AI-Driven CRM The Industry Has Ever Seen</h2>
+      <ul>{[['AI Dispute Letters', 'Drafts built from the facts on file.'], ['AI Deal Analysis', 'Reads applications and statements.'], ['One Client Record', 'Credit repair and funding in one place.'], ['You Stay in Control', 'AI prepares it. You approve it.']].map(([t, d]) => <li><strong>{t}</strong>{d}</li>)}</ul>
+    </div>
+    <div class="box">
     <aside aria-label="Progress">
       <ol>{steps.map((s, i) => <li data-nav={i} aria-current={i === 0 ? 'step' : undefined}><span class="dot" aria-hidden="true">{i + 1}</span><span class="nm">{s.nav}</span></li>)}</ol>
       <p class="cnt" data-count>Step 1 of {steps.length}</p>
@@ -82,12 +88,17 @@ const services = [
       <p class="msg" role="status" data-msg></p>
       <section data-done hidden><span class="big"><Tile name="check" color="green" size={116} tilt={-5} /></span><h2 tabindex="-1">You’re In<span data-name></span>! <span class="hue">Welcome to {site.name}.</span></h2><p class="lede">We have your details. We will email you when your account is ready to open.</p><div class="acts"><a class="btn" href={u('/tour/')}>Take The Tour</a><a class="btn quiet" href={u('/')}>Back To Home</a></div></section>
     </form>
+    </div>
   </div></div>
 </Base>
 <style>
   .en { display: grid; align-content: center; min-height: 100dvh; padding-block: clamp(1.25rem,4vh,3.5rem); }
-  .en > .wrap { width: 100%; } .g { max-width: calc(58rem + 2 * var(--gutter)); }
-  aside { padding: clamp(1.6rem,2.8vw,2.25rem) clamp(1rem,3vw,2.5rem) 1.5rem; border-top: 6px solid transparent; border-radius: 14px 14px 0 0; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow-button) border-box; border-bottom: 1px solid var(--line); }
+  .en > .wrap { width: 100%; } .g { max-width: calc(76rem + 2 * var(--gutter)); }
+  /* The colored panel and the white box read as one piece. It sits on the left, or on top when the screen is narrow. */
+  .g { display: grid; } .pitch { display: grid; align-content: center; gap: .9rem; padding: 1.5rem 1.25rem; border-radius: 14px 14px 0 0; background: linear-gradient(165deg, #1a5cff, #8a2bff 48%, #d1009a); color: #fff; text-align: center; }
+  .pitch h2 { font-size: clamp(1.4rem,2vw,1.9rem); line-height: 1.22; text-wrap: balance; } .get { margin: 0; font-weight: 650; } .pitch ul { display: none; margin: 1.1rem 0 0; padding: 0; list-style: none; } .pitch li { padding: 1.05rem 0; border-top: 1px solid rgb(255 255 255 / .34); line-height: 1.4; } .pitch li + li { margin: 0; } .pitch strong { display: block; margin-bottom: .15rem; font: 720 1.125rem/1.3 var(--display); }
+  @media (min-width: 75rem) { .g { grid-template-columns: minmax(18rem,22rem) minmax(0,1fr); } .pitch { padding: 2.5rem 1.75rem; border-radius: 14px 0 0 14px; } .pitch ul { display: block; } .box { display: flex; flex-direction: column; } .box .card { flex: 1; } }
+  aside { padding: clamp(1.6rem,2.8vw,2.25rem) clamp(1rem,3vw,2.5rem) 1.5rem; background: #fff; border-bottom: 1px solid var(--line); } @media (min-width: 75rem) { aside { border-radius: 0 14px 0 0; } }
   /* Progress: numbered circles joined by a line. The line fills in as steps are finished. */
   ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); margin: 0; text-align: center; font-size: 1rem; line-height: 1.3; color: var(--ink-2); }
   ol li { position: relative; display: grid; justify-items: center; align-content: start; gap: .6rem; font-weight: 550; } ol li + li { margin-top: 0; }
@@ -100,7 +111,8 @@ const services = [
   /* Links in the agreement wording carry the same rainbow line as the menu tabs. */
   .chk a { padding-bottom: 3px; text-decoration: none; background: var(--rainbow) 0 100% / 100% 2.5px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .15s; } .chk a:hover { background-size: 100% 4px; }
   .legal { display: grid; gap: .9rem; margin-top: .35rem; } .legal i { font-style: normal; color: var(--ink-2); }
-  .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,6vw,5rem) clamp(1.75rem,3.4vw,2.75rem); }
+  .box { border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); } @media (min-width: 75rem) { .box { border-radius: 0 14px 14px 0; } }
+  .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,4.5vw,4rem) clamp(1.75rem,3.4vw,2.75rem); }
   section:not([hidden]) { animation: slide .4s cubic-bezier(.2,.9,.3,1); } .big { display: grid; justify-items: center; margin-bottom: 1rem; } section:not([hidden]) .big { animation: drop .6s cubic-bezier(.3,1.6,.5,1); }
   h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); text-align: center; } h2:focus { outline: none; } h2 + .flds { margin-top: 1.75rem; } .lede { margin: .5rem auto 1.75rem; text-align: center; }
   .flds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem 1rem; } .full { grid-column: 1 / -1; } .fld { display: grid; gap: .45rem; align-content: start; } label, legend { font-weight: 650; } label i, legend i { font-style: normal; font-weight: 400; color: var(--ink-2); }
@@ -125,10 +137,11 @@ const services = [
   @keyframes slide { from { transform: translateX(34px); } } @keyframes drop { from { opacity: 0; transform: translateY(-34px) scale(.5) rotate(-25deg); } } @keyframes hop { 40% { transform: scale(1.16) rotate(-4deg); } }
   @media (max-width: 46rem) { .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .dot { width: 2.25rem; height: 2.25rem; font-size: 1rem; } ol li + li::before { top: calc(1.125rem - 1.5px); right: calc(50% + 1.125rem); width: calc(100% - 2.25rem); }
     .cnt { position: static; width: auto; height: auto; clip-path: none; margin: 1rem 0 0; text-align: center; font-weight: 650; } }
+  @media (min-width: 75rem) { .card { border-radius: 0 0 14px 0; } .pitch { box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); } .box { position: relative; } }
   @media (max-width: 44rem) { .chips, .teamSize, .clients { grid-template-columns: repeat(2,minmax(0,1fr)); } .teamSize .chip:last-child, .clients .chip:last-child { grid-column: 1 / -1; } }
   @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } .acts [type=submit] { flex: 1; } }
   /* Every word of a label, choice or button starts with a capital, by request. Full sentences and typed answers are left alone. */
-  h2, label, legend, .cnt, .nm, .acts .btn { text-transform: capitalize; } .chk, input, select { text-transform: none; }
+  h2, .pitch strong, label, legend, .cnt, .nm, .acts .btn { text-transform: capitalize; } .chk, input, select { text-transform: none; }
 </style>
 <script>
   import { initEnroll } from '~/scripts/enroll';
