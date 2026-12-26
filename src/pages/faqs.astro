@@ -13,10 +13,10 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
 <Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}
   schema={[{ '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
   <section class="fq wash"><div class="wrap split">
-    <div class="split-copy"><Tile name="ask" color="purple" size={84} tilt={-5} /><h1>Questions People <span class="hue">Ask First</span></h1>
+    <div class="split-copy"><h1>Questions People <span class="hue">Ask First</span></h1>
       <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p>
       <div class="scene" aria-hidden="true">
-        <span class="fl f1"><Tile name="report" color="blue" size={62} tilt={-10} /></span><span class="fl f2"><Tile name="dollar" color="green" size={70} tilt={10} /></span><span class="fl f3"><Tile name="bolt" color="gold" size={56} tilt={-8} /></span><span class="fl f4"><Tile name="chat" color="pink" size={60} tilt={9} /></span>
+        <span class="fl f2"><Tile name="dollar" color="green" size={70} tilt={10} /></span>
         <p class="bb me">How much will it cost?</p>
         <div class="bot"><Tile name="agent" color="purple" size={104} tilt={-5} /><p class="bb ai">Plans start at <b>{usd(plans[0].monthly)} a month.</b></p></div>
         <div class="last"><p class="bb ai dots"><i></i><i></i><i></i></p><p class="bb me two">Can we add our brand?</p></div>
@@ -44,7 +44,7 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
   .scene { position: relative; display: grid; gap: 1rem; margin-top: 2.25rem !important; padding: 2rem clamp(1.1rem,2.4vw,1.9rem) 1.9rem; border-radius: 28px; background: radial-gradient(rgb(255 255 255 / .28) 1.6px, transparent 1.8px) 0 0 / 20px 20px, var(--rainbow-button); box-shadow: 0 36px 70px -34px rgb(106 43 224 / .85); }
   .bb { width: fit-content; margin: 0; padding: .85rem 1.25rem; border-radius: 20px; font-weight: 650; font-size: 1.0625rem; line-height: 1.35; box-shadow: 0 14px 26px -16px rgb(20 0 60 / .7); } .me { justify-self: end; margin-right: 4.2rem; background: #ffe45c; color: var(--ink); border-bottom-right-radius: 4px; } .ai { background: #fff; color: var(--ink); border-bottom-left-radius: 4px; } .bot { display: flex; align-items: center; gap: 1.1rem; } .two { margin-right: 0; }
   .last { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-left: 3rem; } .dots { display: flex; gap: .4rem; padding: 1.05rem 1.1rem; } .dots i { width: .65rem; height: .65rem; border-radius: 50%; background: #8a2bff; animation: dot 1.2s ease-in-out infinite; } .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
-  .fl { position: absolute; z-index: 1; animation: float 4.5s ease-in-out infinite; } .f1 { top: -1.6rem; left: 1.3rem; } .f2 { top: -1.4rem; right: -1rem; animation-delay: -1.2s; } .f3 { bottom: -1.3rem; left: -1rem; animation-delay: -2.3s; } .f4 { bottom: -2.6rem; right: .2rem; animation-delay: -3.3s; }
+  .fl { position: absolute; z-index: 1; animation: float 4.5s ease-in-out infinite; } .f2 { top: -1.4rem; right: -1rem; animation-delay: -1.2s; }
   @keyframes float { 50% { transform: translateY(-11px); } } @keyframes dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
   @media (max-width: 40rem) { .tl { grid-template-columns: repeat(6, minmax(0,1fr)); } .tl button { grid-column: span 2; } .tl button:nth-child(n+4) { grid-column: span 3; } .qs { min-height: 0; } .scene { padding-inline: 1.1rem; } .bot { gap: .8rem; } .bot :global(.tile) { font-size: 74px !important; } .me { margin-right: 2.8rem; } .two { margin-right: 0; } .last { padding-left: 1.6rem; } .f2 { right: -.4rem; } .f3 { left: -.4rem; } .fl :global(.tile) { font-size: 48px !important; } .bb { font-size: 1rem; padding: .75rem 1rem; } }
   @media (max-width: 64rem) { .three { grid-template-columns: minmax(0,1fr); max-width: 40rem; margin-inline: auto; } }

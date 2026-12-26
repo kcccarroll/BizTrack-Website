@@ -1,0 +1,14 @@
+---
+/** Every funding program in one place. Details come from src/data/programs.ts. */
+import Base from '~/layouts/Base.astro';
+import ProgramCards from '~/components/ProgramCards.astro';
+import { u } from '~/config/site';
+---
+<Base title="Funding Programs" description="Compare six business funding programs: HELOC, syndicated line of credit, merchant cash advance, SBA 7(a), term loan and line of credit." crumbs={[{ label: 'Funding Programs', href: '/funding-programs/' }]} footer={false}>
+  <section class="hero wash"><div class="wrap"><h1>Six Funding Programs. <span class="hue">One Platform.</span></h1></div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2>Which Program <span class="hue">Fits Your Client?</span></h2></div>
+    <ProgramCards /><p class="go"><a class="btn" href={u('/get-started/?service=business-funding')}>Create Your Account</a></p></div></section>
+</Base>
+<style>
+  .hero { padding-block: clamp(3rem,6vw,5rem); text-align: center; } h1 { max-width: none; font-size: clamp(2.2rem,4.6vw,3.8rem); } .head { max-width: 54rem; } .go { max-width: none; margin-top: 3rem; text-align: center; } .go .btn { min-height: 3.4rem; padding-inline: 2.2rem; }
+</style>
