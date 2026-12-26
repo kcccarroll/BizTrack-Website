@@ -22,6 +22,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
           <div class="cr"><h3><Tile name="report" color="blue" size={40} tilt={-4} />Credit Repair</h3><ul class="inc">{planFeatures.credit.map((x) => <li>{x}</li>)}</ul></div>
           <div class="fu"><h3><Tile name="dollar" color="pink" size={40} tilt={4} />Business Funding</h3><ul class="inc">{planFeatures.funding.map((x) => <li>{x}</li>)}</ul></div>
         </div>
+        {p.perk && <p class="perk"><Tile name="brand" color="orange" size={38} tilt={-5} />{p.perk}</p>}
         <div class="ft"><a class:list={['btn', { outline: !p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a></div>
       </article>))}
     </div>
@@ -41,6 +42,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   .inc { display: grid; gap: .75em; font-size: clamp(.8125rem, 3.5cqi, 1.125rem); } .inc li { position: relative; padding-left: 1.9em; font-weight: 600; line-height: 1.4em; white-space: nowrap; }
   /* Green circle with a white x, by request, in place of a check mark. */
   .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4em; height: 1.4em; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, #0f9d4f; }
+  .perk { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1rem; padding: .4rem 1rem; border-radius: 16px; background: linear-gradient(110deg, #ffe9bf, #ffdfd6 55%, #ffdcec); font: 760 clamp(1.125rem, 4.4cqi, 1.375rem)/1.2 var(--display); color: var(--ink); }
   .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { width: 100%; min-height: 3.25rem; }
   @media (max-width: 96rem) { .plan { padding-inline: 1.15rem; } .plan.featured { padding-inline: calc(1.15rem - 3px); } }
   @media (max-width: 78rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
