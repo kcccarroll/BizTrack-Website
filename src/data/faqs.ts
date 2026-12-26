@@ -36,7 +36,7 @@ export const serviceFaqs: Record<'credit' | 'funding' | 'rent', QA[]> = {
     { q: 'How do partners earn?', a: 'Partners earn a commission when an application becomes a funded deal. The amount varies with the program, the lender and other factors.' },
   ],
   rent: [
-    { q: 'What does RentReport do?', a: 'RentReport verifies eligible rent payments and reports them, which can add positive payment history to a renter’s credit file. Results vary and are never guaranteed.' },
+    { q: 'What does RentReport do?', a: 'RentReport, our sister company, verifies eligible rent payments and reports them, which can add positive payment history to a renter’s credit file. Results vary and are never guaranteed.' },
     { q: 'How far back can rent be reported?', a: 'Up to 24 months of eligible history from the current lease. Verification and other program rules apply.' },
     { q: 'Will signing up cause a hard inquiry?', a: 'No. Enrolling does not result in a hard inquiry on your credit report.' },
     { q: 'Does my landlord need to participate?', a: 'In most cases, no. You upload your signed lease and securely connect your financial institution.' },
