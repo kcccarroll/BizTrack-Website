@@ -24,7 +24,7 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
           </li>) : <li><a href={u(t.href!)} aria-current={current(t.href!)}>{t.label}</a></li>)}
       </ul>
       <div class="acts">
-        <a class="btn quiet sm" href={u('/login/')}>Log In</a>
+        <a class="btn quiet sm" href={site.appUrl ? `${site.appUrl}/login` : u('/login/')}>Log In</a>
         <a class="btn sm" href={u('/get-started/')}>Get started</a>
       </div>
     </nav>

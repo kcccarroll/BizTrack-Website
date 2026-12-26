@@ -21,7 +21,7 @@ const earned: [TileColor, string, string, string][] = [
   <section class="lg wash"><div class="wrap"><div class="box">
     <div class="card">
       <h1>Welcome <span class="hue">Back</span></h1>
-      {site.appUrl ? (<><p class="sub">Continue to your {site.name} account.</p><a class="btn fill wide" href={site.appUrl}>Log In<Icon name="arrow" size={20} /></a></>) : (<>
+      {site.appUrl ? (<><p class="sub">Taking you to your account.</p><a class="btn fill wide" data-go href={`${site.appUrl}/login`}>Log In<Icon name="arrow" size={20} /></a></>) : (<>
         <form method="post" data-login novalidate>
           <div class="fld"><label for="l-email">Email</label><div class="in"><Tile name="mail" color="blue" size={32} /><input id="l-email" type="email" autocomplete="username" placeholder="you@company.com" /></div></div>
           <div class="fld"><label for="l-pass">Password</label>
@@ -58,6 +58,9 @@ const earned: [TileColor, string, string, string][] = [
   @media (max-width: 54rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 32rem; } .side { order: 0; } }
 </style>
 <script>
+  // The real login lives in the CRM. Old links and bookmarks to this page go straight there.
+  const go = document.querySelector<HTMLAnchorElement>('[data-go]');
+  if (go) location.replace(go.href);
   const form = document.querySelector<HTMLFormElement>('[data-login]');
   if (form) {
     const pass = form.querySelector<HTMLInputElement>('#l-pass')!;
