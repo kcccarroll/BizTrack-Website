@@ -30,6 +30,7 @@ export const tabs: Tab[] = [
     items: [
       { label: 'Communication Manager', href: '/features/communications-center/', icon: 'chat', color: 'gold' },
       { label: 'Funding Dashboard', href: '/business-funding-crm/', icon: 'chart', color: 'pink' },
+      { label: 'Funding Programs', href: '/funding-programs/', icon: 'bank', color: 'blue' },
       { label: 'Deal Management', href: '/features/funding-deal-management/', icon: 'deal', color: 'orange' },
       { label: 'Referral Partners', href: '/features/affiliate-management/', icon: 'affiliate', color: 'purple' },
       { label: 'Commissions', href: '/commissions/', icon: 'coins', color: 'green' },

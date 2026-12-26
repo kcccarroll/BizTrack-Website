@@ -13,8 +13,8 @@ const inside: [TileName, TileColor, string][] = [
 ];
 /** Made-up example figures. */
 const earned: [TileColor, string, string, string][] = [
-  ['green', 'Funded Deal', 'Term loan, $150,000', '$4,500'],
-  ['purple', 'Credit Client', 'Round 2 completed', '$149'],
+  ['green', 'Funded Deal', 'Term Loan: $150,000', '$4,500'],
+  ['purple', 'Credit Clients', 'Payments Processed', '$1,349'],
 ];
 ---
 <Base title="Log In" description={`Log in to ${site.name}.`} noindex footer={false}>
@@ -46,7 +46,7 @@ const earned: [TileColor, string, string, string][] = [
   .side { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,4vw,3.25rem); background: var(--rainbow-button); color: #fff; } .side h2 { text-align: center; font-size: clamp(1.75rem,3vw,2.35rem); }
   .side ul { display: grid; gap: .85rem; } .side li { display: flex; align-items: center; gap: 1.1rem; padding: .85rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); line-height: 1.4; } .side b { display: block; color: var(--ink); font: 720 1.125rem/1.35 var(--display); }
   .side .svc { font-size: 1.4375rem; }
-  .earn { margin-top: -1.15rem; padding: 1.15rem 1.1rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); } .eh { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .85rem; } .eh b { font-size: 1.25rem; }
+  .earn { margin-top: -1.15rem; padding: 1.15rem 1.1rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); } .eh { text-align: center; margin-bottom: .85rem; } .eh b { font-size: 1.25rem; }
   dl { display: grid; gap: .7rem; margin: 0; } dl > div { display: flex; align-items: center; gap: 1rem; padding: .8rem .95rem; border-radius: 14px; line-height: 1.4; } dl .green { background: #e0f6e9; } dl .purple { background: #f0e9ff; } dt { flex: 1; } dd { margin: 0; font: 760 1.5rem/1 var(--display); color: #0a5c33; }
   .card { align-self: center; padding: clamp(1.75rem,4vw,3.25rem); } h1 { font-size: clamp(2rem,3.4vw,2.6rem); text-align: center; } .sub { text-align: center; color: var(--ink-2); margin: .6rem 0 1.75rem; }
   form { display: grid; gap: 1.2rem; margin-top: 1.75rem; } label { font-weight: 650; } .fld { display: grid; gap: .45rem; }
