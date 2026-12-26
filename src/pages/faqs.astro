@@ -13,7 +13,7 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
       <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p><Go href="/resources/faq/">All questions</Go></div>
     <div class="card"><FaqList items={faqs.filter((f) => f.home)} /></div>
   </div>
-  <div class="wrap"><ul class="three">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
+  <div class="wrap"><ul class="three">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{id === 'rent' ? <a href={u('/rent-report/')}>{name}</a> : name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
 </Base>
 <style>
   .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } h1 { font-size: clamp(2.35rem, 4.2vw, 3.5rem); }

@@ -2,100 +2,125 @@
 import Base from '~/layouts/Base.astro';
 import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
-import Tile from '~/components/Tile.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import { site, u } from '~/config/site';
 import { plans, usd } from '~/data/pricing';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
-const steps = [
-  { id: 'you', nav: 'About you', h: 'Let’s set up your account', p: 'It takes about two minutes. Start with you.' },
-  { id: 'business', nav: 'Your business', h: 'Tell us about your business', p: 'This becomes your company profile.' },
-  { id: 'services', nav: 'Your services', h: 'What do you want to run?', p: 'You can add the other one later.' },
-  { id: 'setup', nav: 'Your setup', h: 'How big is the job?', p: 'So we can set things up at the right size.' },
-  { id: 'plan', nav: 'Your plan', h: 'Choose your plan', p: 'You will not be charged today.' },
-  { id: 'review', nav: 'Review', h: 'Does this look right?', p: 'Check your details, then send them in.' },
+type Step = { id: string; nav: string; icon: TileName; color: TileColor; h: string; p: string; go: string };
+const steps: Step[] = [
+  { id: 'you', nav: 'About You', icon: 'client', color: 'blue', h: 'Let’s Get You Started', p: 'It takes about two minutes. First, who are you?', go: 'Let’s Go' },
+  { id: 'business', nav: 'Your Business', icon: 'deal', color: 'orange', h: 'Tell Us About Your Business', p: 'This becomes your company profile.', go: 'Keep Going' },
+  { id: 'services', nav: 'Your Services', icon: 'bolt', color: 'purple', h: 'What Do You Want to Run?', p: 'Pick one now. You can add the other later.', go: 'Keep Going' },
+  { id: 'setup', nav: 'Your Setup', icon: 'team', color: 'teal', h: 'How Big Are We Building?', p: 'So we can set things up at the right size.', go: 'Almost There' },
+  { id: 'plan', nav: 'Your Plan', icon: 'trend', color: 'pink', h: 'Choose Your Plan', p: 'You will not be charged today.', go: 'See It All' },
+  { id: 'review', nav: 'Review', icon: 'check', color: 'green', h: 'Ready to Finish?', p: 'Check your details, then send them in.', go: 'Finish Enrollment' },
 ];
+/** Tap-to-choose answers: value, icon, colour. */
+type Choice = [string, TileName, TileColor];
+const choices: Record<'stage' | 'teamSize' | 'clients', Choice[]> = {
+  stage: [['Just getting started', 'seed', 'green'], ['Open less than a year', 'fast', 'orange'], ['Open 1 to 3 years', 'trend', 'blue'], ['Open more than 3 years', 'bank', 'purple']],
+  teamSize: [['Just me', 'client', 'blue'], ['2 to 5', 'team', 'teal'], ['6 to 20', 'team', 'purple'], ['21 to 100', 'deal', 'orange'], ['More than 100', 'bank', 'pink']],
+  clients: [['None yet', 'seed', 'green'], ['1 to 50', 'client', 'blue'], ['51 to 200', 'chart', 'purple'], ['201 to 1,000', 'trend', 'orange'], ['More than 1,000', 'fast', 'pink']],
+};
+const needs: Choice[] = [['Moving my clients over', 'send', 'blue'], ['Setting up my branding', 'brand', 'pink'], ['Client portal', 'portal', 'green'], ['Texting and email', 'chat', 'gold'], ['Referral partners', 'affiliate', 'purple'], ['Training my team', 'team', 'teal']];
+const planIcon: Record<string, [TileName, TileColor]> = { base: ['seed', 'green'], scale: ['trend', 'blue'], 'white-label': ['brand', 'pink'] };
 const services = [
   ['credit-repair', 'Credit Repair', 'report', 'blue', ['Reports and disputes', 'Letters and mailing', 'Client portal']],
   ['business-funding', 'Business Funding', 'dollar', 'pink', ['Applications and documents', 'Deals and offers', 'Commissions']],
   ['both', 'Both together', 'bolt', 'purple', ['One client record', 'Shared inbox and team', 'Combined reporting']],
 ] as const;
-const sel = (o: string[]) => o;
 ---
 <Base title="Create Your Account" description="Enroll with CredTech in a few short steps: your details, your business, your services and your plan." focus crumbs={[{ label: 'Create your account', href: '/get-started/' }]}>
   <div class="en wash"><h1 class="sr">Create your {site.name} account</h1><div class="wrap g" data-enroll data-endpoint={endpoint}>
     <aside aria-label="Progress">
-      <p class="cnt" data-count>Step 1 of {steps.length}</p>
-      <div class="bar" aria-hidden="true"><i data-bar style={`width:${100 / steps.length}%`}></i></div>
-      <ol>{steps.map((s, i) => <li data-nav={i} aria-current={i === 0 ? 'step' : undefined}><b aria-hidden="true">{i + 1}</b><span>{s.nav}</span></li>)}</ol>
-      <p class="aside small">{site.name} is still being built. Enroll now and we will email you when your account is ready to open. There is nothing to pay today.</p>
+      <div class="tp"><p class="cheer" data-cheer>Let’s Do This!</p><p class="cnt" data-count>Step 1 of {steps.length}</p></div>
+      <div class="meter" aria-hidden="true"><i data-bar style={`width:${100 / steps.length}%`}></i></div>
+      <ol>{steps.map((s, i) => <li data-nav={i} aria-current={i === 0 ? 'step' : undefined}><Tile name={s.icon} color={s.color} size={54} tilt={i % 2 ? 4 : -4} /><span class="nm">{s.nav}</span><span class="tk" aria-hidden="true"></span></li>)}</ol>
+      <p class="aside">{site.name} is still being built. Enroll now and we will email you when your account is ready to open. There is nothing to pay today.</p>
     </aside>
 
     <form novalidate class="card" data-form>
       <noscript><p>Enrollment needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
       {steps.map((s, i) => (
         <section data-step={s.id} hidden={i !== 0} aria-labelledby={`h-${s.id}`}>
+          <span class="big"><Tile name={s.icon} color={s.color} size={84} tilt={i % 2 ? 5 : -5} /></span>
           <h2 id={`h-${s.id}`} tabindex="-1"><Tone text={s.h} /></h2>
           <p class="lede">{s.p}</p>
           {s.id === 'you' && <div class="flds">
-            <div class="fld"><label for="e-firstName">First name</label><input id="e-firstName" name="firstName" autocomplete="given-name" required maxlength="80" /></div>
-            <div class="fld"><label for="e-lastName">Last name</label><input id="e-lastName" name="lastName" autocomplete="family-name" required maxlength="80" /></div>
-            <div class="fld full"><label for="e-email">Work email</label><input id="e-email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
-            <div class="fld full"><label for="e-phone">Mobile phone <i>(optional)</i></label><input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></div>
+            <div class="fld"><label for="e-firstName">First name</label><div class="fi"><Tile name="client" color="blue" size={32} /><input id="e-firstName" name="firstName" autocomplete="given-name" required maxlength="80" /></div></div>
+            <div class="fld"><label for="e-lastName">Last name</label><div class="fi"><Tile name="client" color="purple" size={32} /><input id="e-lastName" name="lastName" autocomplete="family-name" required maxlength="80" /></div></div>
+            <div class="fld full"><label for="e-email">Work email</label><div class="fi"><Tile name="mail" color="orange" size={32} /><input id="e-email" name="email" type="email" autocomplete="email" required maxlength="160" /></div></div>
+            <div class="fld full"><label for="e-phone">Mobile phone <i>(optional)</i></label><div class="fi"><Tile name="call" color="green" size={32} /><input id="e-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" /></div></div>
           </div>}
           {s.id === 'business' && <div class="flds">
-            <div class="fld full"><label for="e-company">Business name</label><input id="e-company" name="company" autocomplete="organization" required maxlength="120" /></div>
-            <div class="fld"><label for="e-state">State</label><select id="e-state" name="state" autocomplete="address-level1" required><option value="">Choose one</option>{states.map((x) => <option>{x}</option>)}</select></div>
-            <div class="fld"><label for="e-stage">Where are you today?</label><select id="e-stage" name="stage" required><option value="">Choose one</option>{sel(['Just getting started', 'Open less than a year', 'Open 1 to 3 years', 'Open more than 3 years']).map((x) => <option>{x}</option>)}</select></div>
-            <div class="fld full"><label for="e-website">Website <i>(optional)</i></label><input id="e-website" name="site" inputmode="url" autocomplete="url" maxlength="160" placeholder="yourcompany.com" /></div>
+            <div class="fld full"><label for="e-company">Business name</label><div class="fi"><Tile name="deal" color="orange" size={32} /><input id="e-company" name="company" autocomplete="organization" required maxlength="120" /></div></div>
+            <div class="fld full"><label for="e-state">State</label><div class="fi"><Tile name="pin" color="coral" size={32} /><select id="e-state" name="state" autocomplete="address-level1" required><option value="">Choose one</option>{states.map((x) => <option>{x}</option>)}</select></div></div>
+            <fieldset class="fld full" data-group="stage"><legend>Where are you today?</legend><div class="chips stage">{choices.stage.map(([v, ic, co], k) => <label class="chip"><input type="radio" name="stage" value={v} /><Tile name={ic} color={co} size={46} tilt={k % 2 ? 4 : -4} />{v}</label>)}</div></fieldset>
+            <div class="fld full"><label for="e-website">Website <i>(optional)</i></label><div class="fi"><Tile name="live" color="teal" size={32} /><input id="e-website" name="site" inputmode="url" autocomplete="url" maxlength="160" placeholder="yourcompany.com" /></div></div>
           </div>}
           {s.id === 'services' && <fieldset class="fld" data-group="service"><legend class="sr">Services</legend><div class="cards">{services.map(([v, n, ic, co, l]) => (
-            <label class="pick"><input type="radio" name="service" value={v} /><Tile name={ic} color={co} size={52} /><strong>{n}</strong><ul class="ticks">{l.map((x) => <li>{x}</li>)}</ul></label>))}</div></fieldset>}
+            <label class="pick"><input type="radio" name="service" value={v} /><Tile name={ic} color={co} size={72} tilt={-4} /><strong>{n}</strong><ul class="ticks">{l.map((x) => <li>{x}</li>)}</ul></label>))}</div></fieldset>}
           {s.id === 'setup' && <div class="flds">
-            <div class="fld"><label for="e-teamSize">Team size</label><select id="e-teamSize" name="teamSize" required><option value="">Choose one</option>{sel(['Just me', '2 to 5', '6 to 20', '21 to 100', 'More than 100']).map((x) => <option>{x}</option>)}</select></div>
-            <div class="fld"><label for="e-clients">Active clients</label><select id="e-clients" name="clients" required><option value="">Choose one</option>{sel(['None yet', '1 to 50', '51 to 200', '201 to 1,000', 'More than 1,000']).map((x) => <option>{x}</option>)}</select></div>
-            <div class="fld full"><label for="e-current">What software do you use now? <i>(optional)</i></label><input id="e-current" name="current" maxlength="160" /></div>
-            <fieldset class="fld full"><legend>What do you need help with? <i>(optional)</i></legend><div class="opts">{['Moving my clients over', 'Setting up my branding', 'Client portal', 'Texting and email', 'Referral partners', 'Training my team'].map((x) => <label><input type="checkbox" name="needs" value={x} /> {x}</label>)}</div></fieldset>
+            <fieldset class="fld full" data-group="teamSize"><legend>Team size</legend><div class="chips teamSize">{choices.teamSize.map(([v, ic, co], k) => <label class="chip"><input type="radio" name="teamSize" value={v} /><Tile name={ic} color={co} size={46} tilt={k % 2 ? 4 : -4} />{v}</label>)}</div></fieldset>
+            <fieldset class="fld full" data-group="clients"><legend>Active clients</legend><div class="chips clients">{choices.clients.map(([v, ic, co], k) => <label class="chip"><input type="radio" name="clients" value={v} /><Tile name={ic} color={co} size={46} tilt={k % 2 ? 4 : -4} />{v}</label>)}</div></fieldset>
+            <div class="fld full"><label for="e-current">What software do you use now? <i>(optional)</i></label><div class="fi"><Tile name="report" color="blue" size={32} /><input id="e-current" name="current" maxlength="160" /></div></div>
+            <fieldset class="fld full"><legend>What do you need help with? <i>(optional)</i></legend><div class="opts">{needs.map(([x, ic, co]) => <label><input type="checkbox" name="needs" value={x} /><Tile name={ic} color={co} size={30} />{x}</label>)}</div></fieldset>
           </div>}
-          {s.id === 'plan' && <fieldset class="fld" data-group="plan"><legend class="sr">Plan</legend><div class="cards amts">{plans.map((p) => <label class="pick"><input type="radio" name="plan" value={p.id} data-label={`${p.name}, ${usd(p.monthly)} a month`} /><strong>{p.name}</strong><span class="amt"><b>{usd(p.monthly)}</b> / mo</span><span class="muted">{p.limits.join(', ').replace(/ (User|Clients|Leads)/g, (x) => x.toLowerCase()).replace(/, Up/g, ', up')}</span></label>)}</div></fieldset>}
+          {s.id === 'plan' && <fieldset class="fld" data-group="plan"><legend class="sr">Plan</legend><div class="cards amts">{plans.map((p) => <label class="pick"><input type="radio" name="plan" value={p.id} data-label={`${p.name}, ${usd(p.monthly)} a month`} /><Tile name={planIcon[p.id][0]} color={planIcon[p.id][1]} size={64} tilt={-4} /><strong>{p.name}</strong><span class="amt"><b>{usd(p.monthly)}</b> / mo</span><span class="muted">{p.limits.join(', ').replace(/ (User|Clients|Leads)/g, (x) => x.toLowerCase()).replace(/, Up/g, ', up')}</span></label>)}</div></fieldset>}
           {s.id === 'review' && <>
             <dl data-summary></dl>
+            {steps.slice(0, 5).map((x) => <template data-icon={x.id}><Tile name={x.icon} color={x.color} size={40} /></template>)}
             <div class="fld"><label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>You may contact me about my enrollment. I have read the <a href={u('/legal/privacy/')} target="_blank" rel="noopener">Privacy Policy<span class="sr"> (opens in a new tab)</span></a>.</span></label></div>
           </>}
           <div class="acts">{i > 0 && <button type="button" class="btn quiet" data-back>Back</button>}
-            {s.id === 'review' ? <button type="submit" class="btn" data-send>Finish enrollment</button> : <button type="submit" class="btn">Continue<Icon name="arrow" size={20} /></button>}</div>
+            <button type="submit" class="btn fill" data-send={s.id === 'review' ? '' : undefined}>{s.go}<Icon name="arrow" size={20} /></button></div>
         </section>
       ))}
       <div class="trap" aria-hidden="true"><label for="e-fax">Leave this empty</label><input id="e-fax" name="fax" tabindex="-1" autocomplete="off" /></div>
       <p class="msg" role="status" data-msg></p>
-      <section data-done hidden><h2 tabindex="-1">Thank you<span data-name></span>. <span class="hue">You are enrolled.</span></h2><p class="lede">We have your details. We will email you when your account is ready to open.</p><div class="acts"><a class="btn" href={u('/tour/')}>Take the tour</a><a class="btn quiet" href={u('/')}>Back to home</a></div></section>
+      <section data-done hidden><span class="big"><Tile name="check" color="green" size={116} tilt={-5} /></span><h2 tabindex="-1">You’re In<span data-name></span>! <span class="hue">Welcome to {site.name}.</span></h2><p class="lede">We have your details. We will email you when your account is ready to open.</p><div class="acts"><a class="btn" href={u('/tour/')}>Take the tour</a><a class="btn quiet" href={u('/')}>Back to home</a></div></section>
     </form>
   </div></div>
 </Base>
 <style>
-  .en { min-height: calc(100dvh - 9.5rem); padding-block: clamp(1.5rem,5vw,4rem); } .g { display: grid; grid-template-columns: 17rem minmax(0,44rem); gap: clamp(1.5rem,5vw,4.5rem); justify-content: center; align-items: start; }
-  aside { position: sticky; top: 2rem; } .cnt { font-weight: 700; } .bar { display: none; }
-  ol { margin-top: 1.25rem; } ol li { position: relative; display: flex; align-items: center; gap: .85rem; padding-bottom: 1.4rem; color: var(--ink-2); font-weight: 600; } ol li:not(:last-child)::before { content: ''; position: absolute; left: 1.05rem; top: 2.2rem; bottom: 0; width: 3px; background: #fff; }
-  ol b { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex: none; border-radius: 50%; background: #fff; border: 2px solid var(--line-2); font: 740 1rem var(--display); }
-  ol [aria-current] { color: var(--ink); } ol [aria-current] b { border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; } ol .done b { background: var(--action); border-color: var(--action); color: #fff; } ol .done:not(:last-child)::before { background: var(--action); }
-  .aside { border-top: 1px solid var(--line-2); padding-top: 1rem; color: var(--ink-2); }
-  .card { position: relative; background: var(--rainbow) top / 100% 8px no-repeat, #fff; border-radius: var(--r3); overflow: hidden; box-shadow: var(--shadow); padding: clamp(1.75rem,4.5vw,3.25rem) clamp(1.25rem,4.5vw,3.25rem); }
-  h2 { font-size: clamp(1.8rem,3.6vw,2.5rem); } h2:focus { outline: none; } .lede { margin: .6rem 0 1.75rem; }
-  .flds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem 1rem; } .full { grid-column: 1 / -1; } .fld { display: grid; gap: .4rem; align-content: start; } label, legend { font-weight: 600; } label i, legend i { font-style: normal; font-weight: 400; color: var(--ink-2); }
-  fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .55rem; }
-  .fld input:not([type=checkbox],[type=radio]), select { width: 100%; min-height: 3.25rem; padding: .65rem .85rem; border: 1px solid var(--ink-3); border-radius: var(--r2); background: #fff; }
-  input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: var(--action); flex: none; margin: 0; }
-  .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem; } .pick { position: relative; display: block; padding: 1.25rem 1.1rem; border: 2px solid var(--line-2); border-radius: 14px; cursor: pointer; font-weight: 400; } .pick:hover { border-color: var(--action); } .pick input { position: absolute; top: 1.1rem; right: 1rem; width: 1.25rem; height: 1.25rem; accent-color: var(--action); margin: 0; }
-  .amt { display: block; margin-bottom: .6rem; } .amt b { font: 780 2.25rem/1 var(--display); letter-spacing: -.02em; } .amts .pick strong { margin-top: 0; padding-right: 1.5rem; font-size: 1.1875rem; }
-  .pick strong { display: block; font: 740 1.1875rem/1.2 var(--display); margin: .7rem 0; } .pick .ticks { font-size: .9375rem; line-height: 1.35; } .pick .ticks > li + li { margin-top: .35rem; } .pick .ticks > li::before { top: .1em; } .pick:has(:checked) { border-color: transparent; background: linear-gradient(#fbf9ff,#fbf9ff) padding-box, var(--rainbow) border-box; box-shadow: 0 12px 28px -16px rgb(106 43 224 / .7); } .pick:has(:focus-visible) { outline: 3px solid var(--credit); outline-offset: 2px; }
-  .opts { display: flex; flex-wrap: wrap; gap: .5rem; } .opts label { display: flex; align-items: center; gap: .55rem; min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--line-2); border-radius: var(--r2); font-weight: 500; cursor: pointer; } .opts label:has(:checked) { border-color: var(--action); background: #f4eeff; }
-  .acts { display: flex; gap: .75rem; margin-top: 2rem; } .acts .btn { min-height: 3.25rem; min-width: 8rem; } .acts [type=submit] { margin-left: auto; } .btn[disabled] { opacity: .6; cursor: wait; } [data-done] .acts { flex-wrap: wrap; }
-  dl { margin: 0 0 1.5rem; border-top: 1px solid var(--line-2); } dl :global(div) { display: grid; grid-template-columns: 9rem minmax(0,1fr) auto; gap: .25rem 1rem; align-items: baseline; padding: .9rem 0; border-bottom: 1px solid var(--line-2); } dl :global(dt) { font-weight: 650; } dl :global(dd) { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; white-space: pre-line; } dl :global(button) { border: 0; background: none; color: var(--credit-deep); font-weight: 650; text-decoration: underline; min-height: 2.75rem; padding: 0 .25rem; }
+  .en { min-height: calc(100dvh - 9.5rem); padding-block: clamp(1.25rem,4vw,3.5rem); }
+  .g { max-width: calc(64rem + 2 * var(--gutter)); }
+  aside { padding: clamp(1.4rem,2.6vw,2.1rem) clamp(1.15rem,4vw,3.25rem) 1.5rem; border-radius: 14px 14px 0 0; background: var(--rainbow-button); color: #fff; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
+  .tp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.5rem; margin-bottom: .8rem; }
+  .cheer { font: 780 clamp(1.6rem,3vw,2.1rem)/1.2 var(--display); letter-spacing: -.02em; margin: 0; overflow-wrap: anywhere; transform-origin: left; } .cheer:global(.hop) { animation: hop .5s cubic-bezier(.3,1.6,.5,1); } .cnt { font-weight: 650; margin: 0; }
+  .meter { height: 14px; border-radius: 7px; background: rgb(0 0 0 / .22); overflow: hidden; } .meter i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ffe45c, #fff); transition: width .6s cubic-bezier(.3,1.3,.5,1); }
+  ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; margin: 1.15rem 0 1.1rem; } ol li { position: relative; display: grid; justify-items: center; gap: .55rem; padding: .8rem .3rem .65rem; border-radius: 16px; font: 680 1rem/1.3 var(--display); text-align: center; transition: background .25s, transform .25s; }
+  ol [aria-current] { background: #fff; color: var(--ink); transform: scale(1.05); box-shadow: 0 14px 28px -14px rgb(0 0 0 / .5); } ol [aria-current] :global(.tile) { animation: hop .5s cubic-bezier(.3,1.6,.5,1); }
+  .tk { position: absolute; top: .3rem; left: calc(50% + 15px); width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #0f9d4f; border: 2px solid #fff; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.8,.5,1); } .tk::after { content: ''; position: absolute; left: .47rem; top: .2rem; width: .36rem; height: .68rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); } ol .done .tk { transform: none; }
+  .aside { font-size: .9375rem; line-height: 1.5; text-align: center; max-width: none; }
+
+  .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,6vw,5rem) clamp(1.75rem,3.4vw,2.75rem); }
+  section:not([hidden]) { animation: slide .4s cubic-bezier(.2,.9,.3,1); } .big { display: grid; justify-items: center; margin-bottom: 1rem; } section:not([hidden]) .big { animation: drop .6s cubic-bezier(.3,1.6,.5,1); }
+  h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); text-align: center; } h2:focus { outline: none; } .lede { margin: .5rem auto 1.75rem; text-align: center; }
+  .flds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem 1rem; } .full { grid-column: 1 / -1; } .fld { display: grid; gap: .45rem; align-content: start; } label, legend { font-weight: 650; } label i, legend i { font-style: normal; font-weight: 400; color: var(--ink-2); }
+  fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .6rem; }
+  .fi { display: flex; align-items: center; gap: .75rem; min-height: 3.6rem; padding: 0 .8rem 0 .75rem; border: 2px solid #c9cbe0; border-radius: 14px; background: #fff; transition: border-color .15s, box-shadow .15s; } .fi:hover { border-color: #a78bfa; } .fi:focus-within { border-color: var(--action); box-shadow: 0 0 0 4px rgb(106 43 224 / .2); } .fi:focus-within :global(.tile) { animation: hop .4s cubic-bezier(.3,1.6,.5,1); }
+  .fi input, .fi select { flex: 1; width: 100%; min-height: 3.3rem; border: 0; background: none; outline: none; } .fi input::placeholder { color: var(--ink-3); }
+  .chips { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .7rem; } .teamSize, .clients { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .chip, .pick { position: relative; border: 2px solid #dcddec; border-radius: 16px; background: #fff; cursor: pointer; transition: transform .16s, border-color .16s, box-shadow .16s; } .chip:hover, .pick:hover { transform: translateY(-4px); border-color: #a78bfa; box-shadow: 0 16px 28px -18px rgb(106 43 224 / .8); }
+  .chip { display: grid; justify-items: center; align-content: start; gap: .6rem; padding: 1rem .45rem .85rem; text-align: center; font-size: .9875rem; line-height: 1.3; }
+  .chip input, .pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .chip::after, .pick::after { content: ''; position: absolute; top: -10px; right: -8px; width: 1.75rem; height: 1.75rem; border: 3px solid #fff; border-radius: 50%; background: #0f9d4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2 8.8-9.2'/%3E%3C/svg%3E") center / 100% no-repeat; box-shadow: 0 4px 10px -3px rgb(0 0 0 / .4); transform: scale(0); transition: transform .3s cubic-bezier(.3,1.9,.5,1); }
+  .chip:has(:checked), .pick:has(:checked) { border-color: transparent; background: linear-gradient(120deg,#e9f1ff,#f3eaff 55%,#ffeaf4) padding-box, var(--blue-pink) border-box; box-shadow: 0 16px 30px -18px rgb(106 43 224 / .9); } .chip:has(:checked)::after, .pick:has(:checked)::after { transform: none; } .chip:has(:checked) :global(.tile), .pick:has(:checked) :global(.tile) { animation: hop .45s cubic-bezier(.3,1.6,.5,1); } .chip:has(:focus-visible), .pick:has(:focus-visible) { outline: 3px solid var(--credit); outline-offset: 2px; }
+  .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; } .pick { display: grid; justify-items: center; align-content: start; padding: 1.5rem 1rem 1.35rem; text-align: center; font-weight: 400; }
+  .pick strong { display: block; font: 760 1.25rem/1.25 var(--display); margin: 1rem 0 .7rem; } .pick .ticks { text-align: left; font-size: .9875rem; line-height: 1.35; } .pick .ticks > li + li { margin-top: .45rem; } .amt { margin-bottom: .6rem; } .amt b { font: 780 2.5rem/1 var(--display); letter-spacing: -.02em; }
+  .opts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; } .opts label { display: flex; align-items: center; gap: .75rem; min-height: 3.35rem; padding: .3rem .85rem; border: 2px solid #dcddec; border-radius: 14px; font-weight: 550; line-height: 1.3; cursor: pointer; transition: border-color .15s; } .opts label:hover { border-color: #a78bfa; } .opts label:has(:checked) { border-color: var(--action); background: #f4eeff; }
+  input[type=checkbox] { width: 1.25rem; height: 1.25rem; accent-color: var(--action); flex: none; margin: 0; }
+  .acts { display: flex; gap: .75rem; margin-top: 2rem; } .acts .btn { min-height: 3.6rem; min-width: 7.5rem; font-size: 1.0625rem; } .acts [type=submit] { flex: 1; } .acts [type=submit] :global(svg) { transition: transform .2s; } .acts [type=submit]:hover :global(svg) { transform: translateX(6px); } .btn[disabled] { opacity: .6; cursor: wait; } [data-done] .acts { flex-wrap: wrap; justify-content: center; }
+  dl { display: grid; gap: .6rem; margin: 0 0 1.5rem; } dl :global(div) { display: grid; grid-template-columns: auto 5.5rem minmax(0,1fr) auto; gap: .25rem 1rem; align-items: center; padding: .7rem 1rem; border-radius: 14px; background: #f6f4ff; } dl :global(dt) { font: 720 1.0625rem var(--display); } dl :global(dd) { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; white-space: pre-line; } dl :global(button) { border: 0; background: none; color: var(--credit-deep); font-weight: 650; text-decoration: underline; min-height: 2.75rem; padding: 0 .25rem; }
   .chk { display: flex; gap: .7rem; font-weight: 400; } .chk input { margin-top: .2rem; } .trap { position: absolute; left: -9999px; }
-  form :global([aria-invalid='true']) { border-color: var(--bad) !important; box-shadow: 0 0 0 1px var(--bad); } form :global(.err) { color: var(--bad); font-size: .9375rem; font-weight: 500; margin: 0; }
-  .msg { margin-top: 1.25rem; } .msg:empty { display: none; } .msg:not(:empty) { padding: 1rem 1.1rem; border-radius: var(--r2); background: var(--ground-2); } .msg:global(.bad) { background: var(--bad-tint) !important; }
-  @media (max-width: 62rem) { .g { grid-template-columns: minmax(0,44rem); gap: 1.25rem; } aside { position: static; } ol { display: none; } .bar { display: block; height: 10px; border-radius: 5px; background: #fff; overflow: hidden; margin-top: .5rem; } .bar i { display: block; height: 100%; border-radius: 5px; background: var(--rainbow-button); transition: width .3s; } .aside { border: 0; padding: .75rem 0 0; } }
-  @media (max-width: 40rem) { .cards, .flds { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: minmax(0,1fr) auto; } dl :global(dd) { grid-column: 1; } dl :global(button) { grid-column: 2; grid-row: 1 / span 2; } .acts .btn { flex: 1; min-width: 0; } }
+  .fi:has(:global([aria-invalid='true'])) { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); } form :global(.err) { color: var(--bad); font-size: .9375rem; font-weight: 550; margin: 0; } .chk input:global([aria-invalid='true']) { outline: 2px solid var(--bad); outline-offset: 2px; }
+  .msg { margin-top: 1.25rem; text-align: center; } .msg:empty { display: none; } .msg:not(:empty) { padding: 1rem 1.1rem; border-radius: 14px; background: #f0e8ff; } .msg:global(.bad) { background: var(--bad-tint) !important; }
+  @keyframes slide { from { transform: translateX(34px); } } @keyframes drop { from { opacity: 0; transform: translateY(-34px) scale(.5) rotate(-25deg); } } @keyframes hop { 40% { transform: scale(1.16) rotate(-4deg); } }
+  @media (max-width: 46rem) { ol { gap: .2rem; margin-block: 1rem .9rem; } ol li { padding: .4rem 0; } ol :global(.tile) { font-size: 38px !important; } .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .tk { top: -4px; left: calc(50% + 6px); width: 1.35rem; height: 1.35rem; } .tk::after { left: .33rem; top: .1rem; width: .3rem; height: .56rem; } }
+  @media (max-width: 44rem) { .chips, .teamSize, .clients { grid-template-columns: repeat(2,minmax(0,1fr)); } .teamSize .chip:last-child, .clients .chip:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } }
 </style>
 <script>
   import { initEnroll } from '~/scripts/enroll';
