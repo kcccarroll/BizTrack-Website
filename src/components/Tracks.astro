@@ -1,7 +1,7 @@
 ---
 /**
  * Two journeys side by side in time: each step's icon pops in as the line reaches it.
- * Each box plays every time it is scrolled into view. Without JavaScript, or with
+ * Each box plays once per visit, the first time it is scrolled into view. Without JavaScript, or with
  * reduced motion, everything is simply shown.
  */
 import Tile, { type TileColor, type TileName } from './Tile.astro';
@@ -65,11 +65,15 @@ const lanes: { id: string; name: string; line?: string; icon: TileName; color: T
 </style>
 <script>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Start once a good part of the box shows; rewind only when it has left the screen, so nothing blinks in view.
-    const io = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting, intersectionRatio: seen }) => {
-      if (!isIntersecting) { target.classList.remove('play'); target.classList.add('wait'); }
-      else if (seen >= 0.35 && target.classList.contains('wait')) { target.classList.remove('wait'); target.classList.add('play'); }
-    }), { threshold: [0, 0.35] });
-    document.querySelectorAll('[data-lane]').forEach((lane) => { lane.classList.add('wait'); io.observe(lane); });
+    // Each box plays once per visit, then stays finished: on the way back up, after a reload, and on return to the page.
+    const key = (lane: Element) => `stage-played-${[...document.querySelectorAll('[data-lane]')].indexOf(lane)}`;
+    const played = (lane: Element) => { try { return sessionStorage.getItem(key(lane)) === '1'; } catch { return false; } };
+    const io = new IntersectionObserver((entries) => entries.forEach(({ target, intersectionRatio, intersectionRect }) => {
+      // It only gets one play, so wait until most of the box shows (or it fills most of a short screen).
+      if (intersectionRatio < 0.8 && intersectionRect.height < innerHeight * 0.6) return;
+      io.unobserve(target); target.classList.remove('wait'); target.classList.add('play');
+      try { sessionStorage.setItem(key(target), '1'); } catch { /* storage is optional */ }
+    }), { threshold: [0.2, 0.4, 0.6, 0.8, 1] });
+    document.querySelectorAll('[data-lane]').forEach((lane) => { if (played(lane)) return; lane.classList.add('wait'); io.observe(lane); });
   }
 </script>
