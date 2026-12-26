@@ -8,11 +8,11 @@ export const planFeatures = {
   credit: ['Custom Credit Analysis', 'Dispute Rounds & Letters', 'Auto Mail Service', 'Credit Client Portal'],
   funding: ['Funding Workspace', 'Digital Applications', 'Deal Pipeline', 'Offer Comparison'],
 };
-/** STAND-IN: lead and client limits for Scale, Pro and WhiteLabel repeat Base until the owner decides them. */
+/** STAND-IN: lead and client limits for Pro and WhiteLabel repeat Base until the owner decides them. */
 const baseLimits = { users: 1, leads: 500, clients: 150 };
 export const plans: Plan[] = [
   { id: 'base', name: 'Base', monthly: 99, yearly: null, ...baseLimits },
-  { id: 'scale', name: 'Scale', monthly: 299, yearly: null, ...baseLimits, users: 3 },
+  { id: 'scale', name: 'Scale', monthly: 299, yearly: null, users: 3, leads: 1500, clients: 500 },
   { id: 'pro', name: 'Pro', monthly: 499, yearly: null, ...baseLimits, users: 5 },
   { id: 'white-label', name: 'WhiteLabel', monthly: 999, yearly: null, perk: 'Add Your Own Logo', ...baseLimits, users: 10, usersUpTo: true },
 ];
