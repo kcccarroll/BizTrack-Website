@@ -1,30 +1,43 @@
 ---
 import Base from '~/layouts/Base.astro';
 import FaqList from '~/components/FaqList.astro';
-import Go from '~/components/Go.astro';
+import Icon from '~/components/Icon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
-import { faqs, serviceFaqs } from '~/data/faqs';
+import { faqs, serviceFaqs, type Faq } from '~/data/faqs';
 import { site, u } from '~/config/site';
 import { plans, usd } from '~/data/pricing';
+const topics: [Faq['topic'], string, TileName, TileColor][] = [['Product', 'Product', 'bolt', 'purple'], ['Using both services', 'Both Services', 'team', 'blue'], ['Migration and integrations', 'Moving & Connecting', 'send', 'orange'], ['Pricing and access', 'Pricing & Access', 'dollar', 'green'], ['Compliance and security', 'Compliance & Security', 'shield', 'pink']];
+const all = [...faqs, ...Object.values(serviceFaqs).flat()];
 const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['credit', 'Credit', 'report', 'blue'], ['funding', 'Funding', 'dollar', 'pink'], ['rent', 'Rent Report', 'home', 'green']];
 ---
-<Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}>
+<Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}
+  schema={[{ '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
   <section class="fq wash"><div class="wrap split">
     <div class="split-copy"><Tile name="ask" color="purple" size={84} tilt={-5} /><h1>Questions People <span class="hue">Ask First</span></h1>
-      <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p><Go href="/resources/faq/">All questions</Go>
+      <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p>
       <div class="scene" aria-hidden="true">
         <span class="fl f1"><Tile name="report" color="blue" size={62} tilt={-10} /></span><span class="fl f2"><Tile name="dollar" color="green" size={70} tilt={10} /></span><span class="fl f3"><Tile name="bolt" color="gold" size={56} tilt={-8} /></span><span class="fl f4"><Tile name="chat" color="pink" size={60} tilt={9} /></span>
         <p class="bb me">How much will it cost?</p>
         <div class="bot"><Tile name="agent" color="purple" size={104} tilt={-5} /><p class="bb ai">Plans start at <b>{usd(plans[0].monthly)} a month.</b></p></div>
         <div class="last"><p class="bb ai dots"><i></i><i></i><i></i></p><p class="bb me two">Can we add our brand?</p></div>
       </div></div>
-    <div class="card"><FaqList items={faqs.filter((f) => f.home)} /></div>
+    <div class="card" data-tabs>
+      <div class="srch"><label class="sr" for="faq-q">Search the questions</label><Icon name="search" size={22} /><input id="faq-q" type="search" placeholder="Search the questions" autocomplete="off" /></div>
+      <div class="tl" role="tablist" aria-label="Question topics">{topics.map(([, n, ic, co], i) => <button type="button" role="tab" id={`fq-t${i}`} aria-controls={`fq-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><Tile name={ic} color={co} size={48} tilt={i % 2 ? 4 : -4} /><span>{n}</span></button>)}</div>
+      {topics.map(([t], i) => <div class="qs" role="tabpanel" id={`fq-p${i}`} aria-labelledby={`fq-t${i}`} hidden={i !== 0}><h2 class="nm">{t}</h2><FaqList items={faqs.filter((f) => f.topic === t)} /></div>)}
+      <p class="cnt" role="status" data-count></p>
+    </div>
   </div>
   <div class="wrap"><ul class="three">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{id === 'rent' ? <a href={u('/rent-report/')}>{name}</a> : name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
 </Base>
 <style>
   .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } h1 { font-size: clamp(2.35rem, 4.2vw, 3.5rem); }
   .card { background: #fff; border-radius: 28px; padding: clamp(1.1rem, 2.5vw, 2rem); box-shadow: 0 36px 72px -36px rgb(60 40 140 / .5); }
+  .srch { display: flex; align-items: center; gap: .75rem; padding: 0 1.1rem; margin-bottom: 1.1rem; border: 2px solid #c9cbe0; border-radius: 99px; color: var(--ink-2); } .srch:focus-within { border-color: var(--action); box-shadow: 0 0 0 4px rgb(106 43 224 / .2); } .srch input { flex: 1; min-height: 3.1rem; border: 0; background: none; outline: none; color: var(--ink); } .srch input::placeholder { color: var(--ink-3); }
+  .tl { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: .55rem; } .tl button { display: grid; justify-items: center; align-content: start; gap: .6rem; padding: .85rem .3rem .75rem; border: 2px solid #dcddec; border-radius: 16px; background: #fff; font-weight: 700; font-size: .9375rem; line-height: 1.25; transition: transform .16s, border-color .16s; } .tl button:hover { transform: translateY(-3px); border-color: #a78bfa; }
+  .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(120deg,#e9f1ff,#f3eaff 55%,#ffeaf4) padding-box, var(--blue-pink) border-box; box-shadow: 0 14px 28px -16px rgb(106 43 224 / .9); } .tl [aria-selected='true'] :global(.tile) { animation: hop .45s cubic-bezier(.3,1.6,.5,1); } @keyframes hop { 40% { transform: scale(1.16) rotate(-4deg); } }
+  .qs { min-height: 21rem; padding-top: .4rem; } .qs[hidden] { display: none; } .nm { font-size: 1.375rem; text-align: left; margin: 1.1rem 0 .9rem; } .cnt { font-weight: 650; text-align: center; } .cnt:not(:empty) { margin-top: 1rem; }
+  .card:global(.finding) .tl { opacity: .45; } .card:global(.finding) .qs { min-height: 0; }
   .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.5rem 1.5rem; margin-top: clamp(5.5rem, 8vw, 7rem); } .three > li { padding: 0 1.4rem 1.5rem; border-radius: 28px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); box-shadow: 0 30px 60px -36px rgb(60 40 140 / .5); }
   .three > li > :global(.tile) { display: grid; margin: -.5em auto 0; } h2 { font-size: 1.75rem; text-align: center; margin: 1.1rem 0 1.25rem; } .three :global(details p) { padding-right: 0; }
   .credit { --bg: #dfeaff; --dot: #c0d5fb; } .funding { --bg: #ffe0ec; --dot: #ffc2d8; } .rent { --bg: #dcf5e7; --dot: #b9e6cc; }
@@ -33,6 +46,25 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
   .last { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-left: 3rem; } .dots { display: flex; gap: .4rem; padding: 1.05rem 1.1rem; } .dots i { width: .65rem; height: .65rem; border-radius: 50%; background: #8a2bff; animation: dot 1.2s ease-in-out infinite; } .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
   .fl { position: absolute; z-index: 1; animation: float 4.5s ease-in-out infinite; } .f1 { top: -1.6rem; left: 1.3rem; } .f2 { top: -1.4rem; right: -1rem; animation-delay: -1.2s; } .f3 { bottom: -1.3rem; left: -1rem; animation-delay: -2.3s; } .f4 { bottom: -2.6rem; right: .2rem; animation-delay: -3.3s; }
   @keyframes float { 50% { transform: translateY(-11px); } } @keyframes dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
-  @media (max-width: 40rem) { .scene { padding-inline: 1.1rem; } .bot { gap: .8rem; } .bot :global(.tile) { font-size: 74px !important; } .me { margin-right: 2.8rem; } .two { margin-right: 0; } .last { padding-left: 1.6rem; } .f2 { right: -.4rem; } .f3 { left: -.4rem; } .fl :global(.tile) { font-size: 48px !important; } .bb { font-size: 1rem; padding: .75rem 1rem; } }
+  @media (max-width: 40rem) { .tl { grid-template-columns: repeat(6, minmax(0,1fr)); } .tl button { grid-column: span 2; } .tl button:nth-child(n+4) { grid-column: span 3; } .qs { min-height: 0; } .scene { padding-inline: 1.1rem; } .bot { gap: .8rem; } .bot :global(.tile) { font-size: 74px !important; } .me { margin-right: 2.8rem; } .two { margin-right: 0; } .last { padding-left: 1.6rem; } .f2 { right: -.4rem; } .f3 { left: -.4rem; } .fl :global(.tile) { font-size: 48px !important; } .bb { font-size: 1rem; padding: .75rem 1rem; } }
   @media (max-width: 64rem) { .three { grid-template-columns: minmax(0,1fr); max-width: 40rem; margin-inline: auto; } }
 </style>
+<script>
+  import { initTabs } from '~/scripts/tabs';
+  initTabs();
+  const card = document.querySelector<HTMLElement>('.card[data-tabs]')!, input = card.querySelector<HTMLInputElement>('#faq-q')!, count = card.querySelector<HTMLElement>('[data-count]')!;
+  const tabs = [...card.querySelectorAll<HTMLElement>('[role=tab]')], panels = [...card.querySelectorAll<HTMLElement>('[role=tabpanel]')];
+  /** Searching looks through every topic at once; clearing it goes back to the chosen tab. */
+  const find = () => {
+    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0;
+    card.classList.toggle('finding', !!words.length);
+    panels.forEach((p, i) => {
+      let any = false;
+      p.querySelectorAll<HTMLDetailsElement>('[data-faq]').forEach((d) => { const hit = words.every((w) => d.textContent!.toLowerCase().includes(w)); d.hidden = !hit; if (hit) { any = true; n++; } });
+      p.hidden = words.length ? !any : tabs[i].getAttribute('aria-selected') !== 'true';
+    });
+    count.textContent = !words.length ? '' : n ? `${n} ${n === 1 ? 'question matches' : 'questions match'}` : 'No questions match. Try fewer words, or send us your question.';
+  };
+  input.addEventListener('input', find);
+  tabs.forEach((t) => t.addEventListener('click', () => { if (input.value) { input.value = ''; find(); } }));
+</script>
