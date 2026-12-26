@@ -2,6 +2,7 @@
 /**
  * Legal pages: colour banner, sticky "On this page" menu, numbered sections.
  * To publish a final document, add src/content/legal/<slug>.md with a ## heading per section (no numbers, they are added here).
+ * Put `draft: true` in its frontmatter to show a "not in effect yet" note.
  * Until that file exists the page shows the draft outline from src/data/legal.ts, clearly marked.
  */
 import Base from '~/layouts/Base.astro';
@@ -10,7 +11,7 @@ import { legalLinks } from '~/data/nav';
 import { site, u } from '~/config/site';
 export const getStaticPaths = () => legal.map((d) => ({ params: { slug: d.slug }, props: { d } }));
 const { d } = Astro.props;
-type Doc = { Content: any; getHeadings: () => { depth: number; slug: string; text: string }[] };
+type Doc = { frontmatter: { draft?: boolean }; Content: any; getHeadings: () => { depth: number; slug: string; text: string }[] };
 const docs = import.meta.glob<Doc>('/src/content/legal/*.md', { eager: true });
 const final = docs[`/src/content/legal/${d.slug}.md`];
 const toc = final ? final.getHeadings().filter((h) => h.depth === 2).map((h) => [h.slug, h.text]) : d.sections.map(([h], i) => [`s${i + 1}`, h]);
@@ -21,7 +22,7 @@ const others = legalLinks.filter((l) => l.href !== `/legal/${d.slug}/`);
   <div class="wrap g">
     <details class="toc" open><summary>On this page</summary><nav aria-label="Sections"><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav></details>
     <article>
-      {final ? <final.Content /> : <>
+      {final ? <>{final.frontmatter.draft && <p class="ban"><strong>Draft for attorney review.</strong> This policy is not in effect yet.</p>}<final.Content /></> : <>
         <p class="ban"><strong>Draft outline, not a legal document.</strong> This page shows the topics our policy will cover. It has not been reviewed by an attorney, has no effective date and creates no agreement.</p>
         <p>When final, this document will describe {d.covers}.</p>
         {d.sections.map(([h, p], i) => <><h2 id={`s${i + 1}`}>{h}</h2><p>{p}</p></>)}</>}
