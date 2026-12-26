@@ -1,0 +1,19 @@
+---
+import Base from '~/layouts/Base.astro';
+import FaqList from '~/components/FaqList.astro';
+import Go from '~/components/Go.astro';
+import Tile from '~/components/Tile.astro';
+import { faqs } from '~/data/faqs';
+import { site, u } from '~/config/site';
+---
+<Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}>
+  <section class="fq wash"><div class="wrap split">
+    <div class="split-copy"><Tile name="ask" color="purple" size={84} tilt={-5} /><h1>Questions People <span class="hue">Ask First</span></h1>
+      <p class="lede">Something else on your mind? <a href={u('/contact/')}>Send us a question</a>.</p><Go href="/resources/faq/">All questions</Go></div>
+    <div class="card"><FaqList items={faqs.filter((f) => f.home)} /></div>
+  </div></section>
+</Base>
+<style>
+  .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } h1 { font-size: clamp(2.35rem, 4.2vw, 3.5rem); }
+  .card { background: #fff; border-radius: 28px; padding: clamp(1.1rem, 2.5vw, 2rem); box-shadow: 0 36px 72px -36px rgb(60 40 140 / .5); }
+</style>
