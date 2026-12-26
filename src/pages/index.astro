@@ -1,5 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
+import Flow from '~/components/Flow.astro';
 import Devices from '~/components/Devices.astro';
 import Showcase from '~/components/Showcase.astro';
 import Tracks from '~/components/Tracks.astro';
@@ -11,7 +12,7 @@ import { site, u } from '~/config/site';
 <Base title={`${site.name} | ${site.logoLine}`} description={site.description}
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
-  <section class="hero wash"><div class="wrap">
+  <section class="hero wash"><Flow /><div class="wrap">
     <div class="say"><h1>Two Powerful Industries. <br /><span class="hue">One Revolutionary CRM.</span></h1>
       <div class="btns"><a class="btn outline" href={u('/tour/')}><span>See It In Action</span></a><a class="btn" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div>
       <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p></div>
