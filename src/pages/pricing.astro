@@ -2,10 +2,10 @@
 import Base from '~/layouts/Base.astro';
 import Icon from '~/components/Icon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
-import { plans, usd } from '~/data/pricing';
+import { planFeatures, plans, usd } from '~/data/pricing';
 import { u } from '~/config/site';
 const yearly = plans.some((p) => p.yearly !== null);
-/** Only what differs between plans. Everything else is included in all of them. */
+/** What differs between plans. */
 const rows: ['users' | 'leads' | 'clients', string, string, TileName, TileColor][] = [['users', 'User', 'Users', 'team', 'purple'], ['leads', 'Lead', 'Leads', 'leads', 'blue'], ['clients', 'Client', 'Clients', 'client', 'pink']];
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
@@ -17,7 +17,11 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
       <article class:list={['plan', { featured: p.featured }]}>
         <h2>{p.name}</h2>
         <div class="price"><p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>{p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}</div>
-        <ul class="gets">{rows.map(([k, one, many, icon, color], i) => <li class={color}><Tile name={icon} color={color} size={62} tilt={i % 2 ? 4 : -4} /><span class="what">{p[k] === 1 ? one : many}</span><span class="num">{p[k] > 1 && <small>Up to</small>} {p[k].toLocaleString('en-US')}</span></li>)}</ul>
+        <ul class="gets">{rows.map(([k, one, many, icon, color]) => <li class={color}><Tile name={icon} color={color} size={34} /><span class="num">{p[k] > 1 && <small>Up to</small>}{p[k].toLocaleString('en-US')}</span><span class="what">{p[k] === 1 ? one : many}</span></li>)}</ul>
+        <div class="halves">
+          <div class="cr"><h3><Tile name="report" color="blue" size={40} tilt={-4} />Credit Repair</h3><ul class="inc">{planFeatures.credit.map((x) => <li>{x}</li>)}</ul></div>
+          <div class="fu"><h3><Tile name="dollar" color="pink" size={40} tilt={4} />Business Funding</h3><ul class="inc">{planFeatures.funding.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
         <div class="ft"><a class:list={['btn', { fill: p.featured }]} href={go(p.id)}><span>Create Your Account</span>{p.featured && <Icon name="arrow" size={20} />}<span class="sr"> with {p.name}</span></a></div>
       </article>))}
     </div>
@@ -26,15 +30,21 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
 <style>
   .top { min-height: calc(100dvh - var(--header) - 1px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(2rem,4vw,3.5rem); } .top .head { max-width: none; margin-bottom: clamp(1.75rem,3.2vw,2.75rem); }
   .sw { display: flex; width: fit-content; margin: -1rem auto 2.25rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
-  .wide { max-width: 96rem; } .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; } .plan { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.2rem 1.75rem 1.75rem; }
+  .wide { max-width: 112rem; } .plans { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; } .plan { container-type: inline-size; position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--r3); overflow: hidden; box-shadow: 0 0 0 1px var(--line), var(--shadow); padding: 2.2rem 1.75rem 1.75rem; }
   .plan.featured { padding: calc(2.2rem - 3px) calc(1.75rem - 3px) calc(1.75rem - 3px); border: 3px solid transparent; background: linear-gradient(#fff,#fff) padding-box, var(--blue-pink) border-box; box-shadow: 0 30px 60px -26px rgb(106 43 224 / .6); }
   h2 { font-size: 2rem; text-align: center; } .price { margin-top: .5rem; text-align: center; } .price p { font-size: 1.1875rem; color: var(--ink-2); white-space: nowrap; } .price strong { font: 790 clamp(3.4rem, 15cqi, 4.4rem)/1.05 var(--display); letter-spacing: -.035em; color: var(--ink); }
-  .gets { display: grid; gap: .85rem; margin-top: 1.75rem; } .gets li { --bg: #ece3ff; --bg2: #f8edff; --hi: #4d1bab; display: flex; align-items: center; gap: 1.1rem; padding: .9rem 1.4rem .9rem 1rem; border-radius: 18px; background: linear-gradient(110deg, var(--bg), var(--bg2)); } .gets .blue { --bg: #dcebff; --bg2: #edf3ff; --hi: #0b47c9; } .gets .pink { --bg: #ffe0ee; --bg2: #fff0f3; --hi: #a00b58; }
-  .what { font-size: 1.3125rem; font-weight: 720; } .num { margin-left: auto; font: 790 clamp(1.9rem, 9cqi, 2.5rem)/1 var(--display); letter-spacing: -.025em; color: var(--hi); white-space: nowrap; } .num small { font: 600 1.0625rem var(--body, inherit); letter-spacing: 0; color: var(--ink-2); margin-right: .15rem; }
+  .gets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin-top: 1.4rem; } .gets li { --bg: #ece3ff; --hi: #4d1bab; position: relative; display: grid; justify-items: center; gap: .15rem; padding: .75rem .3rem .7rem; border-radius: 16px; background: var(--bg); text-align: center; } .gets .blue { --bg: #dcebff; --hi: #0b47c9; } .gets .pink { --bg: #ffe0ee; --hi: #a00b58; }
+  .num { display: flex; align-items: baseline; gap: .3rem; margin-top: .45rem; font: 790 clamp(1.5rem, 6.6cqi, 1.9rem)/1.1 var(--display); letter-spacing: -.02em; color: var(--hi); white-space: nowrap; } .num small { font: 600 .9375rem var(--body); letter-spacing: 0; color: var(--ink-2); } .what { font-weight: 700; line-height: 1.25; }
+  /* Credit repair on the left, business funding on the right, a line between them. Every feature stays on one line. */
+  .halves { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); margin-top: 1.5rem; } .halves > div { padding: .2rem 0 .3rem; } .cr { padding-right: clamp(.6rem, 3.4cqi, 1.4rem) !important; } .fu { padding-left: clamp(.6rem, 3.4cqi, 1.4rem) !important; border-left: 2px solid #d5d7ea; }
+  .halves h3 { display: flex; align-items: center; gap: .55rem; margin-bottom: 1rem; font-size: clamp(1rem, 4.1cqi, 1.25rem); font-weight: 760; white-space: nowrap; } .cr h3 { color: var(--credit-deep); } .fu h3 { color: var(--funding-deep); }
+  .inc { display: grid; gap: .75em; font-size: clamp(.8125rem, 3.3cqi, 1.0625rem); } .inc li { position: relative; padding-left: 1.9em; font-weight: 600; line-height: 1.4em; white-space: nowrap; }
+  /* Green circle with a white x, by request, in place of a check mark. */
+  .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4em; height: 1.4em; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, #0f9d4f; }
   .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { width: 100%; min-height: 3.25rem; }
   @media (max-width: 96rem) { .plan { padding-inline: 1.15rem; } .plan.featured { padding-inline: calc(1.15rem - 3px); } }
   @media (max-width: 78rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
-  @container (max-width: 23rem) { .gets li { gap: .75rem; padding: .75rem .9rem .75rem .7rem; } .gets :global(.tile) { font-size: 48px !important; } .what { font-size: 1.125rem; } .num small { font-size: .9375rem; } }
+  @container (max-width: 24rem) { .halves { grid-template-columns: minmax(0,1fr); } .inc { font-size: 1rem; } .halves h3 { font-size: 1.1875rem; } .cr { padding: 0 0 1.4rem !important; } .fu { padding: 1.4rem 0 0 !important; border: 0; border-top: 2px solid #d5d7ea; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {
