@@ -99,7 +99,7 @@ export function initEnroll(root: HTMLElement) {
     say('');
     if (steps[i].dataset.step === 'review') summary();
     if (focus) { scrollTo({ top: 0 }); steps[i].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true }); }
-    if (fresh) burst(steps[i].querySelector('.big')!, 36);
+    if (fresh) burst(steps[i].querySelector('h2')!, 36);
   };
   const go = (i: number) => { history.pushState({ enroll: i }, ''); render(i); };
 

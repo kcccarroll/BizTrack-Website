@@ -43,7 +43,6 @@ const services = [
       <noscript><p>Enrollment needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
       {steps.map((s, i) => (
         <section data-step={s.id} hidden={i !== 0} aria-labelledby={`h-${s.id}`}>
-          <span class="big"><Tile name={s.icon} color={s.color} size={84} tilt={i % 2 ? 5 : -5} /></span>
           <h2 id={`h-${s.id}`} tabindex="-1"><Tone text={s.h} /></h2>
           {s.p && <p class="lede">{s.p}</p>}
           {s.id === 'you' && <div class="flds">
