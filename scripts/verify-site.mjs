@@ -41,6 +41,9 @@ for (const [file, src] of html) {
 }
 // On Azure "always" also adds a slash to scripts, fonts and images, which breaks every form.
 if (JSON.parse(readFileSync(join(root, 'staticwebapp.config.json'), 'utf8')).trailingSlash === 'always') problems.push('staticwebapp.config.json: trailingSlash must not be "always"');
+// Azure refuses the whole publish if an address is listed twice, and it ignores the last slash.
+const routes = (JSON.parse(readFileSync(join(root, 'staticwebapp.config.json'), 'utf8')).routes ?? []).map((r) => r.route.replace(/\/$/, ''));
+if (new Set(routes).size !== routes.length) problems.push('staticwebapp.config.json: a route is listed twice');
 console.log(`${files.length} pages checked, ${problems.length} problem(s).`);
 problems.forEach((p) => console.log(' -', p));
 process.exit(problems.length ? 1 : 0);
