@@ -1,48 +1,30 @@
 ---
-import { legalLinks, tabs, type NavLink } from '~/data/nav';
 import { site, u } from '~/config/site';
-import Tile, { type TileColor, type TileName } from './Tile.astro';
-/** Same groups as the top menu. Pages listed twice there appear once here, under the fuller name. */
-const menu = (label: string): NavLink[] => {
-  const seen = new Set<string>();
-  return tabs.find((t) => t.label === label)!.items!.filter((x) => !seen.has(x.href) && seen.add(x.href));
-};
-const cols: { h: string; href?: string; icon: TileName; color: TileColor; links: NavLink[] }[] = [
-  { h: 'Credit Repair', href: '/credit-repair-crm/', icon: 'report', color: 'blue', links: menu('Credit Repair') },
-  { h: 'Business Funding', href: '/business-funding-crm/', icon: 'dollar', color: 'pink', links: menu('Business Funding') },
-  { h: 'Company', icon: 'team', color: 'purple', links: [
-    { label: 'Resource Center', href: '/resources/' }, { label: 'Who We Help', href: '/solutions/' }, { label: 'Integrations', href: '/integrations/' }, { label: 'Rent Report', href: '/rent-report/' }, { label: 'All Features', href: '/features/' }, { label: 'Contact Us', href: '/contact/' },
-    { label: 'About Us', href: '/about/' }, { label: 'Pricing', href: '/pricing/' }, { label: "FAQ's", href: '/faqs/' },
-  ] },
+/** Three centered areas. Links run longest to shortest, as displayed. */
+const cols = [
+  { h: 'Compliance', links: [['Terms of Service', '/legal/terms/'], ['Privacy Policy', '/legal/privacy/'], ['Cookie Policy', '/legal/cookies/']] },
+  { h: 'Company', links: [['Contact Us', '/contact/'], ['Resources', '/resources/'], ["FAQ's", '/faqs/']] },
 ];
 ---
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div class="brand">
-        <a href={u('/')} aria-label={`${site.name} home`}><img src={u('/logo-round.png')} width="132" height="132" alt={site.name} loading="lazy" /></a>
-        <p>{site.name} builds software for credit repair and business funding companies. Business funding is offered through Bolt Funding and rent reporting through RentReport, our sister companies under the same ownership. We do not provide credit repair services.</p>
+      <div>
+        <a class="home" href={u('/')}><img src={u('/logo.png')} width="222" height="52" alt={`${site.name} home`} loading="lazy" /></a>
+        <address>{site.address?.map((l) => <span>{l}</span>)}{site.phone && <a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>}</address>
       </div>
-      {cols.map((c) => (
-        <nav aria-label={`${c.h} links`}>
-          <h2><Tile name={c.icon} color={c.color} size={36} tilt={-4} />{c.href ? <a href={u(c.href)}>{c.h}</a> : c.h}</h2>
-          <ul>{c.links.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
-        </nav>
-      ))}
+      {cols.map((c) => <nav aria-label={c.h}><h2>{c.h}</h2><ul>{c.links.map(([l, h]) => <li><a href={u(h)}>{l}</a></li>)}</ul></nav>)}
     </div>
-    <div class="base">
-      <p>© {new Date().getFullYear()} {site.legalName}</p>
-      <ul>{legalLinks.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}</ul>
-    </div>
+    <p>© {new Date().getFullYear()} {site.legalName}</p>
   </div>
 </footer>
 <style>
-  footer { padding-block: clamp(3rem, 5vw, 4.25rem) 1.75rem; font-size: 1rem; background: var(--rainbow) top / 100% 6px no-repeat, var(--ground-2); }
-  .cols { display: grid; grid-template-columns: minmax(0,1.5fr) repeat(3, minmax(0,1fr)); gap: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem); }
-  .brand a { display: inline-block; } .brand p { margin-top: 1.1rem; font-size: .9375rem; line-height: 1.6; color: var(--ink-2); max-width: 26rem; }
-  h2 { display: flex; align-items: center; gap: .75rem; font: 720 1.1875rem/1.3 var(--display); margin-bottom: .75rem; } h2 a { text-decoration: none; }
-  li a { display: inline-block; padding: .3rem 0; color: var(--ink-2); text-decoration: none; } a:hover { color: var(--credit-deep); text-decoration: underline; }
-  .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; margin-top: 2.5rem; padding-top: 1.35rem; border-top: 1px solid var(--line-2); font-size: .9375rem; color: var(--ink-2); } .base p { margin: 0; } .base ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-  @media (max-width: 64rem) { .cols { grid-template-columns: repeat(3, minmax(0,1fr)); } .brand { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.75rem; } .brand a { flex: none; } .brand p { margin: 0; max-width: 40rem; } }
-  @media (max-width: 46rem) { .cols { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.25rem 1.25rem; } .brand { display: block; text-align: center; } .brand p { margin: 1rem auto 0; } h2 { font-size: 1.0625rem; gap: .6rem; } li a { padding: .5rem 0; } nav:last-child { grid-column: 1 / -1; } nav:last-child ul { columns: 2; column-gap: 1.25rem; } nav:last-child li { break-inside: avoid; } .base { flex-direction: column-reverse; text-align: center; } .base ul { justify-content: center; } }
+  footer { padding-block: clamp(2.75rem, 4.5vw, 4rem) 1.75rem; text-align: center; font-size: 1.0625rem; color: var(--ink-2); background: var(--rainbow) top / 100% 6px no-repeat, var(--ground-2); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.5rem 2rem; align-items: start; }
+  .home { display: inline-block; } .home img { height: 3.25rem; width: auto; }
+  address { font-style: normal; margin-top: .9rem; line-height: 1.75; } address span { display: block; }
+  h2 { font: 780 1.3125rem/1.3 var(--display); color: var(--ink); margin-bottom: .6rem; }
+  a { color: inherit; text-decoration: none; } li a, address a { display: inline-block; padding: .25rem 0; } a:hover { color: var(--credit-deep); text-decoration: underline; }
+  p { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-2); font-size: .9375rem; }
+  @media (max-width: 46rem) { .cols { grid-template-columns: minmax(0,1fr); } li a { padding: .45rem 0; } }
 </style>

@@ -4,7 +4,7 @@ import Go from '~/components/Go.astro';
 import { site } from '~/config/site';
 ---
 <FormPage kind="contact" href="/contact/" label="Contact us" title="Contact Us" description="Send a question about the product, moving from another system, integrations, security or press." h1="Contact us" intro="Send a question about the product, moving your data, integrations or security. A person will read it." submit="Send message">
-  {(site.contactEmail || site.phone || site.address) && <div>{site.contactEmail && <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}{site.phone && <p>{site.phone}</p>}{site.address && <p>{site.address}</p>}</div>}
+  {(site.contactEmail || site.phone || site.address) && <div>{site.contactEmail && <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p>}{site.phone && <p><a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a></p>}{site.address && <p>{site.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}</div>}
   <h2>You may find it faster here</h2><p><Go href="/resources/faq/">Frequently asked questions</Go><br /><Go href="/resources/migration/">Migration assistance</Go><br /><Go href="/tour/">Take the tour</Go></p>
-  <h2>Looking for help with your own credit?</h2><p class="muted">We are a software company and do not offer credit repair or funding. If you are a client of a company that does, please contact them directly.</p>
+  <h2>Looking for help with your own credit?</h2><p class="muted">We make software and do not offer credit repair. If a credit repair company is already helping you, please contact them directly. Business funding is offered through our sister company, Bolt Funding.</p>
 </FormPage>
