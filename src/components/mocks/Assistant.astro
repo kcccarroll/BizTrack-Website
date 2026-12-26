@@ -1,12 +1,15 @@
 ---
-const rows = [['Reyes Landscaping', 'Submitted 9 days ago', 'Call Provider C'], ['Mbeki Imports', 'Submitted 8 days ago', 'Send missing aging report'], ['Harlan Print Co.', 'Offer expires Jan 3', 'Confirm with owner']] as const;
+/** `credit`: true for a credit repair example, false for a funding one, left out for the general preview. */
+interface Props { credit?: boolean }
+const c = Astro.props.credit;
+const rows = c ? [['Maria Delgado', 'Two letters unanswered', 'Send a status update'], ['Joel Whitaker', 'Evidence missing', 'Request the statement'], ['Sofia Reyes', 'Round 2 ready', 'Review the drafts']] : [['Reyes Landscaping', 'Submitted 9 days ago', 'Call Provider C'], ['Mbeki Imports', 'Submitted 8 days ago', 'Send missing aging report'], ['Harlan Print Co.', 'Offer expires Jan 3', 'Confirm with owner']];
 ---
 <div class="top"><span class="t">Ask about your business</span><span class="tag">Answers from your records</span></div>
 <div class="pad stack">
-  <div class="ask">Which funding deals have gone quiet this week?</div>
-  <div>Three deals have had no activity for more than seven days. Two are waiting on a provider and one is waiting on the client.</div>
+  <div class="ask">{c ? 'Which dispute rounds need attention this week?' : 'Which funding deals have gone quiet this week?'}</div>
+  <div>{c ? 'Three rounds need attention. One is waiting on a bureau, one on the client and one is ready for your review.' : 'Three deals have had no activity for more than seven days. Two are waiting on a provider and one is waiting on the client.'}</div>
   <div class="rows tbl" style="--c:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr)">
-    <div class="h"><span>Deal</span><span>Why</span><span>Suggested step</span></div>
+    <div class="h"><span>{c ? 'Client' : 'Deal'}</span><span>Why</span><span>Suggested step</span></div>
     {rows.map(([a, b, c]) => <div><b>{a}</b><span class="dim">{b}</span><span>{c}</span></div>)}
   </div>
   <div class="fx" style="flex-wrap:wrap"><span class="mbtn on">Create 3 tasks</span><span class="mbtn">Show the records used</span></div>

@@ -2,7 +2,6 @@
 import Base from '~/layouts/Base.astro';
 import Devices from '~/components/Devices.astro';
 import Showcase from '~/components/Showcase.astro';
-import DealTrack from '~/components/DealTrack.astro';
 import Tracks from '~/components/Tracks.astro';
 import CtaBand from '~/components/CtaBand.astro';
 import Icon from '~/components/Icon.astro';
@@ -28,7 +27,7 @@ import { site, u } from '~/config/site';
   <section class="section"><div class="wrap">
     <div class="head one"><h2>Two Industries - <span class="hue">One Exclusive Platform</span></h2></div>
   </div>
-  <div class="wrap pair"><div class="pa l"><h3 class="bx"><Tile name="report" color="blue" size={52} tilt={-4} />Credit</h3><Showcase /></div><div class="pa r"><h3 class="bx"><Tile name="dollar" color="pink" size={52} tilt={4} />Funding</h3><DealTrack /></div></div></section>
+  <div class="wrap pair"><div class="pa l"><h3 class="bx"><Tile name="report" color="blue" size={52} tilt={-4} />Credit</h3><Showcase side="credit" /></div><div class="pa r"><h3 class="bx"><Tile name="dollar" color="pink" size={52} tilt={4} />Funding</h3><Showcase side="funding" /></div></div></section>
 
   <CtaBand title="Everything your business needs." accent="Finally, in one place." text="Take the tour, look through the features and register for early access." />
 </Base>

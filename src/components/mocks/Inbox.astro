@@ -1,15 +1,20 @@
+---
+/** `credit`: true for a credit repair example, false for a funding one, left out for the general preview. */
+interface Props { credit?: boolean }
+const c = Astro.props.credit;
+---
 <div class="ib">
   <div class="list">
     <div class="top"><span class="t">Shared inbox</span></div>
-    <div class="it on"><div class="sb"><b>Terrence Boyd</b><span class="dim">9:42</span></div><span class="tag f">Text</span> I can upload the last one tonight</div>
+    <div class="it on"><div class="sb"><b>Terrence Boyd</b><span class="dim">9:42</span></div><span class={`tag ${c ? 'c' : 'f'}`}>Text</span> I can upload the last one tonight</div>
     <div class="it"><div class="sb"><b>Maria Delgado</b><span class="dim">9:10</span></div><span class="tag c">Portal</span> Signed the round 2 approval</div>
-    <div class="it"><div class="sb"><b>Anita Kapoor</b><span class="dim">Tue</span></div><span class="tag f">Email</span> Question about the weekly option</div>
+    <div class="it"><div class="sb"><b>Anita Kapoor</b><span class="dim">Tue</span></div><span class={`tag ${c ? 'c' : 'f'}`}>Email</span> {c ? 'Question about round 1' : 'Question about the weekly option'}</div>
     <div class="it"><div class="sb"><b>Joel Whitaker</b><span class="dim">Tue</span></div><span class="tag c">Call</span> 6 min, summary ready</div>
   </div>
   <div class="th">
-    <div class="top"><span><b>Terrence Boyd</b><br /><span class="dim">Credit repair and equipment financing</span></span><span class="tag c">Text consent on file</span></div>
+    <div class="top"><span><b>Terrence Boyd</b><br /><span class="dim">{c ? 'Credit repair, round 1' : 'Credit repair and equipment financing'}</span></span><span class="tag c">Text consent on file</span></div>
     <div class="pad stack">
-      <div class="msg out">Hi Terrence, we still need your November bank statement to finish the trailer application.</div>
+      <div class="msg out">{c ? 'Hi Terrence, we still need your November card statement to finish your dispute letter.' : 'Hi Terrence, we still need your November bank statement to finish the trailer application.'}</div>
       <div class="msg">Thought I sent that. I can upload the last one tonight</div>
       <div class="box"><b>Suggested by the assistant</b><div class="dim" style="margin:.25rem 0 .6rem">Move the document reminder to tomorrow morning and note that Terrence will upload tonight.</div><span class="fx"><span class="mbtn on">Accept</span><span class="mbtn">Dismiss</span></span></div>
     </div>
