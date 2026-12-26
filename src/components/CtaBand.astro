@@ -1,28 +1,14 @@
 ---
 import Tone from '~/components/Tone.astro';
 import CtaButtons from './CtaButtons.astro';
-import Icon from './Icon.astro';
-import Tile, { type TileColor, type TileName } from './Tile.astro';
-import { u } from '~/config/site';
-interface Props { title?: string; accent?: string; text?: string; /** Homepage: headline on one line, big button below. */ launch?: string }
-const { launch, accent, title = 'See whether it fits your business', text = 'Join the early access list and we will contact you when there is something to try.' } = Astro.props;
-/** Icons that burst over the edges of the big homepage banner: name, colour, size, tilt. Placed by .p1 to .p10 below. */
-const pops: [TileName, TileColor, number, number][] = [['report', 'blue', 104, -12], ['mail', 'orange', 78, 9], ['client', 'purple', 92, -7], ['dollar', 'green', 92, 8], ['chat', 'pink', 78, -9], ['coins', 'gold', 104, 12], ['agent', 'purple', 112, -9], ['sign', 'teal', 80, 10], ['trend', 'pink', 80, -10], ['bolt', 'gold', 112, 9]];
+interface Props { title?: string; accent?: string; text?: string }
+const { accent, title = 'See whether it fits your business', text = 'Join the early access list and we will contact you when there is something to try.' } = Astro.props;
 ---
-<section class:list={['bright band', { launch }]}>
-  {launch && <div class="pops" aria-hidden="true">{pops.map(([n, c, size, tilt], i) => <span class={`p${i + 1}`}><Tile name={n} color={c} size={size} tilt={tilt} /></span>)}</div>}
-  <div class:list={['wrap in', { one: launch }]}><div><h2>{accent ? <>{title} <span class="hue">{accent}</span></> : <Tone text={title} />}</h2>{text && <p class="lede">{text}</p>}</div>{launch ? <a class="btn go-big" href={u('/get-started/')}>{launch}<Icon name="arrow" size={26} /></a> : <CtaButtons />}</div>
+<section class="bright band">
+  <div class="wrap in"><div><h2>{accent ? <>{title} <span class="hue">{accent}</span></> : <Tone text={title} />}</h2><p class="lede">{text}</p></div><CtaButtons /></div>
 </section>
 <style>
   .band { padding-block: clamp(3.5rem, 7vw, 6rem); }
   .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 2rem 4rem; }
   .in > div:first-child { max-width: 42rem; } .lede { margin-top: 1rem; }
-  .in.one { flex-direction: column; align-items: center; text-align: center; } .in.one > div:first-child { max-width: none; } .one .lede { margin-inline: auto; }
-  .one h2 { font-size: clamp(1.75rem, 3.45vw, 2.85rem); } @media (min-width: 48rem) { .one h2 { white-space: nowrap; } }
-  .go-big { min-height: 4.75rem; padding: 1rem 2.75rem; gap: .9rem; font-size: clamp(1.1875rem, 2vw, 1.5rem); font-weight: 750; box-shadow: 0 22px 44px -16px rgb(20 0 60 / .6); } .go-big :global(svg) { transition: transform .2s; } .go-big:hover :global(svg) { transform: translateX(7px); } @media (max-width: 30rem) { .go-big { width: 100%; padding-inline: 1rem; } }
-  .band { position: relative; } .launch { margin-top: 1.5rem; padding-block: clamp(5rem, 8vw, 7rem); }
-  .pops span { position: absolute; z-index: 2; animation: bob 4.6s ease-in-out infinite; } .pops span:nth-child(3n+2) { animation-delay: -1.5s; } .pops span:nth-child(3n) { animation-delay: -3s; } @keyframes bob { 50% { transform: translateY(-12px) rotate(3deg); } }
-  .p1 { top: -52px; left: 4%; } .p2 { top: -44px; left: 19%; } .p3 { top: -58px; left: 34%; } .p4 { top: -58px; right: 34%; } .p5 { top: -44px; right: 19%; } .p6 { top: -52px; right: 4%; }
-  .p7 { bottom: -34px; left: 7%; } .p8 { bottom: 26px; left: 21%; } .p9 { bottom: 26px; right: 21%; } .p10 { bottom: -34px; right: 7%; }
-  @media (max-width: 58rem) { .pops :global(.tile) { font-size: 62px !important; } .p2, .p5 { display: none; } .p1, .p6 { top: -34px; } .p3, .p4 { top: -40px; left: 29%; right: auto; } .p4 { left: auto; right: 29%; } .p7, .p10 { bottom: -30px; } .p8, .p9 { display: none; } }
 </style>

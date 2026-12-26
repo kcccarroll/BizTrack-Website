@@ -1,0 +1,22 @@
+---
+/** The big closing banner on the homepage: one-line headline, large button, and one cluster of 3D art that pops out of the box. */
+import Icon from './Icon.astro';
+import ResultsArt from './ResultsArt.astro';
+import { u } from '~/config/site';
+---
+<section class="bright launch"><div class="row">
+  <div class="say"><h2>Everything your business needs. <span class="hue">Finally, in one place.</span></h2>
+    <a class="btn fill go-big" href={u('/get-started/')}>Launch Your Account Now<Icon name="arrow" size={26} /></a></div>
+  <div class="pop"><ResultsArt /></div>
+</div></section>
+<style>
+  .launch.launch { position: relative; margin-top: 5.5rem; padding-block: 0 !important; }
+  .row { display: grid; grid-template-columns: minmax(0,1fr) clamp(22rem, 30vw, 30rem); align-items: center; gap: clamp(1.5rem, 3vw, 4rem); max-width: 104rem; margin-inline: auto; padding: clamp(3.5rem, 4.3vw, 5rem) clamp(1.25rem, 3.5vw, 4rem); }
+  .say { container-type: inline-size; text-align: center; } h2 { font-size: min(3.1rem, 3.8cqi); white-space: nowrap; }
+  .pop { position: relative; z-index: 2; margin-block: -12rem; }
+  .go-big { min-height: 4.75rem; margin-top: 1.9rem; padding: 1rem 2.75rem; gap: .9rem; font-size: clamp(1.1875rem, 2vw, 1.5rem); font-weight: 750; box-shadow: 0 22px 44px -16px rgb(20 0 60 / .6); } .go-big :global(svg) { transition: transform .2s; } .go-big:hover :global(svg) { transform: translateX(7px); }
+  /* Narrow screens: the art sits on the top edge, words below. */
+  @media (max-width: 68rem) { .launch.launch { margin-top: 6.5rem; } .row { grid-template-columns: minmax(0,1fr); gap: 1.75rem; padding-block: 0 3.75rem; } .pop { order: -1; width: min(82%, 23rem); margin: -5.5rem auto 0; } h2 { font-size: min(2.85rem, 3.8cqi); } }
+  @media (max-width: 48rem) { h2 { font-size: clamp(1.6rem, 7.6cqi, 2.4rem); white-space: normal; } }
+  @media (max-width: 30rem) { .go-big { width: 100%; padding-inline: .8rem; gap: .5rem; font-size: 1.125rem; white-space: nowrap; } }
+</style>
