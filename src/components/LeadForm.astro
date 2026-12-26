@@ -13,15 +13,17 @@ const id = (n: string) => `${kind}-${n}`;
     <div class="fld"><label for={id('firstName')}>First name</label><input id={id('firstName')} name="firstName" autocomplete="given-name" required maxlength="80" /></div>
     <div class="fld"><label for={id('lastName')}>Last name</label><input id={id('lastName')} name="lastName" autocomplete="family-name" required maxlength="80" /></div>
   </div>
-  <div class="fld"><label for={id('email')}>Work email</label><input id={id('email')} name="email" type="email" autocomplete="email" required maxlength="160" /></div>
   <div class="two">
-    <div class="fld"><label for={id('company')}>Company <i>(optional)</i></label><input id={id('company')} name="company" autocomplete="organization" maxlength="120" /></div>
+    <div class="fld"><label for={id('email')}>Work email</label><input id={id('email')} name="email" type="email" autocomplete="email" required maxlength="160" /></div>
     <div class="fld"><label for={id('phone')}>Phone <i>(optional)</i></label><input id={id('phone')} name="phone" type="tel" autocomplete="tel" maxlength="30" /></div>
   </div>
-  <div class="fld"><label for={id('topic')}>What is it about?</label>
-    <select id={id('topic')} name="topic" required><option value="">Choose one</option><option value="product">Product question</option><option value="migration">Moving from another system</option><option value="partnership">Integration or partnership</option><option value="security">Security or privacy</option><option value="press">Press</option><option value="other">Something else</option></select></div>
+  <div class="two">
+    <div class="fld"><label for={id('company')}>Company <i>(optional)</i></label><input id={id('company')} name="company" autocomplete="organization" maxlength="120" /></div>
+    <div class="fld"><label for={id('topic')}>What is it about?</label>
+      <select id={id('topic')} name="topic" required><option value="">Choose one</option><option value="product">Product question</option><option value="migration">Moving from another system</option><option value="partnership">Integration or partnership</option><option value="security">Security or privacy</option><option value="press">Press</option><option value="other">Something else</option></select></div>
+  </div>
   <div class="fld"><label for={id('message')}>Message</label>
-    <textarea id={id('message')} name="message" rows="4" required maxlength="2000" aria-describedby={id('hint')}></textarea>
+    <textarea id={id('message')} name="message" rows="3" required maxlength="2000" aria-describedby={id('hint')}></textarea>
     <p class="hint" id={id('hint')}>Please leave out Social Security numbers, account numbers and client information.</p></div>
   <div class="trap" aria-hidden="true"><label for={id('website')}>Leave this empty</label><input id={id('website')} name="website" tabindex="-1" autocomplete="off" /></div>
   <div class="fld"><label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>You may contact me about this request. I have read the <a href={u('/legal/privacy/')}>Privacy Policy</a>.</span></label></div>
