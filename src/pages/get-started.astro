@@ -53,7 +53,7 @@ const services = [
           </div>}
           {s.id === 'business' && <div class="flds">
             <div class="fld full"><label for="e-company">Business name</label><div class="fi"><Tile name="deal" color="orange" size={32} /><input id="e-company" name="company" autocomplete="organization" required maxlength="120" /></div></div>
-            <div class="fld full"><label for="e-state">State</label><div class="fi"><Tile name="pin" color="coral" size={32} /><select id="e-state" name="state" autocomplete="address-level1" required><option value="">Choose one</option>{states.map((x) => <option>{x}</option>)}</select></div></div>
+            <div class="fld full"><label for="e-state">State</label><div class="fi"><Tile name="pin" color="coral" size={32} /><select id="e-state" name="state" autocomplete="address-level1" required><option value="">Choose One</option>{states.map((x) => <option>{x}</option>)}</select></div></div>
             <fieldset class="fld full" data-group="stage"><legend>Where are you today?</legend><div class="chips stage">{choices.stage.map(([v, ic, co], k) => <label class="chip"><input type="radio" name="stage" value={v} /><Tile name={ic} color={co} size={46} tilt={k % 2 ? 4 : -4} />{v}</label>)}</div></fieldset>
             <div class="fld full"><label for="e-website">Website <i>(optional)</i></label><div class="fi"><Tile name="live" color="teal" size={32} /><input id="e-website" name="site" inputmode="url" autocomplete="url" maxlength="160" placeholder="yourcompany.com" /></div></div>
           </div>}
@@ -65,7 +65,7 @@ const services = [
             <div class="fld full"><label for="e-current">What software do you use now? <i>(optional)</i></label><div class="fi"><Tile name="report" color="blue" size={32} /><input id="e-current" name="current" maxlength="160" /></div></div>
             <fieldset class="fld full"><legend>What do you need help with? <i>(optional)</i></legend><div class="opts">{needs.map(([x, ic, co]) => <label><input type="checkbox" name="needs" value={x} /><Tile name={ic} color={co} size={30} />{x}</label>)}</div></fieldset>
           </div>}
-          {s.id === 'plan' && <fieldset class="fld" data-group="plan"><legend class="sr">Plan</legend><div class="cards amts">{plans.map((p) => <label class="pick"><input type="radio" name="plan" value={p.id} data-label={`${p.name}, ${usd(p.monthly)} a month`} /><Tile name={planIcon[p.id][0]} color={planIcon[p.id][1]} size={64} tilt={-4} /><strong>{p.name}</strong><span class="amt"><b>{usd(p.monthly)}</b> / mo</span><span class="muted">{`${p.users} ${p.users === 1 ? 'user' : 'users'}, up to ${p.leads.toLocaleString('en-US')} leads, up to ${p.clients.toLocaleString('en-US')} clients${p.perk ? ', plus your own logo' : ''}`}</span></label>)}</div></fieldset>}
+          {s.id === 'plan' && <fieldset class="fld" data-group="plan"><legend class="sr">Plan</legend><div class="cards amts">{plans.map((p) => <label class="pick"><input type="radio" name="plan" value={p.id} data-label={`${p.name}, ${usd(p.monthly)} A Month`} /><Tile name={planIcon[p.id][0]} color={planIcon[p.id][1]} size={64} tilt={-4} /><strong>{p.name}</strong><span class="amt"><b>{usd(p.monthly)}</b> / mo</span><span class="muted">{`${p.users} ${p.users === 1 ? 'user' : 'users'}, up to ${p.leads.toLocaleString('en-US')} leads, up to ${p.clients.toLocaleString('en-US')} clients${p.perk ? ', plus your own logo' : ''}`}</span></label>)}</div></fieldset>}
           {s.id === 'review' && <>
             <dl data-summary></dl>
             {steps.slice(0, 5).map((x) => <template data-icon={x.id}><Tile name={x.icon} color={x.color} size={40} /></template>)}
@@ -77,7 +77,7 @@ const services = [
       ))}
       <div class="trap" aria-hidden="true"><label for="e-fax">Leave this empty</label><input id="e-fax" name="fax" tabindex="-1" autocomplete="off" /></div>
       <p class="msg" role="status" data-msg></p>
-      <section data-done hidden><span class="big"><Tile name="check" color="green" size={116} tilt={-5} /></span><h2 tabindex="-1">You’re In<span data-name></span>! <span class="hue">Welcome to {site.name}.</span></h2><p class="lede">We have your details. We will email you when your account is ready to open.</p><div class="acts"><a class="btn" href={u('/tour/')}>Take the tour</a><a class="btn quiet" href={u('/')}>Back to home</a></div></section>
+      <section data-done hidden><span class="big"><Tile name="check" color="green" size={116} tilt={-5} /></span><h2 tabindex="-1">You’re In<span data-name></span>! <span class="hue">Welcome to {site.name}.</span></h2><p class="lede">We have your details. We will email you when your account is ready to open.</p><div class="acts"><a class="btn" href={u('/tour/')}>Take The Tour</a><a class="btn quiet" href={u('/')}>Back To Home</a></div></section>
     </form>
   </div></div>
 </Base>
@@ -117,6 +117,8 @@ const services = [
   @media (max-width: 46rem) { ol { margin: 0; } .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
   @media (max-width: 44rem) { .chips, .teamSize, .clients { grid-template-columns: repeat(2,minmax(0,1fr)); } .teamSize .chip:last-child, .clients .chip:last-child { grid-column: 1 / -1; } }
   @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } .acts [type=submit] { flex: 1; } }
+  /* Every word of a label, choice or button starts with a capital, by request. Full sentences and typed answers are left alone. */
+  h2, label, legend, .cheer, .cnt, .nm, .acts .btn { text-transform: capitalize; } .chk, input, select { text-transform: none; }
 </style>
 <script>
   import { initEnroll } from '~/scripts/enroll';
