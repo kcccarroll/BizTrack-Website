@@ -7,7 +7,6 @@ import '~/styles/mocks.css';
 import { site, u } from '~/config/site';
 import Header from '~/components/Header.astro';
 import Footer from '~/components/Footer.astro';
-import Logo from '~/components/Logo.astro';
 
 interface Props {
   title: string;
@@ -17,7 +16,7 @@ interface Props {
   schema?: object[];
   type?: 'website' | 'article';
   noindex?: boolean;
-  /** Focused pages (enrollment): logo only on top, no tabs or footer links. */
+  /** Focused pages (enrollment): no header and no footer. */
   focus?: boolean;
   /** Set false to leave the footer off a page. */
   footer?: boolean;
@@ -74,12 +73,10 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {focus ? <header class="mini"><a href={u('/')} aria-label={`${site.name}, ${site.logoLine}, home`}><Logo /></a><p><span class="pre">Already a customer? </span><a href={u('/login/')}>Log In</a></p></header> : <Header />}
+    {!focus && <Header />}
     <main id="main" tabindex="-1"><slot /></main>
-    {focus ? <footer class="mini"><p>© {new Date().getFullYear()} {site.legalName}</p><p><a href={u('/legal/privacy/')}>Privacy Policy</a> <a href={u('/legal/terms/')}>Terms of Service</a> <a href={u('/contact/')}>Contact us</a></p></footer> : footer && <Footer />}
+    {!focus && footer && <Footer />}
   </body>
 </html>
 <style is:global>
-  .mini { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem var(--gutter); font-size: .9375rem; } header.mini { border-bottom: 1px solid var(--line); background: #fff; } footer.mini { color: var(--ink-2); } footer.mini a { margin-left: 1rem; display: inline-block; padding: .35rem 0; } .mini p { margin: 0; } header.mini p a { font-weight: 650; display: inline-block; padding: .6rem 0; }
-  @media (max-width: 34rem) { header.mini .pre { display: none; } footer.mini a { margin: 0 1rem 0 0; } }
   main:focus { outline: none; } </style>

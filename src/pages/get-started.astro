@@ -7,9 +7,9 @@ import { site, u } from '~/config/site';
 import { plans, usd } from '~/data/pricing';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
-type Step = { id: string; nav: string; icon: TileName; color: TileColor; h: string; p: string; go: string };
+type Step = { id: string; nav: string; icon: TileName; color: TileColor; h: string; p?: string; go: string };
 const steps: Step[] = [
-  { id: 'you', nav: 'About You', icon: 'client', color: 'blue', h: 'Let’s Get You Started', p: 'It takes about two minutes. First, who are you?', go: 'Let’s Go' },
+  { id: 'you', nav: 'About You', icon: 'client', color: 'blue', h: 'Let’s Get You Started', go: 'Let’s Go' },
   { id: 'business', nav: 'Your Business', icon: 'deal', color: 'orange', h: 'Tell Us About Your Business', p: 'This becomes your company profile.', go: 'Keep Going' },
   { id: 'services', nav: 'Your Services', icon: 'bolt', color: 'purple', h: 'What Do You Want to Run?', p: 'Pick one now. You can add the other later.', go: 'Keep Going' },
   { id: 'setup', nav: 'Your Setup', icon: 'team', color: 'teal', h: 'How Big Are We Building?', p: 'So we can set things up at the right size.', go: 'Almost There' },
@@ -37,7 +37,6 @@ const services = [
       <div class="tp"><p class="cheer" data-cheer>Let’s Do This!</p><p class="cnt" data-count>Step 1 of {steps.length}</p></div>
       <div class="meter" aria-hidden="true"><i data-bar style={`width:${100 / steps.length}%`}></i></div>
       <ol>{steps.map((s, i) => <li data-nav={i} aria-current={i === 0 ? 'step' : undefined}><Tile name={s.icon} color={s.color} size={54} tilt={i % 2 ? 4 : -4} /><span class="nm">{s.nav}</span><span class="tk" aria-hidden="true"></span></li>)}</ol>
-      <p class="aside">{site.name} is still being built. Enroll now and we will email you when your account is ready to open. There is nothing to pay today.</p>
     </aside>
 
     <form novalidate class="card" data-form>
@@ -46,7 +45,7 @@ const services = [
         <section data-step={s.id} hidden={i !== 0} aria-labelledby={`h-${s.id}`}>
           <span class="big"><Tile name={s.icon} color={s.color} size={84} tilt={i % 2 ? 5 : -5} /></span>
           <h2 id={`h-${s.id}`} tabindex="-1"><Tone text={s.h} /></h2>
-          <p class="lede">{s.p}</p>
+          {s.p && <p class="lede">{s.p}</p>}
           {s.id === 'you' && <div class="flds">
             <div class="fld"><label for="e-firstName">First name</label><div class="fi"><Tile name="client" color="blue" size={32} /><input id="e-firstName" name="firstName" autocomplete="given-name" required maxlength="80" /></div></div>
             <div class="fld"><label for="e-lastName">Last name</label><div class="fi"><Tile name="client" color="purple" size={32} /><input id="e-lastName" name="lastName" autocomplete="family-name" required maxlength="80" /></div></div>
@@ -84,7 +83,7 @@ const services = [
   </div></div>
 </Base>
 <style>
-  .en { min-height: calc(100dvh - 9.5rem); padding-block: clamp(1.25rem,4vw,3.5rem); }
+  .en { min-height: 100dvh; padding-block: clamp(1.25rem,4vw,3.5rem); }
   .g { max-width: calc(64rem + 2 * var(--gutter)); }
   aside { padding: clamp(1.4rem,2.6vw,2.1rem) clamp(1.15rem,4vw,3.25rem) 1.5rem; border-radius: 14px 14px 0 0; background: var(--rainbow-button); color: #fff; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
   .tp { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1.5rem; margin-bottom: .8rem; }
@@ -93,11 +92,11 @@ const services = [
   ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; margin: 1.15rem 0 1.1rem; } ol li { position: relative; display: grid; justify-items: center; gap: .55rem; padding: .8rem .3rem .65rem; border-radius: 16px; font: 680 1rem/1.3 var(--display); text-align: center; transition: background .25s, transform .25s; }
   ol [aria-current] { background: #fff; color: var(--ink); transform: scale(1.05); box-shadow: 0 14px 28px -14px rgb(0 0 0 / .5); } ol [aria-current] :global(.tile) { animation: hop .5s cubic-bezier(.3,1.6,.5,1); }
   .tk { position: absolute; top: .3rem; left: calc(50% + 15px); width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #0f9d4f; border: 2px solid #fff; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.8,.5,1); } .tk::after { content: ''; position: absolute; left: .47rem; top: .2rem; width: .36rem; height: .68rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); } ol .done .tk { transform: none; }
-  .aside { font-size: .9375rem; line-height: 1.5; text-align: center; max-width: none; }
+ 
 
   .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,6vw,5rem) clamp(1.75rem,3.4vw,2.75rem); }
   section:not([hidden]) { animation: slide .4s cubic-bezier(.2,.9,.3,1); } .big { display: grid; justify-items: center; margin-bottom: 1rem; } section:not([hidden]) .big { animation: drop .6s cubic-bezier(.3,1.6,.5,1); }
-  h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); text-align: center; } h2:focus { outline: none; } .lede { margin: .5rem auto 1.75rem; text-align: center; }
+  h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); text-align: center; } h2:focus { outline: none; } h2 + .flds { margin-top: 1.75rem; } .lede { margin: .5rem auto 1.75rem; text-align: center; }
   .flds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem 1rem; } .full { grid-column: 1 / -1; } .fld { display: grid; gap: .45rem; align-content: start; } label, legend { font-weight: 650; } label i, legend i { font-style: normal; font-weight: 400; color: var(--ink-2); }
   fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .6rem; }
   .fi { display: flex; align-items: center; gap: .75rem; min-height: 3.6rem; padding: 0 .8rem 0 .75rem; border: 2px solid #c9cbe0; border-radius: 14px; background: #fff; transition: border-color .15s, box-shadow .15s; } .fi:hover { border-color: #a78bfa; } .fi:focus-within { border-color: var(--action); box-shadow: 0 0 0 4px rgb(106 43 224 / .2); } .fi:focus-within :global(.tile) { animation: hop .4s cubic-bezier(.3,1.6,.5,1); }
@@ -112,7 +111,7 @@ const services = [
   .pick strong { display: block; font: 760 1.25rem/1.25 var(--display); margin: 1rem 0 .7rem; } .pick .ticks { text-align: left; font-size: .9875rem; line-height: 1.35; } .pick .ticks > li + li { margin-top: .45rem; } .amt { margin-bottom: .6rem; } .amt b { font: 780 2.5rem/1 var(--display); letter-spacing: -.02em; }
   .opts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; } .opts label { display: flex; align-items: center; gap: .75rem; min-height: 3.35rem; padding: .3rem .85rem; border: 2px solid #dcddec; border-radius: 14px; font-weight: 550; line-height: 1.3; cursor: pointer; transition: border-color .15s; } .opts label:hover { border-color: #a78bfa; } .opts label:has(:checked) { border-color: var(--action); background: #f4eeff; }
   input[type=checkbox] { width: 1.25rem; height: 1.25rem; accent-color: var(--action); flex: none; margin: 0; }
-  .acts { display: flex; gap: .75rem; margin-top: 2rem; } .acts .btn { min-height: 3.6rem; min-width: 7.5rem; font-size: 1.0625rem; } .acts [type=submit] { flex: 1; } .acts [type=submit] :global(svg) { transition: transform .2s; } .acts [type=submit]:hover :global(svg) { transform: translateX(6px); } .btn[disabled] { opacity: .6; cursor: wait; } [data-done] .acts { flex-wrap: wrap; justify-content: center; }
+  .acts { display: flex; justify-content: center; gap: .75rem; margin-top: 2rem; } .acts .btn { min-height: 3.6rem; min-width: 7.5rem; font-size: 1.0625rem; } .acts [type=submit] { flex: 0 1 20rem; } .acts [type=submit] :global(svg) { transition: transform .2s; } .acts [type=submit]:hover :global(svg) { transform: translateX(6px); } .btn[disabled] { opacity: .6; cursor: wait; } [data-done] .acts { flex-wrap: wrap; justify-content: center; }
   dl { display: grid; gap: .6rem; margin: 0 0 1.5rem; } dl :global(div) { display: grid; grid-template-columns: auto 5.5rem minmax(0,1fr) auto; gap: .25rem 1rem; align-items: center; padding: .7rem 1rem; border-radius: 14px; background: #f6f4ff; } dl :global(dt) { font: 720 1.0625rem var(--display); } dl :global(dd) { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; white-space: pre-line; } dl :global(button) { border: 0; background: none; color: var(--credit-deep); font-weight: 650; text-decoration: underline; min-height: 2.75rem; padding: 0 .25rem; }
   .chk { display: flex; gap: .7rem; font-weight: 400; } .chk input { margin-top: .2rem; } .trap { position: absolute; left: -9999px; }
   .fi:has(:global([aria-invalid='true'])) { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); } form :global(.err) { color: var(--bad); font-size: .9375rem; font-weight: 550; margin: 0; } .chk input:global([aria-invalid='true']) { outline: 2px solid var(--bad); outline-offset: 2px; }
@@ -120,7 +119,7 @@ const services = [
   @keyframes slide { from { transform: translateX(34px); } } @keyframes drop { from { opacity: 0; transform: translateY(-34px) scale(.5) rotate(-25deg); } } @keyframes hop { 40% { transform: scale(1.16) rotate(-4deg); } }
   @media (max-width: 46rem) { ol { gap: .2rem; margin-block: 1rem .9rem; } ol li { padding: .4rem 0; } ol :global(.tile) { font-size: 38px !important; } .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .tk { top: -4px; left: calc(50% + 6px); width: 1.35rem; height: 1.35rem; } .tk::after { left: .33rem; top: .1rem; width: .3rem; height: .56rem; } }
   @media (max-width: 44rem) { .chips, .teamSize, .clients { grid-template-columns: repeat(2,minmax(0,1fr)); } .teamSize .chip:last-child, .clients .chip:last-child { grid-column: 1 / -1; } }
-  @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } }
+  @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } .acts [type=submit] { flex: 1; } }
 </style>
 <script>
   import { initEnroll } from '~/scripts/enroll';
