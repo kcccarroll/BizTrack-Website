@@ -2,7 +2,26 @@ import { problem, show, type Field } from './lead-form';
 
 const KEY = 'enroll-draft';
 const serviceNames: Record<string, string> = { 'credit-repair': 'Credit Repair', 'business-funding': 'Business Funding', both: 'Credit Repair and Business Funding' };
-const groupError: Record<string, string> = { service: 'Choose what you want to run.', plan: 'Choose a plan.' };
+const groupError: Record<string, string> = { service: 'Choose what you want to run.', plan: 'Choose a plan.', stage: 'Choose where you are today.', teamSize: 'Choose your team size.', clients: 'Choose how many clients you have.' };
+const cheers = ['Let’s Do This!', 'Nice to Meet You{name}!', 'Looking Good!', 'Halfway There!', 'Almost Done!', 'One Last Look!'];
+const confetti = ['#1f6bff', '#8a2bff', '#f0179f', '#ff8a1f', '#ffd21a', '#0fb868', '#00bdff'];
+
+/** A quick burst of confetti from the middle of an element. Skipped when motion is turned off. */
+function burst(from: Element, count: number) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = from.getBoundingClientRect(), box = document.createElement('div');
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = `position:fixed;left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;z-index:90;pointer-events:none`;
+  document.body.append(box);
+  const flights = Array.from({ length: count }, (_, i) => {
+    const bit = document.createElement('i'), size = 7 + Math.random() * 7, angle = Math.random() * Math.PI * 2, far = 70 + Math.random() * (count > 60 ? 330 : 150);
+    bit.style.cssText = `position:absolute;width:${size}px;height:${size * (i % 3 ? 0.55 : 1)}px;border-radius:${i % 3 ? 2 : 50}${i % 3 ? 'px' : '%'};background:${confetti[i % confetti.length]}`;
+    box.append(bit);
+    const x = Math.cos(angle) * far, y = Math.sin(angle) * far - 60;
+    return bit.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: `translate(${x}px,${y}px) rotate(${angle * 200}deg)`, opacity: 1, offset: 0.55 }, { transform: `translate(${x * 1.15}px,${y + 190}px) rotate(${angle * 420}deg)`, opacity: 0 }], { duration: 1100 + Math.random() * 700, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' }).finished;
+  });
+  void Promise.allSettled(flights).then(() => box.remove());
+}
 
 export function initEnroll(root: HTMLElement) {
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
@@ -59,13 +78,20 @@ export function initEnroll(root: HTMLElement) {
       const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), edit = document.createElement('dd'), b = document.createElement('button');
       dt.textContent = t; dd.textContent = d; b.type = 'button'; b.textContent = 'Edit'; b.setAttribute('aria-label', `Edit ${t.toLowerCase()}`);
       b.addEventListener('click', () => go(steps.findIndex((s) => s.dataset.step === id)));
-      edit.append(b); div.append(dt, dd, edit);
+      edit.append(b);
+      div.append(form.querySelector<HTMLTemplateElement>(`template[data-icon="${id}"]`)!.content.cloneNode(true), dt, dd, edit);
       return div;
     }));
   };
 
+  const cheer = (text: string) => {
+    const el = root.querySelector<HTMLElement>('[data-cheer]')!;
+    el.textContent = text; el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
+  };
   const render = (i: number, focus = true) => {
+    const fresh = i > reached;
     at = i; reached = Math.max(reached, i);
+    cheer(cheers[i].replace('{name}', val('firstName') ? `, ${val('firstName')}` : ''));
     steps.forEach((s, k) => { s.hidden = k !== i; });
     nav.forEach((n, k) => { n.classList.toggle('done', k < i); if (k === i) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current'); });
     root.querySelector('[data-count]')!.textContent = `Step ${i + 1} of ${steps.length}`;
@@ -73,6 +99,7 @@ export function initEnroll(root: HTMLElement) {
     say('');
     if (steps[i].dataset.step === 'review') summary();
     if (focus) { scrollTo({ top: 0 }); steps[i].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true }); }
+    if (fresh) burst(steps[i].querySelector('.big')!, 36);
   };
   const go = (i: number) => { history.pushState({ enroll: i }, ''); render(i); };
 
@@ -128,8 +155,10 @@ export function initEnroll(root: HTMLElement) {
       steps[at].hidden = true; done.hidden = false; say('');
       nav.forEach((n) => { n.classList.add('done'); n.removeAttribute('aria-current'); });
       root.querySelector('[data-count]')!.textContent = 'All done';
+      cheer('You Did It!');
       try { sessionStorage.removeItem(KEY); } catch { /* fine */ }
       scrollTo({ top: 0 }); done.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
+      burst(done.querySelector('.big')!, 140);
     } catch {
       say('Your enrollment was not sent. Check your connection and try again. Your answers are still here.', true);
     } finally { send.disabled = false; }

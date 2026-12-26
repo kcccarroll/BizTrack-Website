@@ -36,7 +36,6 @@ export const tabs: Tab[] = [
       { label: 'Applications', href: '/features/funding-applications/', icon: 'form', color: 'teal' },
     ],
   },
-  { label: 'Rent Report', href: '/rent-report/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: "FAQ's", href: '/faqs/' },
 ];
