@@ -45,7 +45,7 @@ const services = [
       <p class="cnt" data-count>Step 1 of {steps.length}</p>
     </aside>
 
-    <form novalidate class="card" data-form>
+    <form method="post" novalidate class="card" data-form>
       <noscript><p>Enrollment needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
       {steps.map((s, i) => (
         <section data-step={s.id} hidden={i !== 0} aria-labelledby={`h-${s.id}`}>

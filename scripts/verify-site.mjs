@@ -39,6 +39,8 @@ for (const [file, src] of html) {
     else if (hash && !html.get(target)?.includes(`id="${hash}"`)) bad(`missing anchor ${href}`);
   }
 }
+// On Azure "always" also adds a slash to scripts, fonts and images, which breaks every form.
+if (JSON.parse(readFileSync(join(root, 'staticwebapp.config.json'), 'utf8')).trailingSlash === 'always') problems.push('staticwebapp.config.json: trailingSlash must not be "always"');
 console.log(`${files.length} pages checked, ${problems.length} problem(s).`);
 problems.forEach((p) => console.log(' -', p));
 process.exit(problems.length ? 1 : 0);

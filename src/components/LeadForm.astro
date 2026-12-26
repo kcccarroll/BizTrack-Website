@@ -7,7 +7,7 @@ const { kind, submit } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
 const id = (n: string) => `${kind}-${n}`;
 ---
-<form novalidate data-lead-form data-kind={kind} data-endpoint={endpoint}>
+<form method="post" novalidate data-lead-form data-kind={kind} data-endpoint={endpoint}>
   <noscript><p class="nojs">This form needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
   <div class="two">
     <div class="fld"><label for={id('firstName')}>First name</label><input id={id('firstName')} name="firstName" autocomplete="given-name" required maxlength="80" /></div>

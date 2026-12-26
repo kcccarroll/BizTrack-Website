@@ -22,7 +22,7 @@ const earned: [TileColor, string, string, string][] = [
     <div class="card">
       <h1>Welcome <span class="hue">Back</span></h1>
       {site.appUrl ? (<><p class="sub">Continue to your {site.name} account.</p><a class="btn fill wide" href={site.appUrl}>Log In<Icon name="arrow" size={20} /></a></>) : (<>
-        <form data-login novalidate>
+        <form method="post" data-login novalidate>
           <div class="fld"><label for="l-email">Email</label><div class="in"><Tile name="mail" color="blue" size={32} /><input id="l-email" type="email" autocomplete="username" placeholder="you@company.com" /></div></div>
           <div class="fld"><label for="l-pass">Password</label>
             <div class="in"><Tile name="key" color="orange" size={32} /><input id="l-pass" type="password" autocomplete="current-password" /><button type="button" class="lk eye" aria-pressed="false" aria-label="Show password" data-eye>Show</button></div></div>
