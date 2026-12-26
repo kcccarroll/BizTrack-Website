@@ -1,0 +1,116 @@
+---
+/** Funding programs shown the way a partner sees them: who they fit and what a deal could pay. */
+import Base from '~/layouts/Base.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
+import Icon from '~/components/Icon.astro';
+import { fits, programs } from '~/data/programs';
+import { u } from '~/config/site';
+const apply = u('/get-started/?service=business-funding');
+const rate = 3, first = programs[0];
+const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const paid: [TileName, TileColor, string, string][] = [
+  ['form', 'orange', 'Submit the Deal', 'Send your client’s application by link, email or form.'],
+  ['eye', 'blue', 'Watch It Move', 'Follow every step, from review to approval, in your portal.'],
+  ['check', 'purple', 'Your Client Gets Funded', 'The deal closes and the money lands in their account.'],
+  ['coins', 'green', 'You Get Paid', 'Commissions go out every week on the deals that funded.'],
+];
+---
+<Base title="Commissions" description="See the funding programs you can offer, who each one fits, and how a funded deal turns into a commission." crumbs={[{ label: 'Commissions', href: '/commissions/' }]} footer={false}>
+  <section class="hero wash"><div class="wrap">
+    <div class="say"><h1>Six Programs. <span class="hue">Six Ways to Earn.</span></h1>
+      <p class="lede">Different clients need different funding. Match them to the right program, and when the deal funds, you earn a commission.</p>
+      <div class="btns"><a class="btn" href="#programs">See the Programs</a><a class="btn quiet" href={apply}>Become a Partner</a></div></div>
+    <form class="calc" id="calc" data-calc>
+      <span class="fl a"><Tile name="coins" color="green" size={78} tilt={8} /></span>
+      <h2>What Could a Deal Pay?</h2>
+      <fieldset><legend class="sr">Program</legend><div class="kinds">{programs.map((p, i) => <label><input type="radio" name="program" value={p.id} checked={i === 0} data-min={p.min} data-max={p.max} data-start={p.start} /><Tile name={p.icon} color={p.color} size={42} tilt={i % 2 ? 4 : -4} /><span>{p.name.replace('Syndicated Line of Credit', 'SLOC').replace('Merchant Cash Advance', 'MCA').replace('Business ', '')}</span></label>)}</div></fieldset>
+      <div class="sl"><label for="c-amt">Deal size</label><output for="c-amt" data-amt>{usd(first.start)}</output><input id="c-amt" type="range" min={first.min} max={first.max} step="5000" value={first.start} /></div>
+      <div class="sl"><label for="c-rate">Commission rate <i>(example)</i></label><output for="c-rate" data-rate>{rate}%</output><input id="c-rate" type="range" min="1" max="10" step="0.5" value={rate} /></div>
+      <div class="win"><span>Your commission</span><strong data-pay>{usd(first.start * rate / 100)}</strong></div>
+      <p class="nt">Example only. Your rate depends on the program, the lender and your partner agreement.</p>
+      <p class="sr" role="status" data-say></p>
+    </form>
+  </div></section>
+
+  <section class="section" id="programs"><div class="wrap">
+    <div class="head"><h2>Which Program <span class="hue">Fits Your Client?</span></h2><p class="lede">Tap what you know about them and the best matches light up.</p></div>
+    <div class="fits" role="group" aria-label="Describe your client">{fits.map(([id, n, ic, co], i) => <button type="button" aria-pressed="false" data-fit={id}><Tile name={ic} color={co} size={40} tilt={i % 2 ? 4 : -4} />{n}</button>)}</div>
+    <p class="sr" role="status" data-found></p>
+    <ul class="grid">{programs.map((p, i) => (
+      <li class={`${p.color} ${p.top ? 'best' : ''}`} data-fits={p.fits.join(' ')} data-name={p.name}>
+        {p.top && <span class="ribbon">Top Program</span>}
+        <div class="hd"><Tile name={p.icon} color={p.color} size={80} tilt={i % 2 ? 5 : -5} /><div><h3>{p.name}</h3><p>{p.what}</p></div></div>
+        <dl>{p.stats.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <ul class="ck">{p.needs.map((n) => <li>{n}</li>)}</ul>
+        <a class="earn" href="#calc" data-pick={p.id}>See What It Could Pay<span class="sr">: {p.name}</span><Icon name="arrow" size={20} /></a>
+      </li>))}</ul>
+  </div></section>
+
+  <section class="section wash"><div class="wrap"><div class="head"><h2>From Application to <span class="hue">Your Payday</span></h2></div>
+    <ol class="pay">{paid.map(([n, c, t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><Tile name={n} color={c} size={86} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <p class="join"><a class="btn" href={apply}>Become a Partner<Icon name="arrow" size={20} /></a></p>
+    <p class="fine">Funding is offered through Bolt Funding, our sister company under the same ownership. Program guidelines are as of December 2026 and can change. Every application is subject to approval, and commissions are paid only on deals that fund.</p></div></section>
+</Base>
+<style>
+  .section + .section { padding-top: var(--section) !important; } .head { max-width: 54rem; }
+  .hero { padding-block: clamp(2.5rem,5vw,4.5rem) clamp(3rem,6vw,5rem); } .hero .wrap { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 3rem clamp(2rem,4.5vw,4.5rem); align-items: center; } h1 { font-size: clamp(2.4rem,4.6vw,3.8rem); } .say .lede { margin: 1.4rem 0 1.8rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; }
+  .calc { position: relative; padding: clamp(1.4rem,2.6vw,2.1rem); border-radius: 26px; background: #fff; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .6); scroll-margin-top: 6rem; } .calc h2 { font-size: 1.6rem; margin-bottom: 1.25rem; padding-right: 4rem; } .fl { position: absolute; top: -1.7rem; right: -.8rem; z-index: 1; }
+  fieldset { border: 0; margin: 0 0 1.35rem; padding: 0; } .kinds { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .5rem; } .kinds label { position: relative; display: grid; justify-items: center; align-content: start; gap: .5rem; padding: .7rem .2rem .55rem; border: 2px solid #dcddec; border-radius: 14px; text-align: center; font-size: .875rem; font-weight: 650; line-height: 1.2; cursor: pointer; transition: transform .15s, border-color .15s; } .kinds label:hover { transform: translateY(-3px); border-color: #a78bfa; }
+  .kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .kinds label:has(:checked) { border-color: transparent; background: linear-gradient(120deg,#e9f1ff,#f3eaff 55%,#ffeaf4) padding-box, var(--blue-pink) border-box; } .kinds label:has(:checked) :global(.tile) { animation: hop .45s cubic-bezier(.3,1.6,.5,1); } .kinds label:has(:focus-visible) { outline: 3px solid var(--credit); outline-offset: 2px; }
+  .sl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .35rem 1rem; margin-bottom: 1.1rem; } .sl label { font-weight: 650; } .sl i { font-style: normal; font-weight: 400; color: var(--ink-2); } .sl output { font: 760 1.35rem var(--display); }
+  input[type=range] { grid-column: 1 / -1; appearance: none; width: 100%; height: 14px; margin: .35rem 0; border-radius: 7px; background: linear-gradient(90deg, #1a5cff, #8a2bff 50%, #f0179f) 0 0 / var(--at, 31%) 100% no-repeat, #e4e4f1; cursor: pointer; } input[type=range]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 5px solid #8a2bff; box-shadow: 0 5px 12px -3px rgb(60 20 140 / .6); } input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 5px solid #8a2bff; }
+  .win { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 1rem; margin-top: 1.5rem; padding: 1.1rem 1.4rem; border-radius: 18px; background: linear-gradient(110deg, #0c7a40, #0a6b52); color: #fff; font-weight: 650; font-size: 1.0625rem; } .win strong { font: 800 clamp(2.2rem,4.4vw,3.1rem)/1.1 var(--display); letter-spacing: -.02em; } .win:global(.hop) strong { animation: hop .4s cubic-bezier(.3,1.6,.5,1); } .nt { margin-top: .8rem; font-size: .9375rem; color: var(--ink-2); text-align: center; }
+
+  .fits { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-bottom: 3rem; } .fits button { display: flex; align-items: center; gap: .8rem; min-height: 3.8rem; padding: .4rem 1.3rem .4rem .7rem; border: 2px solid #dcddec; border-radius: 99px; background: #fff; font-weight: 700; transition: transform .15s, border-color .15s; } .fits button:hover { transform: translateY(-3px); border-color: #a78bfa; } .fits [aria-pressed='true'] { border-color: transparent; background: linear-gradient(120deg,#e9f1ff,#f3eaff 55%,#ffeaf4) padding-box, var(--blue-pink) border-box; box-shadow: 0 14px 28px -16px rgb(106 43 224 / .9); }
+  .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.75rem; } .grid > li { --bg: #e3effe; --bg2: #f3eeff; --dot: rgb(31 107 255 / .13); --hi: #0b47c9; position: relative; display: flex; flex-direction: column; padding: clamp(1.3rem,2.4vw,2rem); border-radius: 26px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, linear-gradient(140deg, var(--bg), var(--bg2)); box-shadow: 0 30px 56px -38px rgb(60 40 140 / .7); transition: transform .25s, opacity .25s, box-shadow .25s; }
+  .grid > .purple { --bg: #ece3ff; --bg2: #fbeaff; --dot: rgb(106 43 224 / .13); --hi: #4d1bab; } .grid > .orange { --bg: #ffeacb; --bg2: #ffe3e0; --dot: rgb(238 122 18 / .17); --hi: #8a4200; } .grid > .green { --bg: #d9f6e5; --bg2: #e2f6fb; --dot: rgb(18 143 78 / .16); --hi: #0a5c33; } .grid > .pink { --bg: #ffe0ee; --bg2: #ffeae0; --dot: rgb(214 23 127 / .13); --hi: #a00b58; } .grid > .teal { --bg: #d5f5f6; --bg2: #e4ecff; --dot: rgb(10 147 166 / .16); --hi: #065a68; }
+  .ribbon { position: absolute; top: -14px; right: 1.5rem; padding: .35rem 1.1rem; border-radius: 99px; background: var(--rainbow-button); color: #fff; font: 720 .9375rem var(--display); box-shadow: 0 8px 18px -8px rgb(138 43 255 / .8); } .best { outline: 4px solid #1f6bff; outline-offset: -4px; }
+  .hd { display: flex; align-items: center; gap: 1.3rem; } h3 { font-size: 1.5rem; font-weight: 770; } .hd p { margin-top: .35rem; color: var(--ink-2); line-height: 1.45; }
+  dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin: 1.4rem 0; } dl div { padding: .75rem 1rem; border-radius: 14px; background: #fff; } dt { font-size: .9375rem; color: var(--ink-2); } dd { margin: .1rem 0 0; font: 780 1.375rem/1.2 var(--display); color: var(--hi); letter-spacing: -.01em; }
+  .ck { display: grid; gap: .6rem; margin-bottom: 1.5rem; } .ck li { position: relative; padding-left: 2.05rem; font-weight: 600; line-height: 1.45; } .ck li::before { content: ''; position: absolute; left: 0; top: .05rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #0f9d4f; } .ck li::after { content: ''; position: absolute; left: .52rem; top: .32rem; width: .32rem; height: .62rem; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  .earn { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.3rem; margin-top: auto; border-radius: 14px; background: #fff; border: 2px solid var(--hi); color: var(--hi); font-weight: 700; text-decoration: none; transition: background .15s, color .15s; } .earn:hover { background: var(--hi); color: #fff; }
+  .grid:global(.sift) > li:not(:global(.hit)) { opacity: .38; transform: scale(.97); } .grid:global(.sift) > :global(.hit) { transform: translateY(-6px); box-shadow: 0 0 0 4px #0f9d4f, 0 40px 60px -34px rgb(15 157 79 / .9); }
+  .pay { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.25rem; padding-top: 2.5rem; } .pay li { position: relative; padding: 0 1.2rem 1.75rem; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 22px 44px -30px rgb(60 40 140 / .5); } .pay :global(.tile) { margin-top: -.5em; } .pay h3 { font-size: 1.25rem; margin: 1rem 0 .5rem; } .pay p { color: var(--ink-2); line-height: 1.5; } .num { position: absolute; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--action); color: #fff; font: 740 1rem var(--display); }
+  .join { text-align: center; margin-top: 2.5rem; } .join .btn { min-height: 3.6rem; padding-inline: 2rem; font-size: 1.125rem; } .fine { max-width: 50rem; margin: 1.75rem auto 0; text-align: center; font-size: .9375rem; color: var(--ink-2); }
+  @keyframes hop { 40% { transform: scale(1.14) rotate(-3deg); } }
+  @media (max-width: 64rem) { .pay { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 4rem; } } @media (max-width: 58rem) { .hero .wrap, .grid { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 38rem) { .kinds { grid-template-columns: repeat(3,minmax(0,1fr)); } .pay { grid-template-columns: minmax(0,1fr); } .fl { right: -.3rem; } .fl :global(.tile) { font-size: 60px !important; } .hd { gap: 1rem; align-items: flex-start; } .hd :global(.tile) { font-size: 60px !important; } h3 { font-size: 1.3rem; } dd { font-size: 1.15rem; } dl div { padding: .65rem .8rem; } .fits button { flex: 1 1 100%; } .say .btn, .join .btn { width: 100%; } }
+</style>
+<script>
+  const calc = document.querySelector<HTMLFormElement>('[data-calc]')!;
+  const amt = calc.querySelector<HTMLInputElement>('#c-amt')!, rate = calc.querySelector<HTMLInputElement>('#c-rate')!;
+  const pay = calc.querySelector<HTMLElement>('[data-pay]')!, win = pay.parentElement!, say = calc.querySelector<HTMLElement>('[data-say]')!;
+  const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let shown = Number(amt.value) * Number(rate.value) / 100, frame = 0, wait = 0;
+  const fill = (r: HTMLInputElement) => r.style.setProperty('--at', `${((+r.value - +r.min) / (+r.max - +r.min)) * 100}%`);
+  const draw = () => {
+    const to = Number(amt.value) * Number(rate.value) / 100, from = shown, t0 = performance.now();
+    calc.querySelector('[data-amt]')!.textContent = usd(+amt.value); calc.querySelector('[data-rate]')!.textContent = `${rate.value}%`;
+    amt.setAttribute('aria-valuetext', usd(+amt.value)); rate.setAttribute('aria-valuetext', `${rate.value} percent`); fill(amt); fill(rate);
+    cancelAnimationFrame(frame);
+    const tick = (t: number) => { const k = still.matches ? 1 : Math.min(1, Math.max(0, (t - t0) / 350)); shown = from + (to - from) * (1 - (1 - k) ** 3); pay.textContent = usd(shown); if (k < 1) frame = requestAnimationFrame(tick); };
+    tick(t0);
+    clearTimeout(wait); wait = window.setTimeout(() => { say.textContent = `Example commission: ${usd(to)}`; }, 700);
+  };
+  const choose = (r: HTMLInputElement) => {
+    r.checked = true; amt.min = r.dataset.min!; amt.max = r.dataset.max!; amt.value = r.dataset.start!; draw();
+    win.classList.remove('hop'); void win.offsetWidth; win.classList.add('hop');
+  };
+  calc.addEventListener('submit', (e) => e.preventDefault());
+  calc.addEventListener('input', (e) => { const f = e.target as HTMLInputElement; if (f.name === 'program') choose(f); else draw(); });
+  document.querySelectorAll<HTMLElement>('[data-pick]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); const r = calc.querySelector<HTMLInputElement>(`[value="${a.dataset.pick}"]`)!;
+    choose(r); calc.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'center' }); r.focus({ preventScroll: true });
+  }));
+  draw();
+
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-fit]')], grid = document.querySelector<HTMLElement>('.grid')!, cards = [...grid.querySelectorAll<HTMLElement>('[data-fits]')];
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b && on)));
+    grid.classList.toggle('sift', on);
+    const hits = cards.filter((c) => { const hit = on && c.dataset.fits!.split(' ').includes(b.dataset.fit!); c.classList.toggle('hit', hit); return hit; });
+    document.querySelector('[data-found]')!.textContent = on ? `Best matches: ${hits.map((c) => c.dataset.name).join(', ')}` : 'Showing all programs';
+  }));
+</script>
