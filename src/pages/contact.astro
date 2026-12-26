@@ -18,7 +18,7 @@ import { site, u } from '~/config/site';
           {site.address && <li><div><Tile name="pin" color="coral" size={54} tilt={5} /><span><b>Write Us</b>{site.address.map((l) => <span class="adr">{l}</span>)}</span></div></li>}
           <li><a href={u('/faqs/')}><Tile name="ask" color="purple" size={54} tilt={-5} /><span><b>Quick Answers</b>Read the FAQ's</span></a></li>
           <li><a href={u('/resources/migration/')}><Tile name="send" color="blue" size={54} tilt={5} /><span><b>Switching Software?</b>We can help you convert</span></a></li>
-          <li><a href="#contact-message" data-chat><Tile name="chat" color="gold" size={54} tilt={-5} /><span><b>Launch Live Chat</b>Message us in live-time</span></a></li>
+          <li><a href={u('/login/')}><Tile name="chat" color="gold" size={54} tilt={-5} /><span><b>Launch Live Chat</b>Message us in live-time</span></a></li>
         </ul>
       </div>
     </div>
@@ -34,7 +34,3 @@ import { site, u } from '~/config/site';
   @media (max-width: 26rem) { .talk li > * > :global(span:last-child) { padding-right: 0; } }
   @media (max-width: 58rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 38rem; margin-inline: auto; } .talk { order: 0; } }
 </style>
-<script>
-  // There is no live chat service yet, so this goes to the message box.
-  document.querySelector('[data-chat]')!.addEventListener('click', (e) => { e.preventDefault(); document.querySelector<HTMLElement>('#contact-message')!.focus(); });
-</script>
