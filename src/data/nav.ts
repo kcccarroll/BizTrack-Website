@@ -100,12 +100,14 @@ export const tabs: Tab[] = [
   },
   {
     label: 'Business Funding',
+    // Longest label first, as displayed.
     items: [
-      { label: 'Business Funding Overview', href: '/business-funding-crm/', icon: 'dollar', color: 'pink' },
-      { label: 'Funding Applications', href: '/features/funding-applications/', icon: 'form', color: 'teal' },
-      { label: 'Funding Deals', href: '/features/funding-deal-management/', icon: 'deal', color: 'orange' },
+      { label: 'Communication Manager', href: '/features/communications-center/', icon: 'chat', color: 'gold' },
+      { label: 'Funding Dashboard', href: '/business-funding-crm/', icon: 'chart', color: 'pink' },
+      { label: 'Deal Management', href: '/features/funding-deal-management/', icon: 'deal', color: 'orange' },
       { label: 'Referral Partners', href: '/features/affiliate-management/', icon: 'affiliate', color: 'purple' },
-      { label: 'Billing & Payments', href: '/features/billing-and-payments/', icon: 'billing', color: 'green' },
+      { label: 'Commissions', href: '/features/billing-and-payments/', icon: 'coins', color: 'green' },
+      { label: 'Applications', href: '/features/funding-applications/', icon: 'form', color: 'teal' },
     ],
   },
   { label: 'Rent Report', href: '/rent-report/' },
