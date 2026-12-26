@@ -9,7 +9,6 @@ import Tracks from '~/components/Tracks.astro';
 import MailSteps from '~/components/MailSteps.astro';
 import Tone from '~/components/Tone.astro';
 import CtaBand from '~/components/CtaBand.astro';
-import TwoSystems from '~/components/TwoSystems.astro';
 import Journey from '~/components/Journey.astro';
 import { screens } from '~/data/screens';
 import FaqList from '~/components/FaqList.astro';
@@ -55,21 +54,7 @@ import { site, u } from '~/config/site';
     <ProductTabs />
   </div></section>
 
-  <section class="section"><div class="wrap split">
-    <div class="split-copy">
-      <h2><Tone text="Two systems, two versions of every client" /></h2>
-      <p class="lede">Offering both services usually means paying for two platforms and keeping them in step by hand.</p>
-      <ul class="pains">
-        <li><strong>Duplicate records.</strong> Someone updates a phone number in one place and not the other.</li>
-        <li><strong>Broken conversations.</strong> Texts sit in one app, emails in another, and nobody has the whole story.</li>
-        <li><strong>Manual work.</strong> Staff copy documents, chase signatures and join reports together.</li>
-        <li><strong>Missed opportunities.</strong> A credit repair client who owns a business never hears that you offer funding.</li>
-      </ul>
-    </div>
-    <TwoSystems />
-  </div></section>
-
-  <section class="section alt"><div class="wrap">
+  <section class="section"><div class="wrap">
     <div class="head"><h2>Every stage, <span class="hue">from hello to done</span></h2><p class="lede">Each service follows its own path. Your team always knows which step comes next.</p></div>
     <Tracks />
   </div></section>
@@ -119,7 +104,6 @@ import { site, u } from '~/config/site';
   .say { container-type: inline-size; } .say h1 { font-size: min(10.3cqi, 4.25rem); } .say h1 .hue { display: block; }
   .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
-  .pains li { padding: .9rem 0; border-top: 1px solid var(--line-2); } .pains strong { font-weight: 640; }
   .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
   @media (max-width: 70rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 52rem; } }
   .one { max-width: none; } @media (min-width: 60rem) { .one h2 { white-space: nowrap; } }
