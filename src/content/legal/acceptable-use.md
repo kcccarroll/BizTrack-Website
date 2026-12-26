@@ -1,6 +1,4 @@
----
-draft: true
----
+**Effective Date:** December 26, 2026
 
 This Acceptable Use Policy (the “Policy”) explains what you may and may not do with the CredTech platform. It applies to every Subscriber and Authorized User. It adds to our Terms of Service, and words defined there have the same meaning here. If this Policy and the Terms of Service conflict, the Terms of Service control.
 
