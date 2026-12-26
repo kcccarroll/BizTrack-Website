@@ -17,7 +17,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
       <article class="plan">
         <h2>{p.name}</h2>
         <div class="price"><p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>{p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}</div>
-        <ul class="gets">{rows.map(([k, one, many, color]) => <li class={color}><span class="num">{k !== 'users' && <small>Up to</small>}{p[k].toLocaleString('en-US')}</span><span class="what">{p[k] === 1 ? one : many}</span></li>)}</ul>
+        <ul class="gets">{rows.map(([k, one, many, color]) => <li class={color}><span class="num">{(k === 'users' ? p.usersUpTo : p[k] > 1) && <small>Up to</small>}{p[k].toLocaleString('en-US')}</span><span class="what">{p[k] === 1 ? one : many}</span></li>)}</ul>
         <div class="halves">
           <div class="cr"><h3>Credit</h3><ul class="inc">{planFeatures.credit.map((x) => <li>{x}</li>)}</ul></div>
           <div class="fu"><h3>Funding</h3><ul class="inc">{planFeatures.funding.map((x) => <li>{x}</li>)}</ul></div>
