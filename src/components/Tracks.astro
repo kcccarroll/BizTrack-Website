@@ -1,16 +1,80 @@
 ---
-/** Both service journeys drawn as one pair of stage lines. */
-const lines = [
-  { n: 'Credit repair', k: 'c', s: ['Consultation', 'Agreement', 'Report review', 'Dispute rounds', 'Results review'] },
-  { n: 'Business funding', k: 'f', s: ['Application', 'Documents', 'Submissions', 'Offers', 'Funding and renewal'] },
+/**
+ * Two journeys side by side in time: each step's icon pops in as the line reaches it.
+ * It plays once when scrolled into view, with a replay button. Without JavaScript, or with
+ * reduced motion, everything is simply shown.
+ */
+import Tile, { type TileColor, type TileName } from './Tile.astro';
+type Step = [TileName, TileColor, string, string];
+const lanes: { id: string; name: string; line: string; icon: TileName; color: TileColor; steps: Step[] }[] = [
+  { id: 'cr', name: 'Credit Repair', line: 'From first call to results', icon: 'report', color: 'blue', steps: [
+    ['call', 'blue', 'Consultation', 'Meet your new client'],
+    ['sign', 'teal', 'Agreement', 'Signed online in minutes'],
+    ['eye', 'purple', 'Report Review', 'All three bureaus compared'],
+    ['mail', 'orange', 'Dispute Rounds', 'Letters out, replies tracked'],
+    ['trend', 'green', 'Results Review', 'Show them what changed'],
+  ] },
+  { id: 'bf', name: 'Business Funding', line: 'From application to funded', icon: 'dollar', color: 'pink', steps: [
+    ['form', 'pink', 'Application', 'Filled out online'],
+    ['report', 'coral', 'Documents', 'Uploaded from any phone'],
+    ['send', 'purple', 'Submissions', 'Out to several providers'],
+    ['wallet', 'gold', 'Offers', 'Compared side by side'],
+    ['dollar', 'green', 'Funding & Renewal', 'Closed, next one planned'],
+  ] },
 ];
 ---
-<div class="tr">{lines.map((l) => <div class={`ln ${l.k}`}><h3>{l.n}</h3><ol>{l.s.map((x, i) => <li><i aria-hidden="true">{i + 1}</i><span>{x}</span></li>)}</ol></div>)}</div>
+<div class="tracks" data-tracks>
+  {lanes.map((l) => (
+    <div class={`lane ${l.id}`}>
+      <div class="who"><Tile name={l.icon} color={l.color} size={60} tilt={-5} /><div><h3>{l.name}</h3><p>{l.line}</p></div></div>
+      <ol>{l.steps.map(([n, c, t, d], i) => (
+        <li style={`--i:${i}`}><span class="ic"><Tile name={n} color={c} size={84} tilt={i % 2 ? 5 : -5} /><span class="ok" aria-hidden="true"></span></span><span class="tx"><b>{t}</b>{d}</span></li>
+      ))}</ol>
+    </div>
+  ))}
+  <button type="button" class="again" data-again hidden>Play It Again</button>
+</div>
 <style>
-  .ln { display: grid; grid-template-columns: 11rem minmax(0,1fr); align-items: center; gap: 1rem 2rem; } .ln + .ln { margin-top: 2.5rem; }
-  .c h3 { color: var(--credit-deep); } .f h3 { color: var(--funding-deep); }
-  ol { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); text-align: center; position: relative; } ol::before { content: ''; position: absolute; left: 10%; right: 10%; top: 1.65rem; height: 6px; border-radius: 3px; background: var(--cool); } .f ol::before { background: var(--warm); }
-  li { position: relative; font-weight: 640; line-height: 1.3; } i { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; margin: 0 auto .7rem; border-radius: 50%; background: linear-gradient(#fff,#fff) padding-box, var(--cool) border-box; border: 5px solid transparent; font: 760 1.25rem var(--display); } .f i { background: linear-gradient(#fff,#fff) padding-box, var(--warm) border-box; }
-  @media (max-width: 54rem) { .ln { grid-template-columns: minmax(0,1fr); } }
-  @media (max-width: 40rem) { ol { grid-template-columns: minmax(0,1fr); text-align: left; gap: .9rem; } ol::before { left: 1.6rem; right: auto; top: 1rem; bottom: 1rem; width: 6px; height: auto; } li { display: flex; align-items: center; gap: 1rem; } i { margin: 0; flex: none; } }
+  .tracks { display: grid; gap: 1.75rem; }
+  .lane { --step: .42s; padding: clamp(1.5rem,2.6vw,2.25rem) clamp(1.1rem,2.6vw,2.5rem) clamp(1.75rem,3vw,2.5rem); border-radius: 28px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); box-shadow: 0 34px 64px -40px var(--glow); }
+  .cr { --bg: linear-gradient(100deg, #d3f4ff, #dce7ff 50%, #eadfff); --dot: rgb(31 107 255 / .13); --glow: #1f6bff; --road: linear-gradient(90deg, #00bdff, #2f7bff 45%, #8a4dff); --from: 0s; }
+  .bf { --bg: linear-gradient(100deg, #ffdcf3, #ffe0e6 50%, #ffeccb); --dot: rgb(255 47 116 / .13); --glow: #ff2f74; --road: linear-gradient(90deg, #f531c4, #ff4f6a 45%, #ff9d1f); --from: .5s; }
+  .who { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-bottom: 2rem; } h3 { font-size: clamp(1.6rem,2.6vw,2.1rem); } .who p { color: var(--ink-2); font-weight: 600; margin-top: .1rem; }
+  ol { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); text-align: center; }
+  li { position: relative; display: grid; justify-items: center; align-content: start; gap: 1rem; padding-inline: .4rem; }
+  /* The road: one gradient stretched over all five steps, drawn a piece at a time. */
+  li + li::before { content: ''; position: absolute; top: 38px; right: 50%; width: 100%; height: 10px; background: var(--road) calc((var(--i) - 1) * 33.33%) 0 / 400% 100%; transform-origin: left; }
+  .ic { position: relative; z-index: 1; transition: transform .2s; } li:hover .ic { transform: translateY(-7px) scale(1.07); }
+  .ok { position: absolute; top: -9px; right: -11px; width: 29px; height: 29px; border: 3px solid #fff; border-radius: 50%; background: #0f9d4f; box-shadow: 0 4px 10px -3px rgb(0 0 0 / .4); } .ok::after { content: ''; position: absolute; left: 7.5px; top: 3.5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  li:last-child .ic::before { content: ''; position: absolute; inset: -4px; border-radius: 28px; opacity: 0; box-shadow: 0 0 0 5px var(--glow); }
+  .tx { line-height: 1.4; color: var(--ink-2); } b { display: block; font: 740 1.1875rem/1.3 var(--display); color: var(--ink); }
+  .again { justify-self: center; min-height: 3rem; padding: .5rem 1.6rem; border: 2px solid transparent; border-radius: 99px; background: linear-gradient(#fff,#fff) padding-box, var(--blue-pink) border-box; color: var(--ink); font-weight: 650; transition: box-shadow .15s; } .again:hover { box-shadow: 0 10px 22px -10px rgb(138 43 255 / .7); }
+
+  .wait .ic { opacity: .25; transform: scale(.8); } .wait .ok { opacity: 0; } .wait li + li::before { transform: scaleX(0); }
+  .play li { --at: calc(var(--from) + var(--i) * var(--step)); }
+  .play .ic { animation: pop .55s cubic-bezier(.3,1.5,.5,1) var(--at) backwards; } .play .ok { animation: tick .35s cubic-bezier(.3,1.7,.5,1) calc(var(--at) + .3s) backwards; }
+  .play li + li::before { animation: road var(--step) linear calc(var(--at) - var(--step) + .08s) backwards; } .play li:last-child .ic::before { animation: ring .9s ease-out calc(var(--at) + .35s) 2; }
+  @keyframes pop { from { opacity: .25; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.18) translateY(-8px); } }
+  @keyframes tick { from { opacity: 0; transform: scale(0) rotate(-60deg); } }
+  @keyframes road { from { transform: scaleX(0); } }
+  @keyframes ring { from { opacity: .7; transform: scale(.95); } to { opacity: 0; transform: scale(1.45); } }
+
+  @media (max-width: 58rem) {
+    .who { justify-content: flex-start; } ol { grid-template-columns: minmax(0,1fr); gap: 1.5rem; text-align: left; } li { grid-template-columns: auto minmax(0,1fr); justify-items: start; align-items: center; gap: 1.25rem; padding: 0; } .ic :global(.tile) { font-size: 66px !important; }
+    li + li::before { top: auto; bottom: 50%; left: 28px; right: auto; width: 10px; height: calc(100% + 1.5rem); transform-origin: top; background: linear-gradient(var(--glow), var(--glow)); opacity: .75; }
+    .wait li + li::before { transform: scaleY(0); } @keyframes road { from { transform: scaleY(0); } }
+  }
 </style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tracks]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const again = root.querySelector<HTMLButtonElement>('[data-again]')!;
+    const play = () => { root.classList.remove('wait', 'play'); void root.offsetWidth; root.classList.add('play'); };
+    root.classList.add('wait');
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect(); play(); again.hidden = false;
+    }, { threshold: 0.3 }).observe(root);
+    again.addEventListener('click', play);
+  }
+</script>
