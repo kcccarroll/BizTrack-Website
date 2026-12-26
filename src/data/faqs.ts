@@ -20,9 +20,9 @@ export const faqs: Faq[] = [
   { topic: 'Compliance and security', q: 'Do you guarantee credit improvements or funding approvals?', a: 'No, and neither should any software provider. Bureaus, furnishers and funding providers make their own decisions.' },
 ];
 
-/** The three boxes on the FAQ's page. Funding is adapted from the Bolt FAQ, Rent Report from rentreport.com. */
+/** The two boxes on the FAQ's page. Funding is adapted from the Bolt FAQ. */
 type QA = Pick<Faq, 'q' | 'a'>;
-export const serviceFaqs: Record<'credit' | 'funding' | 'rent', QA[]> = {
+export const serviceFaqs: Record<'credit' | 'funding', QA[]> = {
   credit: [
     { q: 'Can I compare all three bureaus?', a: 'Yes. Credit reports are designed to show Equifax, Experian and TransUnion side by side, with the differences highlighted.' },
     { q: 'Who approves dispute letters?', a: 'A person on your team. The AI can prepare a draft from the report and the evidence, but nothing is mailed until a reviewer approves it.' },
@@ -34,11 +34,5 @@ export const serviceFaqs: Record<'credit' | 'funding' | 'rent', QA[]> = {
     { q: 'What types of funding are offered?', a: 'Through Bolt Funding, our sister company: startup funding, business HELOCs, term loans, lines of credit, SBA loans, revenue-based funding, invoice factoring and merchant cash advances.' },
     { q: 'How will I know what is happening with my deals?', a: 'Your Partner Portal shows the status and notes on every deal. You and your client also get emails and texts as the deal moves forward.' },
     { q: 'How do partners earn?', a: 'Partners earn a commission when an application becomes a funded deal. The amount varies with the program, the lender and other factors.' },
-  ],
-  rent: [
-    { q: 'How do I become a RentReport partner?', a: 'Apply through the Become a Partner button on our Rent Report page. RentReport is our sister company. Once you are a partner, you get a Partner Backoffice and your own enrollment link.' },
-    { q: 'How do I earn?', a: 'You earn on every qualifying enrollment that comes through your personal link.' },
-    { q: 'What do I have to do for each client?', a: 'Share your link. RentReport handles enrollment, rent verification and monthly reporting from there.' },
-    { q: 'What can I tell my clients?', a: 'Enrolling does not cause a hard inquiry, up to 24 months of eligible past rent can be reported, and in most cases their landlord does not need to participate. Results vary, so never promise a score increase.' },
   ],
 };

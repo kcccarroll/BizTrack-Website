@@ -4,11 +4,11 @@ import FaqList from '~/components/FaqList.astro';
 import Icon from '~/components/Icon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import { faqs, serviceFaqs, type Faq } from '~/data/faqs';
-import { site, u } from '~/config/site';
+import { site } from '~/config/site';
 import { plans, usd } from '~/data/pricing';
 const topics: [Faq['topic'], string, TileName, TileColor][] = [['Product', 'Product', 'bolt', 'purple'], ['Using both services', 'Both Services', 'team', 'blue'], ['Migration and integrations', 'Moving & Connecting', 'send', 'orange'], ['Pricing and access', 'Pricing & Access', 'dollar', 'green'], ['Compliance and security', 'Compliance & Security', 'shield', 'pink']];
 const all = [...faqs, ...Object.values(serviceFaqs).flat()];
-const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['credit', 'Credit', 'report', 'blue'], ['funding', 'Funding', 'dollar', 'pink'], ['rent', 'Rent Report', 'home', 'green']];
+const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['credit', 'Credit', 'report', 'blue'], ['funding', 'Funding', 'dollar', 'pink']];
 ---
 <Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: availability, AI, branding, integrations, moving your data and cost.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}
   schema={[{ '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
@@ -27,7 +27,7 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
       <p class="cnt" role="status" data-count></p>
     </div>
   </div>
-  <div class="wrap"><ul class="three">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{id === 'rent' ? <a href={u('/rent-report/')}>{name}</a> : name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
+  <div class="wrap"><ul class="pair">{boxes.map(([id, name, icon, color], i) => <li class={id}><Tile name={icon} color={color} size={82} tilt={i % 2 ? 5 : -5} /><h2>{name}</h2><FaqList items={serviceFaqs[id]} /></li>)}</ul></div></section>
 </Base>
 <style>
   .fq { min-height: calc(100dvh - var(--header) - 1px); padding-block: clamp(2.75rem, 6vw, 5.5rem); } .fq .split { align-items: start; } .split-copy { container-type: inline-size; align-self: center; } h1 { font-size: min(10.4cqi, 3.75rem); white-space: nowrap; text-align: center; margin-bottom: 1.75rem; }
@@ -37,16 +37,16 @@ const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['cred
   .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(120deg,#e9f1ff,#f3eaff 55%,#ffeaf4) padding-box, var(--blue-pink) border-box; box-shadow: 0 14px 28px -16px rgb(106 43 224 / .9); } .tl [aria-selected='true'] :global(.tile) { animation: hop .45s cubic-bezier(.3,1.6,.5,1); } @keyframes hop { 40% { transform: scale(1.16) rotate(-4deg); } }
   .qs { min-height: 21rem; padding-top: .4rem; } .qs[hidden] { display: none; } .nm { font-size: 1.375rem; text-align: left; margin: 1.1rem 0 .9rem; } .cnt { font-weight: 650; text-align: center; } .cnt:not(:empty) { margin-top: 1rem; }
   .card:global(.finding) .tl { opacity: .45; } .card:global(.finding) .qs { min-height: 0; }
-  .three { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4.5rem 1.5rem; margin-top: clamp(5.5rem, 8vw, 7rem); } .three > li { padding: 0 1.4rem 1.5rem; border-radius: 28px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); box-shadow: 0 30px 60px -36px rgb(60 40 140 / .5); }
-  .three > li > :global(.tile) { display: grid; margin: -.5em auto 0; } h2 { font-size: 1.75rem; text-align: center; margin: 1.1rem 0 1.25rem; } .three :global(details p) { padding-right: 0; }
-  .credit { --bg: #dfeaff; --dot: #c0d5fb; } .funding { --bg: #ffe0ec; --dot: #ffc2d8; } .rent { --bg: #dcf5e7; --dot: #b9e6cc; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4.5rem 1.5rem; margin-top: clamp(5.5rem, 8vw, 7rem); } .pair > li { padding: 0 1.4rem 1.5rem; border-radius: 28px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); box-shadow: 0 30px 60px -36px rgb(60 40 140 / .5); }
+  .pair > li > :global(.tile) { display: grid; margin: -.5em auto 0; } h2 { font-size: 1.75rem; text-align: center; margin: 1.1rem 0 1.25rem; } .pair :global(details p) { padding-right: 0; }
+  .credit { --bg: #dfeaff; --dot: #c0d5fb; } .funding { --bg: #ffe0ec; --dot: #ffc2d8; }
   .scene { position: relative; display: grid; gap: 1rem; margin-top: 2.25rem !important; padding: 2rem clamp(1.1rem,2.4vw,1.9rem) 1.9rem; border-radius: 28px; background: radial-gradient(rgb(255 255 255 / .28) 1.6px, transparent 1.8px) 0 0 / 20px 20px, var(--rainbow-button); box-shadow: 0 36px 70px -34px rgb(106 43 224 / .85); }
   .bb { width: fit-content; margin: 0; padding: .85rem 1.25rem; border-radius: 20px; font-weight: 650; font-size: 1.0625rem; line-height: 1.35; box-shadow: 0 14px 26px -16px rgb(20 0 60 / .7); } .me { justify-self: end; margin-right: 4.2rem; background: #ffe45c; color: var(--ink); border-bottom-right-radius: 4px; } .ai { background: #fff; color: var(--ink); border-bottom-left-radius: 4px; } .bot { display: flex; align-items: center; gap: 1.1rem; } .two { margin-right: 0; }
   .last { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; padding-left: 3rem; } .dots { display: flex; gap: .4rem; padding: 1.05rem 1.1rem; } .dots i { width: .65rem; height: .65rem; border-radius: 50%; background: #8a2bff; animation: dot 1.2s ease-in-out infinite; } .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
   .fl { position: absolute; z-index: 1; animation: float 4.5s ease-in-out infinite; } .f2 { top: -1.4rem; right: -1rem; animation-delay: -1.2s; }
   @keyframes float { 50% { transform: translateY(-11px); } } @keyframes dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
   @media (max-width: 40rem) { .tl { grid-template-columns: repeat(6, minmax(0,1fr)); } .tl button { grid-column: span 2; } .tl button:nth-child(n+4) { grid-column: span 3; } .qs { min-height: 0; } .scene { padding-inline: 1.1rem; } .bot { gap: .8rem; } .bot :global(.tile) { font-size: 74px !important; } .me { margin-right: 2.8rem; } .two { margin-right: 0; } .last { padding-left: 1.6rem; } .f2 { right: -.4rem; } .f3 { left: -.4rem; } .fl :global(.tile) { font-size: 48px !important; } .bb { font-size: 1rem; padding: .75rem 1rem; } }
-  @media (max-width: 64rem) { .three { grid-template-columns: minmax(0,1fr); max-width: 40rem; margin-inline: auto; } }
+  @media (max-width: 64rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 40rem; margin-inline: auto; } }
 </style>
 <script>
   // The title and picture are centred beside the question box, then held there so they do not move when a question opens.
