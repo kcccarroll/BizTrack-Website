@@ -2,16 +2,16 @@
  * Plans, in US dollars. Everything that shows a plan or price reads from here: the pricing page, the enrollment funnel and the FAQ.
  * yearly: null hides the monthly/yearly switch. Every feature is in every plan; only users, leads and clients differ.
  */
-export type Plan = { id: string; name: string; monthly: number; yearly: number | null; /** The one extra only this plan has. */ perk?: string; users: number; leads: number; clients: number };
+export type Plan = { id: string; name: string; monthly: number; yearly: number | null; /** The one extra only this plan has. */ perk?: string; /** Days free before the first charge. */ trialDays?: number; users: number; leads: number; clients: number };
 /** The same in every plan: left and right halves of each pricing card. */
 export const planFeatures = {
   credit: ['Custom Credit Analysis', 'Dispute Rounds & Letters', 'Auto Mail Service', 'Credit Client Portal'],
   funding: ['Funding Workspace', 'Digital Applications', 'Deal Pipeline', 'Offer Comparison'],
 };
 export const plans: Plan[] = [
-  { id: 'base', name: 'Base', monthly: 99, yearly: null, users: 1, leads: 500, clients: 100 },
-  { id: 'scale', name: 'Scale', monthly: 299, yearly: null, users: 3, leads: 1500, clients: 500 },
-  { id: 'pro', name: 'Pro', monthly: 499, yearly: null, users: 5, leads: 2500, clients: 1000 },
+  { id: 'base', name: 'Base', monthly: 99, yearly: null, users: 1, leads: 500, clients: 100, trialDays: 14 },
+  { id: 'scale', name: 'Scale', monthly: 299, yearly: null, users: 3, leads: 1500, clients: 500, trialDays: 14 },
+  { id: 'pro', name: 'Pro', monthly: 499, yearly: null, users: 5, leads: 2500, clients: 1000, trialDays: 14 },
   { id: 'white-label', name: 'WhiteLabel', monthly: 999, yearly: null, perk: 'Add Your Own Logo', users: 10, leads: 5000, clients: Infinity },
 ];
 /** A plan limit as words: 1,500 or Unlimited. */

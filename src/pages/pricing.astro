@@ -23,7 +23,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
           <div class="fu"><h3>Funding</h3><ul class="inc">{planFeatures.funding.map((x) => <li>{x}</li>)}</ul></div>
         </div>
         {p.perk && <p class="perk"><Tile name="brand" color="orange" size={38} tilt={-5} />{p.perk}</p>}
-        <div class="ft"><a class="btn outline" href={go(p.id)}><span>Choose This Plan<span class="sr">: {p.name}</span></span><Icon name="arrow" size={20} /></a></div>
+        <div class="ft"><a class="btn outline" href={go(p.id)}><span>{p.trialDays ? `Start ${p.trialDays} Day Free Trial` : 'Choose This Plan'}<span class="sr">: {p.name}</span></span><Icon name="arrow" size={20} /></a></div>
       </article>))}
     </div>
   </div></section>
@@ -42,7 +42,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   /* Green circle with a white x, by request, in place of a check mark. */
   .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4em; height: 1.4em; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, #0f9d4f; }
   .perk { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1rem; padding: .4rem 1rem; border-radius: 16px; background: linear-gradient(110deg, #ffe9bf, #ffdfd6 55%, #ffdcec); font: 760 clamp(1.125rem, 4.4cqi, 1.375rem)/1.2 var(--display); color: var(--ink); }
-  .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { min-height: 3.1rem; padding-inline: 1.6rem; } .ft .btn :global(svg) { color: #c0108a; }
+  .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { min-height: 3.1rem; max-width: 100%; padding-inline: clamp(.75rem, 5cqi, 1.6rem); white-space: nowrap; } .ft .btn :global(svg) { color: #c0108a; }
   @media (max-width: 120rem) { .plan { padding-inline: 1rem; } }
   @media (max-width: 84rem) { .plans { grid-template-columns: repeat(2, minmax(0,1fr)); } } @media (max-width: 52rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
   @container (max-width: 22.5rem) { .num { font-size: clamp(1.15rem, 7.6cqi, 1.375rem); gap: .2rem; } .word { font-size: clamp(.94rem, 5.4cqi, 1.05rem); line-height: calc(clamp(1.15rem, 7.6cqi, 1.375rem) * 1.1); } .gets { gap: .45rem; grid-template-columns: .75fr 1.2fr 1.05fr; } .halves { grid-template-columns: minmax(0,1fr); } .inc { font-size: 1rem; } .halves h3 { font-size: 1.375rem; } .cr { padding: 0 0 1.4rem !important; } .fu { padding: 1.4rem 0 0 !important; border: 0; border-top: 2px solid #d5d7ea; } }
