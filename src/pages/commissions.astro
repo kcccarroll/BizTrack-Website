@@ -32,7 +32,7 @@ const paid: [TileName, TileColor, string, string][] = [
   </div></section>
 
   <section class="section" id="programs"><div class="wrap">
-    <div class="head"><h2>Which Program <span class="hue">Fits Your Client?</span></h2><p class="lede">Tap what you know about them and the best matches light up.</p></div>
+    <div class="head"><h2>Which Program <span class="hue">Fits Your Client?</span></h2></div>
     <div class="fits" role="group" aria-label="Describe your client">{fits.map(([id, n, ic, co], i) => <button type="button" aria-pressed="false" data-fit={id}><Tile name={ic} color={co} size={40} tilt={i % 2 ? 4 : -4} />{n}</button>)}</div>
     <p class="sr" role="status" data-found></p>
     <ul class="grid">{programs.map((p, i) => (
