@@ -46,8 +46,7 @@ const paid: [TileName, TileColor, string, string][] = [
   </div></section>
 
   <section class="section wash"><div class="wrap"><div class="head"><h2>From Application to <span class="hue">Your Payday</span></h2></div>
-    <ol class="pay">{paid.map(([n, c, t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><Tile name={n} color={c} size={86} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ol>
-    <p class="join"><a class="btn" href={apply}>Become a Partner<Icon name="arrow" size={20} /></a></p></div></section>
+    <ol class="pay">{paid.map(([n, c, t, d], i) => <li><span class="num" aria-hidden="true">{i + 1}</span><Tile name={n} color={c} size={86} tilt={i % 2 ? 5 : -5} /><h3>{t}</h3><p>{d}</p></li>)}</ol></div></section>
 </Base>
 <style>
   .section + .section { padding-top: var(--section) !important; } .head { max-width: 54rem; }
@@ -69,10 +68,9 @@ const paid: [TileName, TileColor, string, string][] = [
   .earn { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.3rem; margin-top: auto; border-radius: 14px; background: #fff; border: 2px solid var(--hi); color: var(--hi); font-weight: 700; text-decoration: none; transition: background .15s, color .15s; } .earn:hover { background: var(--hi); color: #fff; }
   .grid:global(.sift) > li:not(:global(.hit)) { opacity: .38; transform: scale(.97); } .grid:global(.sift) > :global(.hit) { transform: translateY(-6px); box-shadow: 0 0 0 4px #0f9d4f, 0 40px 60px -34px rgb(15 157 79 / .9); }
   .pay { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.25rem; padding-top: 2.5rem; } .pay li { position: relative; padding: 0 1.2rem 1.75rem; border-radius: 22px; background: #fff; text-align: center; box-shadow: 0 22px 44px -30px rgb(60 40 140 / .5); } .pay :global(.tile) { margin-top: -.5em; } .pay h3 { font-size: 1.25rem; margin: 1rem 0 .5rem; } .pay p { color: var(--ink-2); line-height: 1.5; } .num { position: absolute; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--action); color: #fff; font: 740 1rem var(--display); }
-  .join { text-align: center; margin-top: 2.5rem; } .join .btn { min-height: 3.6rem; padding-inline: 2rem; font-size: 1.125rem; }
   @keyframes hop { 40% { transform: scale(1.14) rotate(-3deg); } }
   @media (max-width: 64rem) { .pay { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 4rem; } } @media (max-width: 58rem) { .hero .wrap, .grid { grid-template-columns: minmax(0,1fr); } }
-  @media (max-width: 38rem) { .kinds { grid-template-columns: repeat(3,minmax(0,1fr)); } .pay { grid-template-columns: minmax(0,1fr); } .fl { right: -.3rem; } .fl :global(.tile) { font-size: 60px !important; } .hd { gap: 1rem; align-items: flex-start; } .hd :global(.tile) { font-size: 60px !important; } h3 { font-size: 1.3rem; } dd { font-size: 1.15rem; } dl div { padding: .65rem .8rem; } .fits button { flex: 1 1 100%; } .say .btn, .join .btn { width: 100%; } }
+  @media (max-width: 38rem) { .kinds { grid-template-columns: repeat(3,minmax(0,1fr)); } .pay { grid-template-columns: minmax(0,1fr); } .fl { right: -.3rem; } .fl :global(.tile) { font-size: 60px !important; } .hd { gap: 1rem; align-items: flex-start; } .hd :global(.tile) { font-size: 60px !important; } h3 { font-size: 1.3rem; } dd { font-size: 1.15rem; } dl div { padding: .65rem .8rem; } .fits button { flex: 1 1 100%; } .say .btn { width: 100%; } }
 </style>
 <script>
   const calc = document.querySelector<HTMLFormElement>('[data-calc]')!;
