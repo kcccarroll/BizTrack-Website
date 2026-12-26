@@ -12,7 +12,7 @@ import { site, u } from '~/config/site';
         <h1>Contact <span class="hue">Us</span></h1><p class="sub">Send us a message</p>
         <LeadForm kind="contact" submit="Send Message" />
       </div>
-      <div class="side">
+      <div class="talk">
         <h2>Let’s Talk About Your Business</h2>
         <ul>
           {site.phone && <li><a href={`tel:+1${site.phone.replace(/\D/g, '')}`}><Tile name="call" color="green" size={54} tilt={-5} /><span><b>Call Us</b>{site.phone}</span></a></li>}
@@ -29,9 +29,9 @@ import { site, u } from '~/config/site';
 <style>
   .ct { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   .box { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); max-width: 72rem; margin-inline: auto; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); }
-  .side { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,3.5vw,3rem); background: var(--rainbow-button); color: #fff; } .side h2 { text-align: center; font-size: clamp(1.75rem,3vw,2.35rem); }
-  .side ul { display: grid; gap: .85rem; } .side li > * { display: flex; align-items: center; gap: 1.1rem; padding: .85rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); line-height: 1.4; text-decoration: none; transition: transform .15s; } .side a:hover { transform: translateY(-2px); } .side a:hover b { color: var(--credit-deep); } .side b { display: block; color: var(--ink); font: 720 1.125rem/1.35 var(--display); } .adr { display: block; } .side :focus-visible { outline-color: #fff; }
+  .talk { order: -1; display: flex; flex-direction: column; justify-content: center; gap: 2rem; padding: clamp(1.75rem,3.5vw,3rem); background: var(--rainbow-button); color: #fff; } .talk h2 { text-align: center; font-size: clamp(1.75rem,3vw,2.35rem); }
+  .talk ul { display: grid; gap: .85rem; } .talk li > * { display: flex; align-items: center; gap: 1.1rem; padding: 1.05rem 1.1rem; border-radius: 18px; background: #fff; color: var(--ink-2); line-height: 1.4; text-decoration: none; transition: transform .15s; } .talk a:hover { transform: translateY(-2px); } .talk a:hover b { color: var(--credit-deep); } .talk b { display: block; color: var(--ink); font: 720 1.125rem/1.35 var(--display); } .adr { display: block; } .talk :focus-visible { outline-color: #fff; }
   .card { padding: clamp(1.75rem,4vw,3.25rem); } .top { display: grid; justify-items: center; margin-bottom: 1.1rem; } h1 { text-align: center; font-size: clamp(2rem,3.4vw,2.6rem); } .sub { text-align: center; color: var(--ink-2); margin: .5rem 0 1.75rem; }
   .own { max-width: 46rem; margin: 2.25rem auto 0; text-align: center; color: var(--ink-2); } .own strong { display: block; color: var(--ink); }
-  @media (max-width: 58rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 38rem; } .side { order: 0; } }
+  @media (max-width: 58rem) { .box { grid-template-columns: minmax(0,1fr); max-width: 38rem; } .talk { order: 0; } }
 </style>
