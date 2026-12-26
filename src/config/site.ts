@@ -23,6 +23,9 @@ export const site = {
   address: ['2835 Zelda Road Ste 2', 'Montgomery, AL 36106'] as string[] | null,
   social: [] as { label: string; href: string }[],
 
+  /** Embed address of the walkthrough video on /tour/, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID. Null shows a placeholder. */
+  tourVideo: null as string | null,
+
   /** Address of the future authenticated app, e.g. https://app.example.com. */
   appUrl: null as string | null,
 };

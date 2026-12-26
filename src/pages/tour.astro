@@ -1,21 +1,20 @@
 ---
 import Base from '~/layouts/Base.astro';
-import PageHero from '~/components/PageHero.astro';
-import PlannedNote from '~/components/PlannedNote.astro';
-import CtaButtons from '~/components/CtaButtons.astro';
-import CtaBand from '~/components/CtaBand.astro';
-import JumpTabs from '~/components/JumpTabs.astro';
-import Mock from '~/components/Mock.astro';
-import Go from '~/components/Go.astro';
-import Tone from '~/components/Tone.astro';
-import { screens } from '~/data/screens';
-const id = (t: string) => 'tour-' + t.toLowerCase().replace(/\W+/g, '-');
+import Tile from '~/components/Tile.astro';
+import { site } from '~/config/site';
 ---
-<Base title="Take the Tour" description={`Walk through ${screens.length} planned screens for credit repair and business funding, from the first lead to the monthly report.`} crumbs={[{ label: 'Tour', href: '/tour/' }]}>
-  <PageHero title={`Take the tour: ${screens.length} screens, one platform`} intro="Follow the work from the first lead to the monthly report. Jump to any screen, or walk through them in order."><CtaButtons /><PlannedNote /></PageHero>
-  <JumpTabs label="Tour stops" items={screens.map((s) => ({ id: id(s.t), name: s.t }))} />
-  {screens.map((s, i) => <section class:list={['st', { alt: i % 2 }]} id={id(s.t)}><div class:list={['wrap split', { flip: i % 2 }]}>
-    <div class="split-copy"><p class="k">{s.t}</p><h2><Tone text={s.h} /></h2><p class="lede">{s.p}</p><ul class="ticks">{s.l.map((x) => <li>{x}</li>)}</ul><Go href={s.href}><span class="sr">{s.t}: </span>Learn more</Go></div><Mock name={s.m} /></div></section>)}
-  <CtaBand title="That is the tour." accent="Ready to start?" text="Join the early access list and tell us which parts matter most to you." />
+<Base title="Take the Tour" description={`A video walkthrough of ${site.name}, the CRM for credit repair and business funding.`} crumbs={[{ label: 'Tour', href: '/tour/' }]} footer={false}>
+  <section class="tv wash"><div class="wrap"><h1 class="sr">{site.name} walkthrough video</h1>
+    <div class="box">
+      {site.tourVideo ? <iframe src={site.tourVideo} title={`${site.name} walkthrough video`} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        : <div class="ph"><Tile name="play" color="purple" size={130} tilt={-4} /><p>Walkthrough Video Coming Soon</p></div>}
+    </div>
+  </div></section>
 </Base>
-<style>.st { padding-block: clamp(3rem,6vw,5.5rem); scroll-margin-top: 10rem; } .k { font-weight: 700; color: var(--credit-deep); } @media (max-width: 66rem) { .st { scroll-margin-top: 7.5rem; } }</style>
+<style>
+  .tv { min-height: calc(100dvh - var(--header) - 1px); display: grid; align-items: center; padding-block: clamp(1.5rem, 4vw, 3rem); } .tv .wrap { max-width: calc(76rem + 2 * var(--gutter)); }
+  /* 16:9, as large as the window allows without scrolling. */
+  .box { aspect-ratio: 16 / 9; width: min(100%, calc((100dvh - var(--header) - 6rem) * 16 / 9)); min-width: min(100%, 30rem); margin-inline: auto; padding: 6px; border-radius: 20px; background: var(--rainbow); box-shadow: 0 44px 90px -36px rgb(60 40 140 / .6); }
+  iframe, .ph { display: grid; width: 100%; height: 100%; border: 0; border-radius: 15px; background: #fff; } .ph { place-content: center; justify-items: center; gap: clamp(1rem, 3vw, 2rem); padding: 1rem; text-align: center; } .ph p { font: 760 clamp(1.25rem, 3vw, 2rem)/1.2 var(--display); }
+  @media (max-width: 40rem) { .ph :global(.tile) { font-size: 74px !important; } }
+</style>
