@@ -1,6 +1,12 @@
 ---
-/** CredTech logo: rainbow C and wordmark, cut from the supplied artwork. public/logo-round.png is the full circular version. */
+/** CredTech logo with the line under it. public/logo-round.png is the full circular version. `size` is the logo height in rem. */
 import { site, u } from '~/config/site';
+interface Props { size?: number; lazy?: boolean }
+const { size = 2.125, lazy = false } = Astro.props;
 ---
-<img class="logo" src={u('/logo.png')} width="162" height="38" alt={site.name} />
-<style>.logo { height: 2.375rem; width: auto; }</style>
+<span class="logo" style={`font-size:${size}rem`}><img src={u('/logo.png')} width="162" height="38" alt={site.name} loading={lazy ? 'lazy' : undefined} /><span class="line">{site.logoLine}</span></span>
+<style>
+  .logo { display: inline-block; text-align: center; line-height: 1; } img { height: 1em; width: auto; margin-inline: auto; }
+  .line { display: block; margin-top: .3em; font: 700 .43em/1 var(--display); letter-spacing: .045em; white-space: nowrap; background: var(--blue-pink); background-clip: text; -webkit-background-clip: text; color: transparent; }
+  @media (forced-colors: active) { .line { background: none; color: CanvasText; } }
+</style>
