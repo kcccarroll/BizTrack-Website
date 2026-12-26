@@ -83,12 +83,19 @@ export const tabs: Tab[] = [
   { label: 'Home', href: '/' },
   {
     label: 'Credit Repair',
+    // Longest label first, as displayed.
     items: [
-      { label: 'Credit Repair Overview', href: '/credit-repair-crm/', icon: 'client', color: 'blue' },
-      { label: 'Credit Reports', href: '/features/credit-report-management/', icon: 'report', color: 'green' },
-      { label: 'Disputes', href: '/features/dispute-management/', icon: 'dispute', color: 'purple' },
-      { label: 'Print & Mail', href: '/features/printing-and-mailing/', icon: 'mail', color: 'orange' },
-      { label: 'Client Portals', href: '/features/client-portals/', icon: 'portal', color: 'teal' },
+      { label: 'Credit Report Management', href: '/features/credit-report-management/', icon: 'report', color: 'blue' },
+      { label: 'Communication Center', href: '/features/communications-center/', icon: 'chat', color: 'gold' },
+      { label: 'Dispute Management', href: '/features/dispute-management/', icon: 'dispute', color: 'purple' },
+      { label: 'Client Management', href: '/features/client-management/', icon: 'client', color: 'coral' },
+      { label: 'Team Management', href: '/features/team-management/', icon: 'team', color: 'blue' },
+      { label: 'Billing & Payments', href: '/features/billing-and-payments/', icon: 'billing', color: 'green' },
+      { label: 'Lead Management', href: '/features/lead-management/', icon: 'leads', color: 'pink' },
+      { label: 'Credit Reports', href: '/features/credit-report-management/', icon: 'chart', color: 'teal' },
+      { label: 'Client Portal', href: '/features/client-portals/', icon: 'portal', color: 'purple' },
+      { label: 'Auto Mail', href: '/features/printing-and-mailing/', icon: 'mail', color: 'orange' },
+      { label: 'Disputes', href: '/features/dispute-management/', icon: 'shield', color: 'coral' },
     ],
   },
   {
