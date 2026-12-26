@@ -1,6 +1,22 @@
 {
   "trailingSlash": "auto",
-  "responseOverrides": { "404": { "rewrite": "/404.html" } },
+  "routes": [
+    {
+      "route": "/login",
+      "redirect": "https://credtech-crm-cve6fkd2hrcceghc.westus3-01.azurewebsites.net/login",
+      "statusCode": 302
+    },
+    {
+      "route": "/login/",
+      "redirect": "https://credtech-crm-cve6fkd2hrcceghc.westus3-01.azurewebsites.net/login",
+      "statusCode": 302
+    }
+  ],
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html"
+    }
+  },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",

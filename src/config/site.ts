@@ -26,8 +26,8 @@ export const site = {
   /** Embed address of the walkthrough video on /tour/, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID. Null shows a placeholder. */
   tourVideo: null as string | null,
 
-  /** Address of the future authenticated app, e.g. https://app.example.com. */
-  appUrl: null as string | null,
+  /** Address of the CRM. Becomes https://app.credtech.com once that name is connected; change it in public/staticwebapp.config.json too. */
+  appUrl: 'https://credtech-crm-cve6fkd2hrcceghc.westus3-01.azurewebsites.net' as string | null,
 };
 
 /** Prefix an internal path with the configured base folder. */
