@@ -70,7 +70,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    {focus ? <header class="mini"><a href={u('/')} aria-label={`${site.name} home`}><Logo /></a><p><span class="pre">Already a customer? </span><a href={u('/login/')}>Log In</a></p></header> : <Header />}
+    {focus ? <header class="mini"><a href={u('/')} aria-label={`${site.name}, ${site.logoLine}, home`}><Logo /></a><p><span class="pre">Already a customer? </span><a href={u('/login/')}>Log In</a></p></header> : <Header />}
     <main id="main" tabindex="-1"><slot /></main>
     {focus ? <footer class="mini"><p>© {new Date().getFullYear()} {site.legalName}</p><p><a href={u('/legal/privacy/')}>Privacy Policy</a> <a href={u('/legal/terms/')}>Terms of Service</a> <a href={u('/contact/')}>Contact us</a></p></footer> : footer && <Footer />}
   </body>

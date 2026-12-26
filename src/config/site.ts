@@ -6,6 +6,8 @@ export const site = {
   name: 'CredTech',
   legalName: 'CredTech',
   tagline: 'Two industries. One powerful platform.',
+  /** Small line under the logo. */
+  logoLine: 'The Ultimate CRM',
   description:
     'One CRM for credit repair companies and business funding brokers. Manage clients, disputes, applications, deals and communication from a single client record.',
 
