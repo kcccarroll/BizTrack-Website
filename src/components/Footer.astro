@@ -7,7 +7,7 @@ const cols = [
   { h: 'Company', links: [['Contact Us', '/contact/'], ['Resources', '/resources/'], ["FAQ's", '/faqs/']] },
   { h: 'CRM Features', links: [['Credit Repair', '/credit-repair-crm/'], ['Business Funding', '/business-funding-crm/']] },
   // Words only until the owner decides where each one should lead.
-  { h: 'Legal', links: [['Fair Credit Reporting Act', ''], ['Consumer Credit File Rights', ''], ['Truth in Advertising', '']] },
+  { h: 'Legal', links: [['Fair Credit Reporting Act', 'https://freedompath.com/assets_home/download/FCRA.pdf'], ['Consumer Credit File Rights', ''], ['Truth in Advertising', '']] },
 ];
 ---
 <footer>
@@ -17,7 +17,7 @@ const cols = [
         <a class="home" href={u('/')} aria-label={`${site.name}, ${site.logoLine}, home`}><Logo size={3.25} lazy /></a>
         <address>{site.address?.map((l) => <span>{l}</span>)}{site.phone && <a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a>}</address>
       </div>
-      {cols.map((c) => <nav aria-label={c.h}><h2>{c.h}</h2><ul>{c.links.map(([l, h]) => <li>{h ? <a href={u(h)}>{l}</a> : <span>{l}</span>}</li>)}</ul></nav>)}
+      {cols.map((c) => <nav aria-label={c.h}><h2>{c.h}</h2><ul>{c.links.map(([l, h]) => <li>{h.startsWith('https:') ? <a href={h} target="_blank" rel="noopener">{l}</a> : h ? <a href={u(h)}>{l}</a> : <span>{l}</span>}</li>)}</ul></nav>)}
     </div>
   </div>
 </footer>
