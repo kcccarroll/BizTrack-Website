@@ -122,4 +122,4 @@ We may update this Policy as laws, carrier rules, and the Service change. We wil
 
 ## Contact Us
 
-Send questions about this Policy to support@credtech.com, or to CredTech LLC, 2835 Zelda Road Ste 2, Montgomery, AL 36106. You can also call (800) 674-9027.
+Send questions about this Policy to support@credtech.com, or to CodeStack LLC, 2835 Zelda Road Ste 2, Montgomery, AL 36106. You can also call (800) 674-9027.
