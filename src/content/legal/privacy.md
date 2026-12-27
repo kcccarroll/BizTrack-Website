@@ -2,7 +2,7 @@
 
 ## Introduction
 
-CredTech LLC, doing business as Finezo (“Finezo,” “Company,” “we,” “us,” or “our”), respects your privacy and recognizes the importance of protecting personal, financial, business and confidential information.
+CodeStack LLC, doing business as Finezo (“Finezo,” “Company,” “we,” “us,” or “our”), respects your privacy and recognizes the importance of protecting personal, financial, business and confidential information.
 
 This Privacy Policy describes how we collect, receive, access, use, process, store, disclose, retain and protect information in connection with our website, software platform, applications, integrations and related technology services.
 
@@ -729,7 +729,7 @@ Where required by applicable law, Finezo will provide additional notice of mater
 
 For questions, concerns, privacy requests or inquiries regarding this Privacy Policy or our information processing practices, please contact:
 
-**CredTech LLC DBA Finezo**
+**CodeStack LLC DBA Finezo**
 
 Website: <https://www.credtech.com>
 
