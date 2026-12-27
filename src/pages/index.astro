@@ -3,7 +3,6 @@ import Base from '~/layouts/Base.astro';
 import Flow from '~/components/Flow.astro';
 import Devices from '~/components/Devices.astro';
 import Showcase from '~/components/Showcase.astro';
-import Tracks from '~/components/Tracks.astro';
 import LaunchBand from '~/components/LaunchBand.astro';
 import TrueAi from '~/components/TrueAi.astro';
 import Icon from '~/components/Icon.astro';
@@ -20,12 +19,6 @@ import { site, u } from '~/config/site';
     <Devices />
   </div></section>
 
-  <section class="section"><div class="wrap">
-    <div class="head one"><h2><span class="hue">From Opportunity to Outcome</span></h2></div>
-    <Tracks />
-  </div></section>
-
-
   <TrueAi />
 
   <section class="section sides"><div class="wrap pair"><div class="pa l"><h2 class="bx"><Tile name="report" color="blue" size={52} tilt={-4} />Credit</h2><Showcase side="credit" /></div><div class="pa r"><h2 class="bx"><Tile name="dollar" color="pink" size={52} tilt={4} />Funding</h2><Showcase side="funding" /></div></div></section>
@@ -39,9 +32,8 @@ import { site, u } from '~/config/site';
   .say { container-type: inline-size; } .say h1 { font-size: min(7.4cqi, 4.25rem); }
   .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
-  .sides { padding-top: 0; } :global(.ta) { padding-top: 0; } .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: var(--dots), linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: var(--dots), linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
+  .sides { padding-top: 0; } .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: var(--dots), linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: var(--dots), linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
   @media (max-width: 70rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 52rem; } }
-  .one { max-width: none; } @media (min-width: 60rem) { .one h2 { white-space: nowrap; } }
   .pa { display: flex; flex-direction: column; } .pa > :global(:last-child) { flex: 1; } .bx { display: flex; align-items: center; justify-content: center; gap: .9rem; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1.1; margin-bottom: 1.6rem; }
   @media (max-width: 54rem) { .hero .wrap { grid-template-columns: minmax(0,1fr); } }
   @media (max-width: 40rem) { .say .btn { width: 100%; } }
