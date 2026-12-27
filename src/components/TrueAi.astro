@@ -3,11 +3,10 @@
 import Icon from './Icon.astro';
 import Tile from './Tile.astro';
 import { u } from '~/config/site';
-interface Props { kind?: 'credit' | 'funding' | 'both' }
+interface Props { kind?: 'credit' | 'both' }
 const { kind = 'both' } = Astro.props;
 const copy = {
   credit: { h: ['True AI for Credit Repair.', 'Not Just a Buzzword.'], p: 'Everyone on your team has a real AI chat inside their account. Ask it to draft a dispute letter, explain a credit report in plain words, answer a client or create an image for your next post.', ask: 'Explain this charge-off to my client in plain words.', say: 'A charge-off means the lender wrote the account off as a loss after months of missed payments. You may still owe the balance, and it can stay on your report for up to seven years.', list: ['Draft Dispute Letters', 'Explain Credit Reports', 'Write Client Updates', 'Create Images'] },
-  funding: { h: ['True AI for Business Funding.', 'Not Just a Buzzword.'], p: 'Everyone on your team has a real AI chat inside their account. Ask it to compare loan offers, summarize a lender’s guidelines, follow up with a client or create an image for your next post.', ask: 'Which of these two offers costs my client less?', say: 'Offer B. Your client pays back $58,000 instead of $62,500 on the same $50,000. Its payments are weekly, so make sure that fits their cash flow.', list: ['Compare Loan Offers', 'Summarize Guidelines', 'Write Follow-Ups', 'Create Images'] },
   both: { h: ['True AI.', 'Not Just a Buzzword.'], p: 'Other companies talk about AI. We give it to you. Everyone on your team has a real AI chat inside their account, in both the Credit Repair and Business Funding CRM.', ask: 'Write a text to a client whose application was just approved.', say: 'Great news, James! Your application was approved. I’ll call you today to go over the offer and the next steps.', list: ['Write Messages and Letters', 'Read Documents', 'Search the Web', 'Create Images'] },
 }[kind];
 ---
