@@ -3,8 +3,8 @@
  * Colours and fonts live in src/styles/tokens.css. The logo is src/components/Logo.astro.
  */
 export const site = {
-  name: 'CredTech',
-  legalName: 'CredTech',
+  name: 'SubSort',
+  legalName: 'SubSort',
   tagline: 'Two industries. One powerful platform.',
   /** The line in the logo picture, also used in page titles. */
   logoLine: 'The All-in-One CRM',
