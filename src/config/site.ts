@@ -3,11 +3,11 @@
  * Colours and fonts live in src/styles/tokens.css. The logo is src/components/Logo.astro.
  */
 export const site = {
-  name: 'CredTech',
-  legalName: 'CredTech',
+  name: 'Finezo',
+  legalName: 'Finezo',
   tagline: 'Two industries. One powerful platform.',
   /** The line in the logo picture, also used in page titles. */
-  logoLine: 'CRM Technology With Limitless Boundaries',
+  logoLine: 'One CRM. Limitless Possibilities.',
   description:
     'One CRM for credit repair companies and business funding brokers. Manage clients, disputes, applications, deals and communication from a single client record.',
 

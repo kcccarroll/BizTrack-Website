@@ -1,10 +1,10 @@
 ---
-/** The CredTech logo, name and line in one picture. `size` is its height in rem. */
+/** The Finezo logo, name and line in one picture. `size` is its height in rem. */
 import { site, u } from '~/config/site';
 interface Props { size?: number; lazy?: boolean }
 const { size = 3.6, lazy = false } = Astro.props;
 ---
-<img src={u('/credtech-logo-2.webp')} width="1068" height="260" alt={`${site.name} CRM`} loading={lazy ? 'lazy' : undefined} style={`height:${size}rem`} />
+<img src={u('/finezo-logo.webp')} width="1046" height="300" alt={`${site.name} CRM`} loading={lazy ? 'lazy' : undefined} style={`height:${size}rem`} />
 <style>
   img { display: block; width: auto; max-width: none; margin-inline: auto; }
   @media (max-width: 24rem) { img { max-height: 2.85rem; } }

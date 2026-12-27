@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/plus-jakarta-sans/wght.css';
-import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
 import '~/styles/tokens.css';
 import '~/styles/base.css';
 import '~/styles/mocks.css';
@@ -27,7 +27,7 @@ const fullTitle = Astro.url.pathname === u('/') ? title : `${title} | ${site.nam
 const shareTitle = `${site.name} | ${site.logoLine}`;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const canonical = abs(Astro.url.pathname);
-const card = abs(u('/share-5.jpg'));
+const card = abs(u('/share-6.jpg'));
 
 const graph = [
   { '@type': 'Organization', '@id': abs(u('/')) + '#org', name: site.name, url: abs(u('/')), description: site.description },
@@ -51,10 +51,10 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     <meta name="description" content={description} />
     {(noindex || !site.launchReady) && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={u('/favicon.ico')} sizes="48x48" />
-    <link rel="icon" href={u('/favicon-32.png')} type="image/png" sizes="32x32" />
-    <link rel="icon" href={u('/favicon-192.png')} type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="icon" href={u('/favicon.ico?v=3')} sizes="48x48" />
+    <link rel="icon" href={u('/favicon-32.png?v=3')} type="image/png" sizes="32x32" />
+    <link rel="icon" href={u('/favicon-192.png?v=3')} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png?v=3')} />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content={type} />
