@@ -1,7 +1,6 @@
 ---
 /** One page that shows the whole credit repair side: a clickable tour instead of a long scroll. */
 import Base from '~/layouts/Base.astro';
-import TrueAi from '~/components/TrueAi.astro';
 import Icon from '~/components/Icon.astro';
 import LaunchBand from '~/components/LaunchBand.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
@@ -70,8 +69,6 @@ const all: [string, TileName, TileColor, string[]][] = [
     <Tracks only="cr" />
   </div></section>
 
-  <TrueAi kind="credit" />
-
   <section class="section tight"><div class="wrap duo">
     <div class="bx p"><h2>Your Own <span class="hue">Client Portal</span></h2><ul class="ticks two">{['Your logo and colors', 'Works on any phone', 'Upload documents', 'Approve letters', 'See live progress', 'Message your team'].map((x) => <li>{x}</li>)}</ul><div class="shot mock" role="img" aria-label="Preview with sample data: two client portal screens on phones."><Portals credit /></div></div>
     <div class="bx w"><h2>Automations That <span class="hue">Do The Work</span></h2><ul class="ticks two">{['Welcome messages', 'Document reminders', 'Round follow-ups', 'Task assignments', 'Progress updates', 'Payment reminders'].map((x) => <li>{x}</li>)}</ul><div class="shot mock" role="img" aria-label="Preview with sample data: an automation that follows up thirty days after letters are mailed."><Workflow credit /></div></div>
@@ -91,7 +88,7 @@ const all: [string, TileName, TileColor, string[]][] = [
   .say h1 { font-size: clamp(2.1rem,3.6vw,3.35rem); text-wrap: balance; } .say h1 .hue { display: block; text-wrap: balance; } .say .lede { margin-top: 1.2rem; } .say .btns { margin-top: 1.7rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; }
   .art { position: relative; padding: 0 5.5rem 1rem 0; } .lap { border: 10px solid #fff; border-bottom-width: 14px; border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 0 0 1px var(--line-2), 0 30px 60px -22px rgb(60 40 140 / .45); overflow: hidden; } .lap .mock { border: 0; border-radius: 6px; box-shadow: none; zoom: .8; }
   .deck { height: 13px; margin: 0 -1.6rem; border-radius: 2px 2px 14px 14px; background: linear-gradient(#fbfbfe, #cfd3e4); } .tel { position: absolute; right: 0; bottom: -1.5rem; width: 10.5rem; } .fl { position: absolute; z-index: 2; } .fl.a { top: -1.7rem; right: 1rem; } .fl.b { left: -1.7rem; bottom: -1.1rem; }
-  .tight, :global(.ta) { padding-top: 0; } .fine { margin-top: 1.25rem; text-align: center; color: var(--ink-2); font-size: .9375rem; }
+  .tight { padding-top: 0; } .fine { margin-top: 1.25rem; text-align: center; color: var(--ink-2); font-size: .9375rem; }
   /* The tour: ten screens in the space of one. */
   .tour { scroll-margin-top: calc(var(--header) + 1rem); } .tl { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: .6rem; margin-bottom: 1.25rem; }
   .tl button { display: grid; justify-items: center; align-content: start; gap: .6rem; padding: .85rem .25rem .7rem; border: 2px solid #dcddec; border-radius: 16px; background: #fff; color: var(--ink); font-weight: 650; font-size: .9375rem; line-height: 1.2; cursor: pointer; transition: transform .15s, border-color .15s; } .tl button:hover { transform: translateY(-3px); border-color: #a78bfa; }
