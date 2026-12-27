@@ -28,7 +28,7 @@ for (const [file, src] of html) {
   for (const id of new Set(ids)) if (ids.filter((x) => x === id).length > 1) bad(`duplicate id ${id}`);
 
   for (const [, href] of src.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (/^(https?:|mailto:|tel:|data:)/.test(href)) continue;
+    if (/^(https?:|\/\/|mailto:|tel:|data:)/.test(href)) continue;
     const [full, hash] = href.split('#');
     const path = full.split('?')[0];
     if (!path) { if (!ids.includes(hash)) bad(`missing anchor #${hash}`); continue; }
