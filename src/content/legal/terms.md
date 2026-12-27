@@ -1,6 +1,6 @@
 **Effective Date:** December 25th, 2026
 
-These Terms of Service (the “Terms”) are a binding agreement between CredTech LLC, doing business as Finezo, an Alabama limited liability company (“Finezo,” “we,” “us,” or “our”), and the business or individual that creates an account or uses the Service (“Subscriber,” “you,” or “your”).
+These Terms of Service (the “Terms”) are a binding agreement between CodeStack LLC, doing business as Finezo, an Alabama limited liability company (“Finezo,” “we,” “us,” or “our”), and the business or individual that creates an account or uses the Service (“Subscriber,” “you,” or “your”).
 
 PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT, A CLASS ACTION AND JURY TRIAL WAIVER (SECTION 18), A LIMITATION OF LIABILITY (SECTION 15), AND AN INDEMNIFICATION OBLIGATION (SECTION 16). BY CREATING AN ACCOUNT, CLICKING “I AGREE,” OR USING THE SERVICE, YOU AGREE TO THESE TERMS.
 
@@ -248,4 +248,4 @@ For any Dispute that is not subject to arbitration, or any action to compel arbi
 
 **21.8 Export and Sanctions.** You will not use the Service in violation of U.S. export control or sanctions laws.
 
-**21.9 Contact.** Questions about these Terms may be sent to CredTech LLC DBA Finezo, 2835 Zelda Road Ste 2 Montgomery, AL 36106 support@credtech.com. (800) 674-9027
+**21.9 Contact.** Questions about these Terms may be sent to CodeStack LLC DBA Finezo, 2835 Zelda Road Ste 2 Montgomery, AL 36106 support@credtech.com. (800) 674-9027

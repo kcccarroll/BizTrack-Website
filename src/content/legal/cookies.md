@@ -1,6 +1,6 @@
 **Effective Date:** December 26, 2026
 
-This Cookie Policy explains how CredTech LLC (“Finezo,” “we,” “us,” or “our”) uses cookies and similar technologies on this website. It covers the public website only. It should be read together with our Privacy Policy.
+This Cookie Policy explains how CodeStack LLC (“Finezo,” “we,” “us,” or “our”) uses cookies and similar technologies on this website. It covers the public website only. It should be read together with our Privacy Policy.
 
 **The short version:** we do not use advertising or analytics trackers on this website. We keep a small amount of information in your own browser so that the site works properly, and our chat tool, provided by Tidio, may use cookies or similar storage of its own.
 
@@ -66,4 +66,4 @@ We may update this Policy when our website or the law changes. We will post the 
 
 ## Contact Us
 
-Send questions about this Policy to support@credtech.com, or to CredTech LLC, 2835 Zelda Road Ste 2, Montgomery, AL 36106. You can also call (800) 674-9027.
+Send questions about this Policy to support@credtech.com, or to CodeStack LLC, 2835 Zelda Road Ste 2, Montgomery, AL 36106. You can also call (800) 674-9027.

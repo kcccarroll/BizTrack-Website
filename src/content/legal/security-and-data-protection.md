@@ -4,7 +4,7 @@
 
 At Finezo, protecting the confidentiality, integrity and availability of information entrusted to our platform is a fundamental priority. We recognize the sensitive nature of the information managed by businesses operating within the credit repair, business funding and financial services industries.
 
-CredTech LLC, doing business as Finezo ("Finezo," "Company," "we," "us," or "our"), is committed to maintaining commercially reasonable administrative, technical and physical safeguards designed to protect information against unauthorized access, disclosure, alteration, misuse, loss and destruction.
+CodeStack LLC, doing business as Finezo ("Finezo," "Company," "we," "us," or "our"), is committed to maintaining commercially reasonable administrative, technical and physical safeguards designed to protect information against unauthorized access, disclosure, alteration, misuse, loss and destruction.
 
 This Security & Data Protection Policy outlines our approach to information security, data management, infrastructure protection and the shared responsibilities associated with using the Finezo platform.
 
@@ -376,7 +376,7 @@ Nothing in this Policy overrides mandatory legal requirements or separately exec
 
 For questions regarding information security, data protection, suspected vulnerabilities or unauthorized account activity, please contact Finezo at <support@credtech.com>.
 
-**CredTech LLC DBA Finezo**
+**CodeStack LLC DBA Finezo**
 
 Website: <https://www.credtech.com>
 
