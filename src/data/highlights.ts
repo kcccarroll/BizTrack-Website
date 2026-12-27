@@ -44,7 +44,6 @@ Dispute from the report | Mark an item while you are looking at it. | Reason and
 Round management | Know what was sent, when and what came back. | Up to date by item; History by round; Response windows; Next round prepared
 Letter library | Start from templates your company has approved. | Bureau letters; Creditor letters; Freeze requests; Your own versions
 AI letter drafts | Begin with a draft built from the facts on file. | Sources marked; Edit any line; Reviewer approval; No invented claims
-Metro 2 checks | Spot reporting fields that do not line up. | Field by field; Plain explanations; Report excerpts in letters; A prompt to check, not proof
 Evidence locker | Keep the proof with the item it supports. | Statements and letters; ID enclosed when needed; What was sent, and when; Easy to retrieve
 Creditor directory | Stop looking up the same address twice. | Creditors and furnishers; Add your own; Address checks; Notes per company
 Bulk processing | Prepare many letters, then check them in one pass. | By client or bureau; Exceptions held back; Batch approval; Batch history`),

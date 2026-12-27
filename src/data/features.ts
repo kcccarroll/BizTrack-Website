@@ -49,7 +49,7 @@ export const features: Feature[] = [
     blocks: [
       { type: 'split', h: 'Drafting gets faster. Approval stays human.', p: ['The assistant is planned to prepare a first draft from the imported report and the documents on file. It marks the figures it used so a reviewer can check them.', 'A letter without a confirmed reason, or without reviewer approval, cannot move to mailing.'], mock: 'letter' },
       { type: 'steps', h: 'One round, start to finish', steps: [['Select items', 'Choose entries the client has confirmed are inaccurate, incomplete or unverifiable.'], ['Attach support', 'Link statements, letters and identification to each item.'], ['Review and send', 'Approve letters one at a time or as a checked batch.'], ['Log the response', 'Record the outcome, then close the item or plan the next step.']], tone: 'alt' },
-      { type: 'note', h: 'Built for factual disputes', p: ['The product will not offer templates for false identity theft claims or for disputing information known to be accurate. Client confirmation and evidence fields are part of the workflow for that reason.', 'Metro 2 analysis is planned as a way to spot inconsistent reporting fields. It does not show that an entry is wrong.'] },
+      { type: 'note', h: 'Built for factual disputes', p: ['The product will not offer templates for false identity theft claims or for disputing information known to be accurate. Client confirmation and evidence fields are part of the workflow for that reason.'] },
     ],
     groups: ['disputes'], related: ['credit-report-management', 'printing-and-mailing', 'client-portals'],
   },
