@@ -2,23 +2,23 @@
 
 ## Our Commitment to Security
 
-At SubSort, protecting the confidentiality, integrity and availability of information entrusted to our platform is a fundamental priority. We recognize the sensitive nature of the information managed by businesses operating within the credit repair, business funding and financial services industries.
+At CredTech, protecting the confidentiality, integrity and availability of information entrusted to our platform is a fundamental priority. We recognize the sensitive nature of the information managed by businesses operating within the credit repair, business funding and financial services industries.
 
-CredTech LLC, doing business as SubSort ("SubSort," "Company," "we," "us," or "our"), is committed to maintaining commercially reasonable administrative, technical and physical safeguards designed to protect information against unauthorized access, disclosure, alteration, misuse, loss and destruction.
+CredTech LLC, doing business as CredTech ("CredTech," "Company," "we," "us," or "our"), is committed to maintaining commercially reasonable administrative, technical and physical safeguards designed to protect information against unauthorized access, disclosure, alteration, misuse, loss and destruction.
 
-This Security & Data Protection Policy outlines our approach to information security, data management, infrastructure protection and the shared responsibilities associated with using the SubSort platform.
+This Security & Data Protection Policy outlines our approach to information security, data management, infrastructure protection and the shared responsibilities associated with using the CredTech platform.
 
 ## Scope of This Policy
 
-This Policy applies to SubSort.com, the SubSort software platform, associated applications, application programming interfaces (APIs), integrations and related technology services made available by SubSort.
+This Policy applies to CredTech.com, the CredTech software platform, associated applications, application programming interfaces (APIs), integrations and related technology services made available by CredTech.
 
 This Policy supplements our Privacy Policy, Terms of Service and any applicable subscription agreements or data processing agreements.
 
 ## Technology Platform and Service Provider Status
 
-SubSort is a business-to-business software-as-a-service (SaaS) technology provider offering customer relationship management, business management, automation and related technology solutions.
+CredTech is a business-to-business software-as-a-service (SaaS) technology provider offering customer relationship management, business management, automation and related technology solutions.
 
-SubSort does not, solely by providing access to its software:
+CredTech does not, solely by providing access to its software:
 
 - Operate as a credit repair organization.
 - Act as a consumer reporting agency.
@@ -28,15 +28,15 @@ SubSort does not, solely by providing access to its software:
 - Guarantee credit improvement, financing approval or financial outcomes.
 - Assume responsibility for the business practices of its customers.
 
-Businesses utilizing SubSort remain independently responsible for their operations, services, representations, regulatory obligations and relationships with their clients.
+Businesses utilizing CredTech remain independently responsible for their operations, services, representations, regulatory obligations and relationships with their clients.
 
 ## Cloud Infrastructure and Hosting
 
-SubSort utilizes Microsoft Azure as its cloud infrastructure provider to support the hosting, operation and management of its technology platform.
+CredTech utilizes Microsoft Azure as its cloud infrastructure provider to support the hosting, operation and management of its technology platform.
 
 Microsoft Azure provides cloud infrastructure capabilities designed to support security, reliability, scalability and data protection.
 
-SubSort’s infrastructure security approach includes, as appropriate to the services deployed:
+CredTech’s infrastructure security approach includes, as appropriate to the services deployed:
 
 - Secure cloud hosting environments.
 - Network security and access restrictions.
@@ -46,13 +46,13 @@ SubSort’s infrastructure security approach includes, as appropriate to the ser
 - Resource isolation and access management.
 - Infrastructure resilience and availability controls.
 
-Microsoft Azure operates under a shared responsibility model. SubSort remains responsible for security configurations, application security and other controls within its control, while Microsoft is responsible for applicable underlying cloud infrastructure services.
+Microsoft Azure operates under a shared responsibility model. CredTech remains responsible for security configurations, application security and other controls within its control, while Microsoft is responsible for applicable underlying cloud infrastructure services.
 
-Certifications or compliance accreditations maintained by Microsoft Azure do not independently establish that SubSort holds those same certifications or accreditations.
+Certifications or compliance accreditations maintained by Microsoft Azure do not independently establish that CredTech holds those same certifications or accreditations.
 
 ## Information Security Safeguards
 
-SubSort maintains a risk-based approach to information security and seeks to implement safeguards appropriate to the nature and sensitivity of information processed through its platform.
+CredTech maintains a risk-based approach to information security and seeks to implement safeguards appropriate to the nature and sensitivity of information processed through its platform.
 
 Our security framework is designed to address:
 
@@ -71,7 +71,7 @@ Security measures may evolve as technology, operational requirements and emergin
 
 ## Data Encryption
 
-SubSort’s data protection framework is designed to utilize commercially reasonable encryption safeguards for sensitive information.
+CredTech’s data protection framework is designed to utilize commercially reasonable encryption safeguards for sensitive information.
 
 These safeguards may include encryption of information transmitted between authorized users, applications and infrastructure, as well as encryption of stored information where appropriate to the applicable systems and data classifications.
 
@@ -81,7 +81,7 @@ No encryption technology or security mechanism can guarantee absolute protection
 
 ## Sensitive Personal and Financial Information
 
-The SubSort platform may facilitate the collection, storage, transmission or management of sensitive information entered or obtained by authorized customers, including:
+The CredTech platform may facilitate the collection, storage, transmission or management of sensitive information entered or obtained by authorized customers, including:
 
 - Names and contact information.
 - Dates of birth.
@@ -98,15 +98,15 @@ The SubSort platform may facilitate the collection, storage, transmission or man
 
 Customers are responsible for ensuring that sensitive information is collected, accessed, processed, retained and disclosed only for lawful and authorized purposes.
 
-Customers must obtain all legally required permissions, authorizations, consents and permissible purposes before accessing or processing consumer information through SubSort.
+Customers must obtain all legally required permissions, authorizations, consents and permissible purposes before accessing or processing consumer information through CredTech.
 
 ## Customer Data Ownership
 
-As between SubSort and its customers, customers retain their applicable ownership rights and interests in information lawfully submitted to the platform, subject to the rights of consumers, third parties and applicable law.
+As between CredTech and its customers, customers retain their applicable ownership rights and interests in information lawfully submitted to the platform, subject to the rights of consumers, third parties and applicable law.
 
-SubSort does not acquire ownership of customer-submitted information merely because that information is stored or processed through the platform.
+CredTech does not acquire ownership of customer-submitted information merely because that information is stored or processed through the platform.
 
-Customers authorize SubSort and its authorized service providers to process information as reasonably necessary to:
+Customers authorize CredTech and its authorized service providers to process information as reasonably necessary to:
 
 - Deliver and maintain contracted services.
 - Operate platform features and integrations.
@@ -117,13 +117,13 @@ Customers authorize SubSort and its authorized service providers to process info
 - Enforce applicable agreements.
 - Perform other processing authorized by the customer.
 
-SubSort retains ownership of its proprietary software, technology, intellectual property, platform architecture and related materials.
+CredTech retains ownership of its proprietary software, technology, intellectual property, platform architecture and related materials.
 
 ## Data Privacy and Confidentiality
 
-SubSort recognizes the confidential nature of customer information and seeks to restrict access to authorized individuals, systems and service providers with a legitimate operational need.
+CredTech recognizes the confidential nature of customer information and seeks to restrict access to authorized individuals, systems and service providers with a legitimate operational need.
 
-SubSort does not sell customer-submitted personal information or consumer credit information to third parties for their independent marketing purposes.
+CredTech does not sell customer-submitted personal information or consumer credit information to third parties for their independent marketing purposes.
 
 Information may be disclosed to authorized service providers, infrastructure providers, integration partners, regulatory authorities or other parties when necessary to provide contracted services, comply with applicable law or protect legitimate security and legal interests, consistent with our Privacy Policy and applicable agreements.
 
@@ -141,13 +141,13 @@ Customers must:
 - Promptly remove access for terminated employees, contractors or unauthorized individuals.
 - Monitor account activity for suspicious behavior.
 - Immediately report suspected unauthorized access.
-- Maintain appropriate security safeguards on devices used to access SubSort.
+- Maintain appropriate security safeguards on devices used to access CredTech.
 
-SubSort reserves the right to restrict, suspend or terminate access when reasonably necessary to protect the platform, customer information or other authorized users.
+CredTech reserves the right to restrict, suspend or terminate access when reasonably necessary to protect the platform, customer information or other authorized users.
 
 ## Customer Data Separation
 
-SubSort’s platform architecture is intended to support separate business accounts and restrict access to customer information based on authorized account relationships and permissions.
+CredTech’s platform architecture is intended to support separate business accounts and restrict access to customer information based on authorized account relationships and permissions.
 
 Customers are responsible for properly configuring their organizational accounts, user roles, access permissions and authorized integrations.
 
@@ -155,15 +155,15 @@ Unauthorized attempts to access information belonging to another business, organ
 
 ## Employee and Personnel Access
 
-Access to customer information by SubSort personnel and authorized contractors is intended to be limited to legitimate business, technical, security, support and legal purposes.
+Access to customer information by CredTech personnel and authorized contractors is intended to be limited to legitimate business, technical, security, support and legal purposes.
 
 Personnel with authorized access are expected to comply with applicable confidentiality, information security and acceptable-use requirements.
 
-SubSort may review, modify or revoke internal access privileges based on operational requirements, security concerns or changes in personnel responsibilities.
+CredTech may review, modify or revoke internal access privileges based on operational requirements, security concerns or changes in personnel responsibilities.
 
 ## Artificial Intelligence and Automated Processing
 
-SubSort may incorporate artificial intelligence, machine learning, automated workflows, intelligent document processing and other advanced technologies into its platform.
+CredTech may incorporate artificial intelligence, machine learning, automated workflows, intelligent document processing and other advanced technologies into its platform.
 
 These technologies may support functions such as:
 
@@ -178,7 +178,7 @@ These technologies may support functions such as:
 
 Where artificial intelligence or automated processing involves customer information, such processing must be consistent with applicable agreements, authorized platform functionality and relevant privacy obligations.
 
-SubSort will not use identifiable consumer credit reports, Social Security numbers or sensitive financial documents to train general-purpose artificial intelligence models for unrelated purposes without appropriate authorization and a lawful basis.
+CredTech will not use identifiable consumer credit reports, Social Security numbers or sensitive financial documents to train general-purpose artificial intelligence models for unrelated purposes without appropriate authorization and a lawful basis.
 
 Customers remain responsible for reviewing automated outputs, verifying accuracy and ensuring that decisions and communications generated through the platform comply with applicable laws.
 
@@ -186,7 +186,7 @@ Artificial intelligence-generated content may contain inaccuracies and should no
 
 ## Third-Party Integrations and Service Providers
 
-SubSort may utilize or integrate with third-party technology providers, including:
+CredTech may utilize or integrate with third-party technology providers, including:
 
 - Cloud infrastructure providers.
 - Credit information providers.
@@ -203,31 +203,31 @@ Third-party providers may maintain their own security policies, privacy practice
 
 Customers who independently authorize third-party integrations are responsible for reviewing the applicable provider’s terms, privacy practices and security requirements.
 
-SubSort is not responsible for security incidents, service interruptions or unauthorized disclosures caused solely by independent third parties outside its reasonable control, except to the extent responsibility is imposed by applicable law or contractual obligations.
+CredTech is not responsible for security incidents, service interruptions or unauthorized disclosures caused solely by independent third parties outside its reasonable control, except to the extent responsibility is imposed by applicable law or contractual obligations.
 
 ## Payment Information
 
-Where payment processing functionality is available, SubSort may utilize independent payment processing providers to facilitate transactions.
+Where payment processing functionality is available, CredTech may utilize independent payment processing providers to facilitate transactions.
 
 Customers must not store payment card security codes, unauthorized payment credentials or other prohibited payment information within unrestricted platform fields, notes, communications or document storage areas.
 
 Customers remain responsible for complying with applicable payment processing requirements and contractual obligations.
 
-Use of a third-party payment processor does not independently establish that SubSort or its customers maintain any particular payment security certification.
+Use of a third-party payment processor does not independently establish that CredTech or its customers maintain any particular payment security certification.
 
 ## Data Backup and Business Continuity
 
-SubSort’s infrastructure strategy is designed to support reasonable data protection, backup, recovery and business continuity capabilities.
+CredTech’s infrastructure strategy is designed to support reasonable data protection, backup, recovery and business continuity capabilities.
 
 Backup and recovery procedures may vary depending on the applicable infrastructure, service configuration, subscription plan and operational requirements.
 
-While SubSort seeks to maintain reliable platform operations, uninterrupted availability and complete recovery of all information cannot be guaranteed.
+While CredTech seeks to maintain reliable platform operations, uninterrupted availability and complete recovery of all information cannot be guaranteed.
 
 Customers are responsible for maintaining independent copies of critical business records where necessary to satisfy operational, contractual or regulatory requirements.
 
 ## Data Retention and Deletion
 
-SubSort may retain information for as long as reasonably necessary to:
+CredTech may retain information for as long as reasonably necessary to:
 
 - Provide contracted services.
 - Maintain active customer accounts.
@@ -246,7 +246,7 @@ Customers are responsible for exporting information they are entitled to retain 
 
 ## Security Monitoring and Incident Response
 
-SubSort seeks to maintain reasonable procedures for identifying, evaluating and responding to suspected information security incidents.
+CredTech seeks to maintain reasonable procedures for identifying, evaluating and responding to suspected information security incidents.
 
 Where appropriate, incident response activities may include:
 
@@ -259,13 +259,13 @@ Where appropriate, incident response activities may include:
 - Coordination with infrastructure and technology providers.
 - Notification of affected parties when legally or contractually required.
 
-SubSort will provide applicable security incident notifications in accordance with relevant laws and contractual obligations.
+CredTech will provide applicable security incident notifications in accordance with relevant laws and contractual obligations.
 
-Customers must promptly notify SubSort of suspected security incidents involving their accounts, credentials, integrations or use of the platform.
+Customers must promptly notify CredTech of suspected security incidents involving their accounts, credentials, integrations or use of the platform.
 
 ## Regulatory Compliance and Customer Responsibilities
 
-SubSort provides technology designed to support business operations. Access to the platform does not independently establish that a customer’s business is compliant with applicable laws or regulatory requirements.
+CredTech provides technology designed to support business operations. Access to the platform does not independently establish that a customer’s business is compliant with applicable laws or regulatory requirements.
 
 Depending on their activities, customers may be subject to laws and regulations including, but not limited to:
 
@@ -284,13 +284,13 @@ Depending on their activities, customers may be subject to laws and regulations 
 
 Customers are independently responsible for determining which laws apply to their business activities and implementing appropriate compliance programs.
 
-SubSort remains responsible for legal and regulatory obligations that independently apply to SubSort in its capacity as a technology and service provider.
+CredTech remains responsible for legal and regulatory obligations that independently apply to CredTech in its capacity as a technology and service provider.
 
 Nothing in this Policy transfers or eliminates obligations imposed directly upon either party by applicable law.
 
 ## Communications and A2P Messaging Security
 
-SubSort may provide technology that enables authorized businesses to communicate with their clients through email, SMS, telephone and other communication channels.
+CredTech may provide technology that enables authorized businesses to communicate with their clients through email, SMS, telephone and other communication channels.
 
 Customers utilizing these features are responsible for obtaining legally required consent, maintaining appropriate consent records, honoring opt-out requests and complying with applicable messaging laws, carrier requirements and A2P registration requirements.
 
@@ -298,11 +298,11 @@ Mobile information, SMS opt-in data and consent records will not be sold, rented
 
 Such information may be processed by authorized messaging providers and service providers solely as necessary to facilitate authorized communications, maintain consent records, provide support or comply with applicable law.
 
-Customers must not utilize SubSort to distribute unsolicited, unlawful, deceptive or unauthorized communications.
+Customers must not utilize CredTech to distribute unsolicited, unlawful, deceptive or unauthorized communications.
 
 ## Prohibited Activities
 
-Users of SubSort are strictly prohibited from engaging in activities that compromise the security, confidentiality or integrity of the platform, including:
+Users of CredTech are strictly prohibited from engaging in activities that compromise the security, confidentiality or integrity of the platform, including:
 
 - Accessing information without proper authorization.
 - Attempting to bypass authentication or security controls.
@@ -316,13 +316,13 @@ Users of SubSort are strictly prohibited from engaging in activities that compro
 - Utilizing the platform for fraudulent or unlawful purposes.
 - Attempting to access another customer’s information.
 
-SubSort reserves the right to investigate suspected violations and take appropriate protective action, including account suspension, termination and referral to applicable authorities where warranted.
+CredTech reserves the right to investigate suspected violations and take appropriate protective action, including account suspension, termination and referral to applicable authorities where warranted.
 
 ## Responsible Vulnerability Disclosure
 
-Individuals who discover a suspected security vulnerability affecting SubSort are encouraged to report the issue privately by emailing <support@credtech.com>.
+Individuals who discover a suspected security vulnerability affecting CredTech are encouraged to report the issue privately by emailing <support@credtech.com>.
 
-Reports should include sufficient information to allow SubSort to evaluate the suspected vulnerability without unnecessarily accessing, copying, disclosing or modifying customer information.
+Reports should include sufficient information to allow CredTech to evaluate the suspected vulnerability without unnecessarily accessing, copying, disclosing or modifying customer information.
 
 Unauthorized penetration testing, exploitation, service disruption or access to confidential information is prohibited.
 
@@ -330,9 +330,9 @@ Submission of a vulnerability report does not independently authorize security t
 
 ## Shared Responsibility for Security
 
-Information security is a shared responsibility between SubSort, its infrastructure providers, authorized service providers and businesses utilizing the platform.
+Information security is a shared responsibility between CredTech, its infrastructure providers, authorized service providers and businesses utilizing the platform.
 
-SubSort is responsible for maintaining reasonable safeguards within the systems and services under its control.
+CredTech is responsible for maintaining reasonable safeguards within the systems and services under its control.
 
 Customers are responsible for the security of their own devices, networks, credentials, personnel, business operations, authorized integrations and handling of information obtained through the platform.
 
@@ -340,17 +340,17 @@ Customers must maintain appropriate internal information security policies, empl
 
 ## Security Limitations and Disclaimer
 
-Although SubSort seeks to implement commercially reasonable safeguards, no software application, cloud infrastructure, communication network, storage system or security technology can guarantee absolute security.
+Although CredTech seeks to implement commercially reasonable safeguards, no software application, cloud infrastructure, communication network, storage system or security technology can guarantee absolute security.
 
-SubSort does not warrant that its platform will be completely immune from cyberattacks, unauthorized access, service interruptions, data loss, software vulnerabilities or other security incidents.
+CredTech does not warrant that its platform will be completely immune from cyberattacks, unauthorized access, service interruptions, data loss, software vulnerabilities or other security incidents.
 
-To the maximum extent permitted by applicable law, SubSort’s liability arising from security incidents, unauthorized access, data loss or third-party failures is subject to the limitations and exclusions established in its applicable Terms of Service and contractual agreements.
+To the maximum extent permitted by applicable law, CredTech’s liability arising from security incidents, unauthorized access, data loss or third-party failures is subject to the limitations and exclusions established in its applicable Terms of Service and contractual agreements.
 
 Nothing in this Policy excludes liability that cannot lawfully be excluded or limits any mandatory rights or obligations established by applicable law.
 
 ## Security Reviews and Continuous Improvement
 
-SubSort recognizes that information security is an ongoing process.
+CredTech recognizes that information security is an ongoing process.
 
 We seek to evaluate and improve our security practices in response to technological advancements, emerging threats, operational requirements and applicable regulatory developments.
 
@@ -358,25 +358,25 @@ Security measures, infrastructure configurations, internal procedures and platfo
 
 ## Changes to This Policy
 
-SubSort reserves the right to modify or update this Security & Data Protection Policy periodically to reflect changes in technology, business operations, security practices, legal requirements or service offerings.
+CredTech reserves the right to modify or update this Security & Data Protection Policy periodically to reflect changes in technology, business operations, security practices, legal requirements or service offerings.
 
 Updated versions will be published on our website with a revised effective date.
 
-Where required by applicable law or contractual obligations, SubSort will provide additional notice of material changes.
+Where required by applicable law or contractual obligations, CredTech will provide additional notice of material changes.
 
 ## Governing Terms
 
-This Policy supplements the SubSort Privacy Policy, Terms of Service and applicable contractual agreements.
+This Policy supplements the CredTech Privacy Policy, Terms of Service and applicable contractual agreements.
 
-To the extent permitted by law, disputes arising from or relating to this Policy shall be governed by the applicable governing law, dispute resolution, arbitration and venue provisions established in the SubSort Terms of Service.
+To the extent permitted by law, disputes arising from or relating to this Policy shall be governed by the applicable governing law, dispute resolution, arbitration and venue provisions established in the CredTech Terms of Service.
 
 Nothing in this Policy overrides mandatory legal requirements or separately executed contractual data protection obligations.
 
 ## Contact Information
 
-For questions regarding information security, data protection, suspected vulnerabilities or unauthorized account activity, please contact SubSort at <support@credtech.com>.
+For questions regarding information security, data protection, suspected vulnerabilities or unauthorized account activity, please contact CredTech at <support@credtech.com>.
 
-**CredTech LLC DBA SubSort**
+**CredTech LLC DBA CredTech**
 
 Website: <https://www.credtech.com>
 
