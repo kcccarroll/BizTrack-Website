@@ -157,6 +157,8 @@ Finezo may process communications and documentation submitted, generated or tran
 - Consent and authorization records.
 - Telephone recordings and transcripts, where enabled and lawfully obtained.
 - Automated communications.
+- Questions, files, images and responses in our artificial intelligence features.
+- Website chat conversations.
 
 ### 5.7 Technical and Device Information
 
@@ -246,7 +248,8 @@ We may disclose information to service providers performing functions on our beh
 - Identity verification providers.
 - Document processing providers.
 - Electronic signature providers.
-- Artificial intelligence technology providers.
+- Artificial intelligence technology providers, currently OpenAI.
+- Website chat providers, currently Tidio.
 - Information security providers.
 - Technical maintenance and development providers.
 
@@ -396,7 +399,7 @@ Finezo reserves the right to restrict or suspend messaging functionality where r
 
 ## Cookies and Similar Technologies
 
-Finezo may utilize cookies, local storage, pixels and similar technologies to support website and platform functionality.
+Finezo may utilize cookies, local storage, pixels and similar technologies to support website and platform functionality. Our public website includes a chat tool provided by Tidio, which is described in our Cookie Policy.
 
 These technologies may be used for:
 
@@ -435,6 +438,16 @@ These technologies may assist with:
 - Other authorized platform functionality.
 
 Information may be processed by authorized artificial intelligence service providers where necessary to deliver enabled platform features.
+
+### 14.1 Finezo AI
+
+When an authorized user uses Finezo AI, the question, attached files, relevant earlier messages in that conversation and any images are sent to OpenAI to create a response. If web search is used, search requests are also processed.
+
+Finezo AI does not read client records, leads or deals in the platform on its own. It receives only what a user types or attaches. Users should not enter Social Security numbers, payment card numbers or passwords.
+
+According to OpenAI’s published terms, information sent through its business interface is not used to train its models by default, and may be kept for up to 30 days to monitor for abuse, or longer where the law requires.
+
+Finezo stores each user’s conversations and files in encrypted form until the user deletes them or they are removed under our retention procedures. Within the platform, conversations are not shown to other users, including the business’s own administrators. Administrators can see how many messages and credits each user has used.
 
 Finezo will not use identifiable consumer credit reports, Social Security numbers or sensitive financial documentation to train general-purpose artificial intelligence models for unrelated purposes without appropriate authorization and a lawful basis.
 

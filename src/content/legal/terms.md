@@ -6,7 +6,7 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 ## The Service and Who May Use It
 
-**1.1 The Service.** Finezo provides a cloud-based customer relationship management platform for credit repair organizations and business funding companies. The platform includes tools to store and manage client records and documents, track credit reports and scores, manage business funding applications, and send text messages (SMS and MMS) and other communications (together with our website, software, APIs, and related services, the “Service”).
+**1.1 The Service.** Finezo provides a cloud-based customer relationship management platform for credit repair organizations and business funding companies. The platform includes tools to store and manage client records and documents, track credit reports and scores, manage business funding applications, use optional artificial intelligence features, and send text messages (SMS and MMS) and other communications (together with our website, software, APIs, and related services, the “Service”).
 
 **1.2 Business Use Only.** The Service is offered only to businesses and professionals for business purposes. It is not offered for personal, family, or household use. If you are creating an account for a company, you represent that you have authority to bind that company to these Terms, and “you” includes that company.
 
@@ -57,6 +57,10 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 **4.6 Legal Requests.** We may disclose Subscriber Data if we believe in good faith that law, subpoena, court order, or a government request requires it. Unless prohibited, we will notify you so you may seek protection at your own expense.
 
 **4.7 Data Processing Terms.** At your request, we will enter into a separate data processing addendum to the extent required by law for your use of the Service. If there is a conflict between that addendum and these Terms on data processing matters, the addendum controls.
+
+**4.8 AI Features.** The Service may include optional artificial intelligence features, including Finezo AI (“AI Features”). When someone uses an AI Feature, the text, files, and images they submit (“Inputs”) are sent to our AI provider, currently OpenAI, to create a response (“Outputs”). As between you and Finezo, your Inputs and Outputs are Subscriber Data. We do not use Inputs or Outputs to train general-purpose artificial intelligence models.
+
+**4.9 Your Use of AI Features.** Outputs can be wrong, incomplete, or similar to content created for others. They are not legal, credit, tax, financial, or lending advice. You must have a qualified person review Outputs before relying on them, sending them, or using them to make a decision about anyone. You must not submit Social Security numbers, payment card numbers, passwords, or information you have no right to share. You must not use AI Features to dispute information you know is accurate, to create a false identity, to misstate facts on an application, or in a way that violates the AI provider’s published usage policies.
 
 ## Text Messaging (SMS and MMS)
 
@@ -128,6 +132,8 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 **8.5 Price Changes.** We may change Fees by giving you at least 30 days’ written notice before the change takes effect. If you do not agree, you may cancel before the change takes effect.
 
+**8.6 AI Credits.** AI Features use credits. Each use deducts credits based on the processing it requires, so longer questions, files, images, and web searches use more. Credits included in a plan are issued for each calendar month and expire at the end of that month. Purchased credits do not expire while your account is active and are used after your plan credits. Credits are not money, have no cash value, and may not be transferred or resold. We may limit or pause AI Features when credits run out or to protect the Service. Section 8.2 applies to purchased credits.
+
 ## Security
 
 **9.1 Our Safeguards.** We use administrative, technical, and physical safeguards that we believe are reasonable and appropriate for the sensitivity of the data the Service handles, as described in our Privacy Policy.
@@ -146,7 +152,7 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 ## Third-Party Services
 
-The Service may link to or rely on third-party services, including messaging providers, cloud hosting, payment processors, credit report and identity verification providers, and document tools. Those services are governed by their own terms. We are not responsible for third-party services, and your use of them is at your own risk.
+The Service may link to or rely on third-party services, including messaging providers, cloud hosting, payment processors, credit report and identity verification providers, artificial intelligence providers, website chat providers, and document tools. Those services are governed by their own terms. We are not responsible for third-party services, and your use of them is at your own risk.
 
 ## Term, Suspension, and Termination
 
