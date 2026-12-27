@@ -9,6 +9,7 @@ export const tabs: Tab[] = [
   { label: 'Home', href: '/' },
   { label: 'Credit Repair', href: '/credit-repair-crm/' },
   { label: 'Business Funding', href: '/business-funding-crm/' },
+  { label: 'True AI', href: '/ai/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: "FAQ's", href: '/faqs/' },
 ];
