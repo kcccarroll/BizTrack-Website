@@ -27,7 +27,7 @@ const fullTitle = Astro.url.pathname === u('/') ? title : `${title} | ${site.nam
 const shareTitle = `${site.name} | ${site.logoLine}`;
 const abs = (p: string) => new URL(p, Astro.site).href;
 const canonical = abs(Astro.url.pathname);
-const card = abs(u('/share-3.jpg'));
+const card = abs(u('/share-4.jpg'));
 
 const graph = [
   { '@type': 'Organization', '@id': abs(u('/')) + '#org', name: site.name, url: abs(u('/')), description: site.description },

@@ -9,7 +9,7 @@ const yearly = plans.some((p) => p.yearly !== null);
 const rows: ['users' | 'leads' | 'clients', string, string, string][] = [['users', 'User', 'Users', 'purple'], ['leads', 'Lead', 'Leads', 'blue'], ['clients', 'Client', 'Clients', 'pink']];
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
-<Base title="Pricing" description={`CredTech plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]} footer={false}>
+<Base title="Pricing" description={`SubSort plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]} footer={false}>
   <section class="top wash"><div class="wrap wide">
     <div class="head"><h1>Your Next Level <span class="hue">Starts Here</span></h1></div>
     {yearly && <fieldset class="sw" data-period><legend class="sr">Billing period</legend><label><input type="radio" name="period" value="monthly" checked /><span>Monthly</span></label><label><input type="radio" name="period" value="yearly" /><span>Yearly</span></label></fieldset>}

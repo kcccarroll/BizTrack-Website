@@ -46,7 +46,7 @@ const tabs = side === 'credit' ? credit : funding, id = side === 'credit' ? 'sc'
     <div class="pnl" role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} hidden={i !== 0}>
       {'part' in x ? <DealTrack part={x.part} /> : <figure>
         <div class="col" role="img" aria-label={`Product preview with sample data: ${x.alt}.`}>
-          <div class="win back"><div class="nav"><img src={u('/credtech-logo.webp')} width="112" height="28" alt="" />{menu.map((m, k) => <span class={k === x.on ? 'cur' : undefined}>{m}</span>)}</div><div class="mock"><x.back credit={side === 'credit'} /></div></div>
+          <div class="win back"><div class="nav"><img src={u('/subsort-logo.webp')} width="125" height="28" alt="" />{menu.map((m, k) => <span class={k === x.on ? 'cur' : undefined}>{m}</span>)}</div><div class="mock"><x.back credit={side === 'credit'} /></div></div>
           <div class="win front"><div class="mock"><x.front credit={side === 'credit'} /></div></div>
           <div class="hand"><Phone kind={x.phone} /></div>
         </div>

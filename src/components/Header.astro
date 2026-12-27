@@ -11,7 +11,7 @@ const current = (href: string) => (path === u(href) ? ('page' as const) : undefi
 ---
 <header class="site-header" data-header>
   <div class="bar">
-    <a class="home" href={u('/')} aria-label={`${site.name}, ${site.logoLine}, home`}><Logo /></a>
+    <a class="home" href={u('/')} aria-label={`${site.name} CRM, home`}><Logo /></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" data-burger>
       <span class="sr">Menu</span><span class="when-closed"><Icon name="menu" /></span><span class="when-open"><Icon name="close" /></span>
     </button>
