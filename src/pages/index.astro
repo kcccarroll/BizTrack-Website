@@ -14,8 +14,8 @@ import { site, u } from '~/config/site';
 
   <section class="hero wash"><Flow /><div class="wrap">
     <div class="say"><h1>Multiple Industries<br /><span class="hue">One Revolutionary Platform</span></h1>
-      <div class="btns"><a class="btn outline" href={u('/tour/')}><span>See It In Action</span></a><a class="btn" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div>
-      <p class="lede">Finezo brings together software innovation and proven business funding expertise in one powerhouse platform. Combining advanced credit repair technology, unrivaled business funding software and real industry experience, we empower financial services professionals with the technology, expertise and resources to operate smarter and scale further.</p></div>
+      <p class="lede">Finezo is the ultimate convergence of software ingenuity and business operation expertise. Built on proprietary stacks of unrivaled technology, exceptional industry knowledge and a distinguished track record of success, Finezo unites two thriving industries into one extraordinary platform, giving financial services professionals access to a platform that changes the landscape of the formidable future.</p>
+      <a class="btn go" href={u('/get-started/')}>Launch Your Credit & Funding Business Now<Icon name="arrow" size={20} /></a></div>
     <Devices />
   </div></section>
 
@@ -31,8 +31,8 @@ import { site, u } from '~/config/site';
   .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; }
   /* Stacked headline: the size follows the column, so the first line never breaks. */
   .say { container-type: inline-size; } .say h1 { font-size: min(7.4cqi, 4.25rem); }
-  .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
-  .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
+  .say .lede { margin-top: 1.4rem; } .say .go { width: 100%; min-height: 3.75rem; margin-top: 1.8rem; padding-inline: .75rem; font-size: min(1.1875rem, 4.2cqi); white-space: nowrap; }
+  .hero .small { margin-top: 1rem; }
   .sides { padding-top: 0; } .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
   @media (max-width: 70rem) { .pair { grid-template-columns: minmax(0,1fr); max-width: 52rem; } }
   .pa { display: flex; flex-direction: column; } .pa > :global(:last-child) { flex: 1; } .bx { display: flex; align-items: center; justify-content: center; gap: .9rem; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1.1; margin-bottom: 1.6rem; }
