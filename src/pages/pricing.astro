@@ -1,5 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
+import TrueAi from '~/components/TrueAi.astro';
 import Icon from '~/components/Icon.astro';
 import Tile from '~/components/Tile.astro';
 import { count, planFeatures, plans, usd } from '~/data/pricing';
@@ -27,6 +28,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
       </article>))}
     </div>
   </div></section>
+  <TrueAi />
 </Base>
 <style>
   .top { min-height: calc(100dvh - var(--header) - 1px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(2rem,4vw,3.5rem); } .top .head { max-width: none; margin-bottom: clamp(1.75rem,3.2vw,2.75rem); }

@@ -1,0 +1,27 @@
+---
+/** The True AI message, shown across the site. Says only what the AI chat inside the CRM really does. The full story is on /ai/. */
+import Icon from './Icon.astro';
+import Tile from './Tile.astro';
+import { u } from '~/config/site';
+interface Props { kind?: 'credit' | 'funding' | 'both' }
+const { kind = 'both' } = Astro.props;
+const copy = {
+  credit: { h: ['True AI for Credit Repair.', 'Not Just a Buzzword.'], p: 'Everyone on your team has a real AI chat inside their account. Ask it to draft a dispute letter, explain a credit report in plain words, answer a client or create an image for your next post.', ask: 'Explain this charge-off to my client in plain words.', say: 'A charge-off means the lender wrote the account off as a loss after months of missed payments. You may still owe the balance, and it can stay on your report for up to seven years.', list: ['Draft Dispute Letters', 'Explain Credit Reports', 'Write Client Updates', 'Create Images'] },
+  funding: { h: ['True AI for Business Funding.', 'Not Just a Buzzword.'], p: 'Everyone on your team has a real AI chat inside their account. Ask it to compare loan offers, summarize a lender’s guidelines, follow up with a client or create an image for your next post.', ask: 'Which of these two offers costs my client less?', say: 'Offer B. Your client pays back $58,000 instead of $62,500 on the same $50,000. Its payments are weekly, so make sure that fits their cash flow.', list: ['Compare Loan Offers', 'Summarize Guidelines', 'Write Follow-Ups', 'Create Images'] },
+  both: { h: ['True AI.', 'Not Just a Buzzword.'], p: 'Other companies talk about AI. We give it to you. Everyone on your team has a real AI chat inside their account, in both the Credit Repair and Business Funding CRM.', ask: 'Write a text to a client whose application was just approved.', say: 'Great news, James! Your application was approved. I’ll call you today to go over the offer and the next steps.', list: ['Write Messages and Letters', 'Read Documents', 'Search the Web', 'Create Images'] },
+}[kind];
+---
+<section class="section ta"><div class="wrap"><div class="box">
+  <div class="say"><h2>{copy.h[0]} <span>{copy.h[1]}</span></h2><p>{copy.p}</p><ul>{copy.list.map((x) => <li>{x}</li>)}</ul><a class="btn" href={u('/ai/')}>See True AI in Action<Icon name="arrow" size={20} /></a></div>
+  <div class="chat" role="img" aria-label="Sample conversation with the AI inside the CRM."><div class="win" aria-hidden="true"><p class="bar">Finezo AI</p><div class="talk"><p class="me">{copy.ask}</p><p class="it">{copy.say}</p></div><p class="ask">Ask Finezo AI Anything<i><Icon name="arrow" size={18} /></i></p></div><span class="fl"><Tile name="ai" color="purple" size={84} tilt={7} /></span></div>
+</div></div></section>
+<style>
+  .box { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); align-items: center; gap: 2.5rem clamp(2rem,4.5vw,4.5rem); padding: clamp(2rem,4vw,3.75rem) clamp(1.25rem,4.5vw,4.25rem); border-radius: 32px; background: radial-gradient(rgb(255 255 255 / .18) 1.5px, transparent 1.7px) 0 0 / 20px 20px, linear-gradient(115deg, #1a5cff, #7a2bf0 50%, #c4009c); color: #fff; box-shadow: 0 40px 70px -40px rgb(110 20 190 / .85); }
+  h2 { color: #fff; font-size: clamp(1.9rem,3.1vw,2.75rem); line-height: 1.12; } h2 span { display: block; } .say p { margin-top: 1.1rem; font-size: 1.1875rem; line-height: 1.55; }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem 1.2rem; margin-top: 1.5rem; } li { position: relative; margin: 0; padding-left: 2.2rem; font-weight: 650; font-size: 1.0625rem; line-height: 1.55rem; } li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #fff; } li::after { content: ''; position: absolute; left: .56rem; top: .32rem; width: .35rem; height: .64rem; border: solid #7a2bf0; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  .btn { min-height: 3.4rem; margin-top: 1.8rem; padding-inline: 1.8rem; border-color: #fff; background: #fff; color: var(--ink); font-size: 1.0625rem; }
+  .chat { position: relative; } .fl { position: absolute; top: -1.9rem; right: -1.1rem; line-height: 1; } .win { overflow: hidden; border-radius: 22px; background: #fff; color: var(--ink); box-shadow: 0 30px 60px -28px rgb(20 0 70 / .8); } .bar { padding: .9rem; background: #f0eaff; color: #4d1bab; text-align: center; font: 740 1.125rem/1.2 var(--display); }
+  .talk { display: grid; gap: 1rem; padding: 1.4rem 1.4rem 1.2rem; line-height: 1.5; } .me { justify-self: end; max-width: 88%; padding: .8rem 1.1rem; border-radius: 18px 18px 4px 18px; background: #e9dfff; color: #2b1460; font-weight: 550; } .ask { display: flex; align-items: center; justify-content: space-between; margin: 0 1.4rem 1.4rem; padding: .55rem .55rem .55rem 1.1rem; border: 1px solid #d9d4ee; border-radius: 14px; background: #f7f5fe; color: var(--ink-2); } .ask i { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 11px; background: #6a2be0; color: #fff; }
+  @media (max-width: 64rem) { .box { grid-template-columns: minmax(0,1fr); } .chat { width: 100%; max-width: 36rem; margin: .75rem auto 0; } }
+  @media (max-width: 38rem) { ul { grid-template-columns: minmax(0,1fr); } .btn { width: 100%; } .fl { right: -.4rem; } .fl :global(.tile) { font-size: 58px !important; } }
+</style>
