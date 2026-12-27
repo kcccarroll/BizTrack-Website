@@ -19,6 +19,6 @@ export const legalLinks: NavLink[] = [
   { label: 'Cookie Policy', href: '/legal/cookies/' },
   { label: 'Acceptable Use', href: '/legal/acceptable-use/' },
   { label: 'Service Level Agreement', href: '/legal/service-level-agreement/' },
-  { label: 'Security and Data Protection', href: '/legal/security-and-data-protection/' },
+  { label: 'Data and Security', href: '/legal/security-and-data-protection/' },
   { label: 'Consumer Credit File Rights', href: '/legal/consumer-credit-file-rights/' },
 ];
