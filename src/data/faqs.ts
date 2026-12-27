@@ -39,3 +39,13 @@ export const serviceFaqs: Record<'credit' | 'funding', QA[]> = {
     { q: 'Can I track what I owe referral partners?', a: 'Yes. Set how each partner is paid, and the CRM works out their commission. Partners have their own login to see the people they referred and what they earned.' },
   ],
 };
+
+/** Extra answers for the website chat's AI. They show only on /chat-answers/, which the chat tool reads. */
+export const chatFaqs: QA[] = [
+  { q: 'How do I contact a person?', a: 'Call us at (800) 674-9027, or leave your name, email and phone number in this chat and our team will reach out.' },
+  { q: 'Where are you located?', a: 'Our office is at 2835 Zelda Road Ste 2, Montgomery, AL 36106.' },
+  { q: 'How do I log in?', a: 'Go to https://app.credtech.com/login and enter your email and password. If you forgot your password, call us at (800) 674-9027.' },
+  { q: 'How do I sign up or create an account?', a: 'Choose Get Started on our website at https://www.credtech.com/get-started/. You answer a few short steps about you, your business and your plan. There is nothing to pay that day.' },
+  { q: 'Is Finezo the same as CredTech?', a: 'Yes. CredTech is now Finezo. It is the same product with a new name.' },
+  { q: 'Can you give me legal or credit advice?', a: 'No. Finezo is software for credit repair and business funding companies. We do not give legal, credit, tax or lending advice.' },
+];
