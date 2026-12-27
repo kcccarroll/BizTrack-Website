@@ -7,8 +7,10 @@ export type MenuItem = NavLink & { icon: TileName; color: TileColor };
 export type Tab = { label: string; href?: string; items?: MenuItem[] };
 export const tabs: Tab[] = [
   { label: 'Home', href: '/' },
-  { label: 'Credit Repair', href: '/credit-repair-crm/' },
-  { label: 'Business Funding', href: '/business-funding-crm/' },
+  { label: 'Industry Solutions', items: [
+    { label: 'Credit Repair', href: '/credit-repair-crm/', icon: 'report', color: 'blue' },
+    { label: 'Business Funding', href: '/business-funding-crm/', icon: 'dollar', color: 'pink' },
+  ] },
   { label: 'True AI', href: '/ai/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: "FAQ's", href: '/faqs/' },
