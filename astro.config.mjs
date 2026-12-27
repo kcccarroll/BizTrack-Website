@@ -13,5 +13,5 @@ export default defineConfig({
     build: { assetsInlineLimit: (file) => file.endsWith('.js') },
     environments: { client: { build: { rollupOptions: { output: { entryFileNames: '_astro/[name].js', chunkFileNames: '_astro/[name].js' } } } } },
   },
-  integrations: [sitemap({ filter: (page) => !/\/(login|404|resources\/faq)\/$/.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(login|404|resources\/faq|chat-answers)\/$/.test(page) })],
 });
