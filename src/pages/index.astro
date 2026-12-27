@@ -14,9 +14,9 @@ import { site, u } from '~/config/site';
   schema={[{ '@type': 'SoftwareApplication', name: site.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: site.description }]}>
 
   <section class="hero wash"><Flow /><div class="wrap">
-    <div class="say"><h1>Two Powerful Industries. <br /><span class="hue">One Revolutionary CRM.</span></h1>
+    <div class="say"><h1>Multiple Industries<br /><span class="hue">One Revolutionary Platform</span></h1>
       <div class="btns"><a class="btn outline" href={u('/tour/')}><span>See It In Action</span></a><a class="btn" href={u('/get-started/')}>Create Your Account Now<Icon name="arrow" size={20} /></a></div>
-      <p class="lede">Manage your entire credit repair and business funding business from one intelligent CRM. Streamline operations, automate your workflows and unlock new opportunities for growth.</p></div>
+      <p class="lede">Finezo brings together software innovation and proven business funding expertise in one powerhouse platform. Combining advanced credit repair technology, unrivaled business funding software and real industry experience, we empower financial services professionals with the technology, expertise and resources to operate smarter and scale further.</p></div>
     <Devices />
   </div></section>
 
@@ -37,7 +37,7 @@ import { site, u } from '~/config/site';
   .hero::before { content: ''; position: absolute; inset: 0 -12% 0 58%; background: var(--rainbow); transform: skewX(-14deg); transform-origin: top; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 2.5rem clamp(2rem,4vw,4rem); align-items: center; }
   /* Stacked headline: the size follows the column, so the first line never breaks. */
-  .say { container-type: inline-size; } .say h1 { font-size: min(8.1cqi, 4.25rem); }
+  .say { container-type: inline-size; } .say h1 { font-size: min(7.4cqi, 4.25rem); }
   .say .btns { margin-top: 1.6rem; } .say .btn { min-height: 3.4rem; font-size: 1.0625rem; } .say .lede { margin-top: 1.7rem; }
   .hero .lede + :global(*) { margin-top: 1.6rem; } .hero .small { margin-top: 1rem; }
   .sides { padding-top: 0; } :global(.ta) { padding-top: 0; } .pair { max-width: 115rem; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .pa { border-radius: 28px; padding: 2rem clamp(1.1rem,1.6vw,1.75rem); } .l { background: linear-gradient(180deg, var(--credit-tint), #f4f8ff); } .r { background: linear-gradient(180deg, var(--funding-tint), #fff6f9); padding-inline: clamp(1.1rem,2.2vw,2.25rem); }
