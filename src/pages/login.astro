@@ -21,19 +21,19 @@ const earned: [TileColor, string, string, string][] = [
   <section class="lg wash"><div class="wrap"><div class="box">
     <div class="card">
       <h1>Welcome <span class="hue">Back</span></h1>
-      {site.appUrl ? (<><p class="sub">Taking you to your account.</p><a class="btn fill wide" data-go href={`${site.appUrl}/login`}>Log In<Icon name="arrow" size={20} /></a></>) : (<>
+      {site.appUrl ? (<><p class="sub">Taking you to your account.</p><a class="btn fill wide" data-go href={`${site.appUrl}/login`}>LOGIN NOW<Icon name="arrow" size={20} /></a></>) : (<>
         <form method="post" data-login novalidate>
           <div class="fld"><label for="l-email">Email</label><div class="in"><Tile name="mail" color="blue" size={32} /><input id="l-email" type="email" autocomplete="username" placeholder="you@company.com" /></div></div>
           <div class="fld"><label for="l-pass">Password</label>
             <div class="in"><Tile name="key" color="orange" size={32} /><input id="l-pass" type="password" autocomplete="current-password" /><button type="button" class="lk eye" aria-pressed="false" aria-label="Show password" data-eye>Show</button></div></div>
-          <button type="submit" class="btn fill wide">Log In<Icon name="arrow" size={20} /></button>
+          <button type="submit" class="btn fill wide">LOGIN NOW<Icon name="arrow" size={20} /></button>
           <button type="button" class="lk fg" data-forgot>Forgot password?</button>
           <p class="msg" role="status" data-msg></p>
         </form></>)}
       <p class="new">New to {site.name}? <a href={u('/get-started/')}>Create your account</a></p>
     </div>
     <div class="side">
-      <h2>Two Industries. One Platform.</h2>
+      <h2>Multiple Industries<br />One Unrivaled Platform</h2>
       <ul>{inside.map(([n, c, t], i) => <li><Tile name={n} color={c} size={54} tilt={i % 2 ? 5 : -5} /><b class="svc">{t}</b></li>)}</ul>
       <div class="earn"><div class="eh"><b>Your Earnings</b></div>
         <dl>{earned.map(([c, t, d, m]) => <div class={c}><dt><b>{t}</b>{d}</dt><dd>+{m}</dd></div>)}</dl></div>
