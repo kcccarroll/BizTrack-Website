@@ -25,7 +25,7 @@ const funding: [TileName, TileColor, string, string][] = [
 ---
 <Base title="Business Funding Partner Program" description={`Offer business funding with the ${site.name} Partner Program: real-time deal tracking, AI-powered analysis, a partner portal and a full range of funding solutions.`} crumbs={[{ label: 'Business Funding', href: '/business-funding-crm/' }]} footer={false}>
   <section class="hero wash"><div class="wrap">
-    <div><h1>Two Industries. <span class="hue">One Revolutionary Platform.</span></h1>
+    <div><p class="pw"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 2L4.5 13.5h6L9.5 22l10-12.5h-6.5z"/></svg>Powered by Bolt</p><h1>Two Industries. <span class="hue">One Revolutionary Platform.</span></h1>
       <p class="lede">{site.name} Partners are independent financial services businesses that use our technology, infrastructure and team to offer business funding and earn commissions on qualifying transactions.</p>
       <a class="btn" href={apply}>Complete Partner Application<Icon name="arrow" size={20} /></a></div>
     <div class="art">
@@ -43,17 +43,19 @@ const funding: [TileName, TileColor, string, string][] = [
   <section class="section wash"><div class="wrap"><div class="head"><h2>Every Deal Managed & Tracked With <span class="hue">Cutting-Edge Communications</span> and Insights</h2></div>
     <div class="tk"><ul class="ck">{track.map((t) => <li>{t}</li>)}</ul>
       <div class="win"><span class="fl a"><Tile name="eye" color="gold" size={72} tilt={7} /></span><span class="fl b"><Tile name="chat" color="blue" size={66} tilt={-7} /></span>
-        <div class="bar"><i></i><i></i><i></i><span>Partner Portal</span></div><h3>My Pipeline</h3>
+        <div class="bar"><i></i><i></i><i></i><span>Partner Portal</span><em>Powered by Bolt</em></div><h3>My Pipeline</h3>
         <ul>{pipeline.map(([l, bg, n, k, s, c]) => <li><span class="mk" aria-hidden="true" style={`background:${bg}`}>{l}</span><span><b>{n}</b><small>{k}</small></span><span class={`pill ${c}`}>{s}</span></li>)}</ul></div></div>
   </div></section>
 
-  <section class="section"><div class="wrap"><div class="head"><h2>A Full Range of <span class="hue">Funding Solutions</span></h2></div>
+  <section class="section"><div class="wrap"><div class="head"><h2>A Full Range of <span class="hue">Funding Solutions</span></h2><p class="pw"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 2L4.5 13.5h6L9.5 22l10-12.5h-6.5z"/></svg>Powered by Bolt</p></div>
     <ul class="fs">{funding.map(([n, c, t, d], i) => <li><Tile name={n} color={c} size={66} tilt={i % 2 ? 4 : -4} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
 </Base>
 <style>
   .section + .section { padding-top: var(--section) !important; } .head { max-width: 58rem; }
   .hero { padding-block: clamp(2.75rem,5.5vw,5rem) clamp(3.5rem,6vw,5.5rem); } .hero .wrap { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3rem clamp(2rem,5vw,5rem); align-items: center; } h1 { font-size: clamp(2.35rem,4.4vw,3.6rem); } .hero .lede { margin: 1.4rem 0 1.8rem; }
   .card, .win { position: relative; background: #fff; border-radius: 22px; box-shadow: 0 28px 56px -28px rgb(60 40 140 / .5); } .card { padding: 1.6rem 1.7rem 1.7rem; } .card h2 { font-size: 1.3rem; text-align: center; margin-bottom: 1.1rem; } .art { display: grid; grid-auto-rows: 1fr; gap: 1.5rem; } .art .card { display: flex; flex-direction: column; justify-content: center; }
+  .pw { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem 1.1rem .45rem .85rem; border-radius: 99px; background: linear-gradient(100deg, #1a5cff, #8a2bff 55%, #d1009a); color: #fff; font: 700 1rem/1.3 var(--display); } .hero .pw { margin-bottom: 1.1rem; } .head .pw { margin-top: 1rem; }
+  .bar em { margin-left: auto; padding-right: 4.2rem; font: 650 .9375rem/1.3 var(--body); color: #5b21b6; }
   .fl { position: absolute; z-index: 1; } .fl.a { top: -1.8rem; right: -1.4rem; } .fl.b { bottom: -1.3rem; left: -1.9rem; }
   .dl { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } b { display: block; font-weight: 720; } small { display: block; font-size: .9375rem; color: var(--ink-2); } .pill { flex: none; padding: .3rem .85rem; border-radius: 99px; font-weight: 650; font-size: .9375rem; } .pill.gold { background: #fff0bf; color: #6b4a00; } .pill.orange { background: #ffe9d3; color: #8a4200; } .pill.green { background: #dcf5e7; color: #0a5c33; } .pill.blue { background: #dfecfd; color: #154a99; }
   .st { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); text-align: center; font-weight: 650; font-size: .9375rem; margin-top: 1.4rem; } .st li { position: relative; } .st i { position: relative; z-index: 1; display: block; width: 30px; height: 30px; margin: 0 auto .45rem; border-radius: 50%; background: #fff; border: 4px solid #128f4e; }
@@ -67,5 +69,5 @@ const funding: [TileName, TileColor, string, string][] = [
   .fs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.1rem; } .fs li { text-align: center; background: #fff; border-radius: 20px; padding: 1.75rem 1.1rem 1.6rem; box-shadow: 0 20px 40px -30px rgb(60 40 140 / .55); border: 1px solid var(--line); } .fs h3 { font-size: 1.1875rem; margin: 1.1rem 0 .4rem; }
   @media (max-width: 64rem) { .fs { grid-template-columns: repeat(2, minmax(0,1fr)); } .why { grid-template-columns: repeat(2, minmax(0,1fr)); } }
   @media (max-width: 58rem) { .hero .wrap, .tk { grid-template-columns: minmax(0,1fr); } .art { max-width: 38rem; } }
-  @media (max-width: 38rem) { .why { grid-template-columns: minmax(0,1fr); } .fs { gap: .75rem; } .fs li { padding: 1.35rem .7rem 1.25rem; } .fs h3 { font-size: 1.0625rem; } .fs p { font-size: .9375rem; } .art { gap: 2rem; } .card { padding-inline: 1.1rem; } .fl.a { right: -.5rem; } .fl.b { left: -.4rem; } .fl :global(.tile) { font-size: 54px !important; } .win ul, .win h3 { padding-inline: 1.1rem; } .win li { gap: .7rem; } .st { font-size: .8125rem; } .btn { width: 100%; } }
+  @media (max-width: 38rem) { .bar em { display: none; } .why { grid-template-columns: minmax(0,1fr); } .fs { gap: .75rem; } .fs li { padding: 1.35rem .7rem 1.25rem; } .fs h3 { font-size: 1.0625rem; } .fs p { font-size: .9375rem; } .art { gap: 2rem; } .card { padding-inline: 1.1rem; } .fl.a { right: -.5rem; } .fl.b { left: -.4rem; } .fl :global(.tile) { font-size: 54px !important; } .win ul, .win h3 { padding-inline: 1.1rem; } .win li { gap: .7rem; } .st { font-size: .8125rem; } .btn { width: 100%; } }
 </style>
