@@ -1,12 +1,12 @@
 **Effective Date:** December 25th, 2026
 
-These Terms of Service (the “Terms”) are a binding agreement between CredTech LLC, doing business as SubSort, an Alabama limited liability company (“SubSort,” “we,” “us,” or “our”), and the business or individual that creates an account or uses the Service (“Subscriber,” “you,” or “your”).
+These Terms of Service (the “Terms”) are a binding agreement between CredTech LLC, doing business as CredTech, an Alabama limited liability company (“CredTech,” “we,” “us,” or “our”), and the business or individual that creates an account or uses the Service (“Subscriber,” “you,” or “your”).
 
 PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT, A CLASS ACTION AND JURY TRIAL WAIVER (SECTION 18), A LIMITATION OF LIABILITY (SECTION 15), AND AN INDEMNIFICATION OBLIGATION (SECTION 16). BY CREATING AN ACCOUNT, CLICKING “I AGREE,” OR USING THE SERVICE, YOU AGREE TO THESE TERMS.
 
 ## The Service and Who May Use It
 
-**1.1 The Service.** SubSort provides a cloud-based customer relationship management platform for credit repair organizations and business funding companies. The platform includes tools to store and manage client records and documents, track credit reports and scores, manage business funding applications, and send text messages (SMS and MMS) and other communications (together with our website, software, APIs, and related services, the “Service”).
+**1.1 The Service.** CredTech provides a cloud-based customer relationship management platform for credit repair organizations and business funding companies. The platform includes tools to store and manage client records and documents, track credit reports and scores, manage business funding applications, and send text messages (SMS and MMS) and other communications (together with our website, software, APIs, and related services, the “Service”).
 
 **1.2 Business Use Only.** The Service is offered only to businesses and professionals for business purposes. It is not offered for personal, family, or household use. If you are creating an account for a company, you represent that you have authority to bind that company to these Terms, and “you” includes that company.
 
@@ -16,9 +16,9 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 **1.5 Subscriber’s Clients Are Not Parties.** Your customers, clients, applicants, and leads (“Clients”) are not parties to these Terms and are not our customers. Your relationship with your Clients is solely between you and them. Our handling of personal information is described in our Privacy Policy, which is incorporated into these Terms by reference.
 
-## SubSort Is a Technology Provider Only
+## CredTech Is a Technology Provider Only
 
-**2.1 No Credit Repair, Lending, or Legal Services.** SubSort provides software. We are not a credit repair organization, credit bureau, consumer reporting agency, lender, broker, funding source, collection agency, law firm, or financial adviser. We do not provide credit, legal, tax, financial, or compliance advice. We do not review, approve, or guarantee any dispute letter, contract, disclosure, application, advertisement, or message you create or send through the Service, including any template, sample, or automation we make available.
+**2.1 No Credit Repair, Lending, or Legal Services.** CredTech provides software. We are not a credit repair organization, credit bureau, consumer reporting agency, lender, broker, funding source, collection agency, law firm, or financial adviser. We do not provide credit, legal, tax, financial, or compliance advice. We do not review, approve, or guarantee any dispute letter, contract, disclosure, application, advertisement, or message you create or send through the Service, including any template, sample, or automation we make available.
 
 **2.2 No Outcomes.** We make no promise or representation about any credit score, credit report result, dispute outcome, funding approval, funding amount, or business result for you or your Clients.
 
@@ -34,11 +34,11 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 ## Your Data
 
-**4.1 Subscriber Data.** “Subscriber Data” means all information and content that you or your Authorized Users or Clients submit to or generate in the Service, including contact details, Social Security numbers, dates of birth, credit reports and scores, identification documents, bank statements, financial records, funding applications, and message content and logs. As between you and SubSort, you own Subscriber Data.
+**4.1 Subscriber Data.** “Subscriber Data” means all information and content that you or your Authorized Users or Clients submit to or generate in the Service, including contact details, Social Security numbers, dates of birth, credit reports and scores, identification documents, bank statements, financial records, funding applications, and message content and logs. As between you and CredTech, you own Subscriber Data.
 
-**4.2 Our Role.** For Subscriber Data about your Clients, you decide why and how the data is collected and used, and SubSort processes it on your behalf to provide the Service. We will use and disclose Subscriber Data only to provide, secure, support, and improve the Service, to comply with law, and as described in our Privacy Policy and these Terms. We do not sell Subscriber Data.
+**4.2 Our Role.** For Subscriber Data about your Clients, you decide why and how the data is collected and used, and CredTech processes it on your behalf to provide the Service. We will use and disclose Subscriber Data only to provide, secure, support, and improve the Service, to comply with law, and as described in our Privacy Policy and these Terms. We do not sell Subscriber Data.
 
-**4.3 License to Us.** You grant SubSort a non-exclusive, worldwide, royalty-free license to host, copy, transmit, display, and process Subscriber Data as needed to provide and support the Service and to perform our obligations. We may also create and use aggregated or de-identified data that does not identify you or any individual to operate, secure, and improve the Service.
+**4.3 License to Us.** You grant CredTech a non-exclusive, worldwide, royalty-free license to host, copy, transmit, display, and process Subscriber Data as needed to provide and support the Service and to perform our obligations. We may also create and use aggregated or de-identified data that does not identify you or any individual to operate, secure, and improve the Service.
 
 **4.4 Your Responsibilities for Client Data.** You represent and agree that:
 
@@ -60,7 +60,7 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 ## Text Messaging (SMS and MMS)
 
-**5.1 Two Uses.** The Service supports (i) messages that SubSort sends directly to Subscribers and Authorized Users about the Service, such as account alerts, security codes, billing notices, and support (“Direct Messages”); and (ii) messages that you send to your Clients through the Service (“Subscriber-to-Client Messages”). For Subscriber-to-Client Messages, you are the sender and the party responsible for the message, its content, its recipients, and the consent behind it. SubSort is only the technology provider that transmits the message.
+**5.1 Two Uses.** The Service supports (i) messages that CredTech sends directly to Subscribers and Authorized Users about the Service, such as account alerts, security codes, billing notices, and support (“Direct Messages”); and (ii) messages that you send to your Clients through the Service (“Subscriber-to-Client Messages”). For Subscriber-to-Client Messages, you are the sender and the party responsible for the message, its content, its recipients, and the consent behind it. CredTech is only the technology provider that transmits the message.
 
 **5.2 Consent Required.** You must not send any message through the Service unless you have first obtained, and can prove, the recipient’s prior express consent in the form the law requires for that type of message. For any marketing or promotional message, that means prior express written consent that includes the disclosures the law requires. Consent for one company, brand, or purpose does not cover another. You must not rely on consent that was collected by a third party for different senders, purchased, rented, or obtained from a shared or lead-generation form, and you must not text numbers you obtained from a list of unknown origin.
 
@@ -76,9 +76,9 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 **5.8 Prohibited Message Content.** You must not send through the Service any message that is unlawful, deceptive, harassing, or threatening, or that contains or promotes: (i) content that falsely promises credit repair, credit score, or funding results; (ii) illegal or unlicensed activity; (iii) phishing, malware, or attempts to obtain credentials by deception; (iv) adult content, hate speech, illegal drugs, firearms, or other content that carriers prohibit; (v) high-risk financial offers that carriers prohibit, such as payday loans or similar products, unless your registered campaign and applicable carrier rules permit them; or (vi) content that hides the sender’s identity, uses unauthorized shortened links to disguise destinations, or spoofs another sender.
 
-**5.9 Mobile Information.** SubSort will not sell, rent, or share mobile phone numbers or text-messaging opt-in data and consent with third parties or affiliates for their marketing or promotional purposes. Text messaging opt-in data and consent will not be shared with any third parties, excluding aggregators and providers of the text message services (and others that are needed to deliver the messages or as required by law). You must treat your Clients’ mobile information the same way and must not use the Service to sell, rent, or share opt-in data for third-party marketing.
+**5.9 Mobile Information.** CredTech will not sell, rent, or share mobile phone numbers or text-messaging opt-in data and consent with third parties or affiliates for their marketing or promotional purposes. Text messaging opt-in data and consent will not be shared with any third parties, excluding aggregators and providers of the text message services (and others that are needed to deliver the messages or as required by law). You must treat your Clients’ mobile information the same way and must not use the Service to sell, rent, or share opt-in data for third-party marketing.
 
-**5.10 Direct Messages from SubSort.** By providing a mobile number and opting in, you agree that SubSort may send you Direct Messages. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Opting out of Direct Messages may limit features, such as security codes and alerts, that depend on texting. Consent to Direct Messages is not a condition of buying any product or service from us except where texting is needed to deliver a feature you request, such as multi-factor authentication.
+**5.10 Direct Messages from CredTech.** By providing a mobile number and opting in, you agree that CredTech may send you Direct Messages. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Opting out of Direct Messages may limit features, such as security codes and alerts, that depend on texting. Consent to Direct Messages is not a condition of buying any product or service from us except where texting is needed to deliver a feature you request, such as multi-factor authentication.
 
 **5.11 Carrier Disclaimer.** Message delivery is not guaranteed. Carriers are not liable for delayed or undelivered messages. Delivery depends on carrier networks, device settings, and filtering that we do not control.
 
@@ -138,7 +138,7 @@ PLEASE READ THESE TERMS CAREFULLY. THEY CONTAIN A BINDING ARBITRATION AGREEMENT,
 
 ## Intellectual Property
 
-**10.1 Our Property.** SubSort and its licensors own all rights in the Service, including software, design, text, graphics, trademarks, and documentation. These Terms give you only a limited, non-exclusive, non-transferable, revocable right to use the Service during the term for your internal business operations. All other rights are reserved.
+**10.1 Our Property.** CredTech and its licensors own all rights in the Service, including software, design, text, graphics, trademarks, and documentation. These Terms give you only a limited, non-exclusive, non-transferable, revocable right to use the Service during the term for your internal business operations. All other rights are reserved.
 
 **10.2 Feedback.** If you give us suggestions or feedback, we may use them without restriction or payment.
 
@@ -162,7 +162,7 @@ The Service may link to or rely on third-party services, including messaging pro
 
 ## Disclaimers
 
-**13.1 As-Is.** THE SERVICE, AND ALL TEMPLATES, CONTENT, AND INTEGRATIONS, ARE PROVIDED “AS IS” AND “AS AVAILABLE.” TO THE FULLEST EXTENT THE LAW ALLOWS, SUBSORT AND ITS AFFILIATES, SUPPLIERS, AND LICENSORS DISCLAIM ALL WARRANTIES, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AND ANY WARRANTY ARISING FROM COURSE OF DEALING OR USAGE.
+**13.1 As-Is.** THE SERVICE, AND ALL TEMPLATES, CONTENT, AND INTEGRATIONS, ARE PROVIDED “AS IS” AND “AS AVAILABLE.” TO THE FULLEST EXTENT THE LAW ALLOWS, CREDTECH AND ITS AFFILIATES, SUPPLIERS, AND LICENSORS DISCLAIM ALL WARRANTIES, EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, AND ANY WARRANTY ARISING FROM COURSE OF DEALING OR USAGE.
 
 **13.2 No Compliance Warranty.** WE DO NOT WARRANT THAT THE SERVICE, OR YOUR USE OF IT, WILL COMPLY WITH ANY LAW THAT APPLIES TO YOU, INCLUDING CONSUMER PROTECTION, CREDIT REPAIR, CREDIT REPORTING, LENDING, OR TEXT MESSAGING LAWS, OR THAT ANY MESSAGE WILL BE DELIVERED OR ANY REGISTRATION APPROVED.
 
@@ -172,17 +172,17 @@ We may offer features labeled beta, preview, or similar. They are provided as is
 
 ## Limitation of Liability
 
-**15.1 Exclusion of Certain Damages.** TO THE FULLEST EXTENT THE LAW ALLOWS, SUBSORT AND ITS AFFILIATES, OFFICERS, MEMBERS, MANAGERS, EMPLOYEES, CONTRACTORS, SUPPLIERS, AND LICENSORS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, BUSINESS, GOODWILL, OR DATA, OR COST OF SUBSTITUTE SERVICES, ARISING OUT OF OR RELATED TO THE SERVICE OR THESE TERMS, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STATUTE, OR OTHERWISE, EVEN IF ADVISED OF THE POSSIBILITY OF THOSE DAMAGES.
+**15.1 Exclusion of Certain Damages.** TO THE FULLEST EXTENT THE LAW ALLOWS, CREDTECH AND ITS AFFILIATES, OFFICERS, MEMBERS, MANAGERS, EMPLOYEES, CONTRACTORS, SUPPLIERS, AND LICENSORS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, BUSINESS, GOODWILL, OR DATA, OR COST OF SUBSTITUTE SERVICES, ARISING OUT OF OR RELATED TO THE SERVICE OR THESE TERMS, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STATUTE, OR OTHERWISE, EVEN IF ADVISED OF THE POSSIBILITY OF THOSE DAMAGES.
 
-**15.2 Cap.** TO THE FULLEST EXTENT THE LAW ALLOWS, THE TOTAL LIABILITY OF SUBSORT AND ITS AFFILIATES, OFFICERS, MEMBERS, MANAGERS, EMPLOYEES, CONTRACTORS, SUPPLIERS, AND LICENSORS FOR ALL CLAIMS ARISING OUT OF OR RELATED TO THE SERVICE OR THESE TERMS WILL NOT EXCEED THE FEES YOU PAID TO SUBSORT FOR THE SERVICE DURING THE TWELVE (12) MONTHS BEFORE THE EVENT THAT FIRST GAVE RISE TO THE CLAIM.
+**15.2 Cap.** TO THE FULLEST EXTENT THE LAW ALLOWS, THE TOTAL LIABILITY OF CREDTECH AND ITS AFFILIATES, OFFICERS, MEMBERS, MANAGERS, EMPLOYEES, CONTRACTORS, SUPPLIERS, AND LICENSORS FOR ALL CLAIMS ARISING OUT OF OR RELATED TO THE SERVICE OR THESE TERMS WILL NOT EXCEED THE FEES YOU PAID TO CREDTECH FOR THE SERVICE DURING THE TWELVE (12) MONTHS BEFORE THE EVENT THAT FIRST GAVE RISE TO THE CLAIM.
 
-**15.3 Specific Exclusions.** WITHOUT LIMITING THIS SECTION, SUBSORT IS NOT LIABLE FOR: (i) ANY CLAIM, FINE, STATUTORY DAMAGES, OR PENALTY ARISING FROM MESSAGES YOU SEND OR FROM THE LACK OF CONSENT FOR THOSE MESSAGES, INCLUDING UNDER THE TELEPHONE CONSUMER PROTECTION ACT OR ANY STATE TEXTING LAW; (ii) ANY CLAIM BY YOUR CLIENTS OR REGULATORS ABOUT YOUR SERVICES, FEES, ADVERTISING, CONTRACTS, OR PRACTICES; (iii) INACCURATE, INCOMPLETE, OR UNAVAILABLE INFORMATION FROM CREDIT BUREAUS OR OTHER THIRD-PARTY SOURCES; (iv) UNAUTHORIZED ACCESS RESULTING FROM YOUR OR YOUR AUTHORIZED USERS’ FAILURE TO PROTECT CREDENTIALS OR DEVICES; OR (v) EVENTS OUTSIDE OUR REASONABLE CONTROL.
+**15.3 Specific Exclusions.** WITHOUT LIMITING THIS SECTION, CREDTECH IS NOT LIABLE FOR: (i) ANY CLAIM, FINE, STATUTORY DAMAGES, OR PENALTY ARISING FROM MESSAGES YOU SEND OR FROM THE LACK OF CONSENT FOR THOSE MESSAGES, INCLUDING UNDER THE TELEPHONE CONSUMER PROTECTION ACT OR ANY STATE TEXTING LAW; (ii) ANY CLAIM BY YOUR CLIENTS OR REGULATORS ABOUT YOUR SERVICES, FEES, ADVERTISING, CONTRACTS, OR PRACTICES; (iii) INACCURATE, INCOMPLETE, OR UNAVAILABLE INFORMATION FROM CREDIT BUREAUS OR OTHER THIRD-PARTY SOURCES; (iv) UNAUTHORIZED ACCESS RESULTING FROM YOUR OR YOUR AUTHORIZED USERS’ FAILURE TO PROTECT CREDENTIALS OR DEVICES; OR (v) EVENTS OUTSIDE OUR REASONABLE CONTROL.
 
 **15.4 Basis of the Bargain.** You agree that these limits are a fair allocation of risk, that our Fees reflect this allocation, and that they apply even if a limited remedy fails of its essential purpose. Some jurisdictions do not allow certain limitations, so some of these limits may not apply to you to the extent prohibited by law. Nothing in these Terms limits liability that cannot be limited by law, including liability for fraud or willful misconduct.
 
 ## Indemnification
 
-**16.1 Your Indemnity.** You will defend, indemnify, and hold harmless SubSort, its affiliates, and its and their officers, members, managers, employees, contractors, and agents from and against all claims, demands, investigations, losses, liabilities, damages, fines, penalties, settlements, costs, and expenses (including reasonable attorneys’ fees) arising out of or related to: (i) your or your Authorized Users’ use of the Service; (ii) Subscriber Data and the way you collected, obtained, or used it; (iii) any message sent through your account, including any claim that you lacked consent or violated the Telephone Consumer Protection Act, a state texting law, or carrier or registry rules; (iv) your services, fees, contracts, advertising, or dealings with your Clients; (v) your breach of these Terms or of any law; or (vi) any claim by a Client, carrier, credit bureau, data provider, regulator, or other third party relating to any of the above.
+**16.1 Your Indemnity.** You will defend, indemnify, and hold harmless CredTech, its affiliates, and its and their officers, members, managers, employees, contractors, and agents from and against all claims, demands, investigations, losses, liabilities, damages, fines, penalties, settlements, costs, and expenses (including reasonable attorneys’ fees) arising out of or related to: (i) your or your Authorized Users’ use of the Service; (ii) Subscriber Data and the way you collected, obtained, or used it; (iii) any message sent through your account, including any claim that you lacked consent or violated the Telephone Consumer Protection Act, a state texting law, or carrier or registry rules; (iv) your services, fees, contracts, advertising, or dealings with your Clients; (v) your breach of these Terms or of any law; or (vi) any claim by a Client, carrier, credit bureau, data provider, regulator, or other third party relating to any of the above.
 
 **16.2 Procedure.** We will give you prompt notice of any claim (but a delay relieves you only to the extent you are actually harmed by it) and reasonable cooperation at your expense. You may control the defense, but you may not settle any claim in a way that imposes any obligation or admission on us without our written consent. We may participate with our own counsel at our own cost.
 
@@ -194,9 +194,9 @@ These Terms, and any dispute arising out of or relating to them or the Service, 
 
 PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS, INCLUDING YOUR RIGHT TO GO TO COURT.
 
-**18.1 Agreement to Arbitrate.** Except for the claims listed in Section 18.8, you and SubSort agree that any dispute, claim, or controversy arising out of or relating to these Terms, the Privacy Policy, or the Service, including its formation, interpretation, breach, termination, enforceability, or scope, and including claims in contract, tort, statute, or otherwise (“Dispute”), will be resolved exclusively by final and binding arbitration and not in court.
+**18.1 Agreement to Arbitrate.** Except for the claims listed in Section 18.8, you and CredTech agree that any dispute, claim, or controversy arising out of or relating to these Terms, the Privacy Policy, or the Service, including its formation, interpretation, breach, termination, enforceability, or scope, and including claims in contract, tort, statute, or otherwise (“Dispute”), will be resolved exclusively by final and binding arbitration and not in court.
 
-**18.2 Informal Resolution First.** Before starting an arbitration, the party raising the Dispute must send a written notice describing the Dispute and the relief sought. The notice to SubSort must be sent to support@credtech.com and 2835 Zelda Road Ste 2, Montgomery, AL 36106. The parties will negotiate in good faith for at least 30 days after the notice is received. No arbitration may be filed during that period, and any time limit is paused while the parties negotiate.
+**18.2 Informal Resolution First.** Before starting an arbitration, the party raising the Dispute must send a written notice describing the Dispute and the relief sought. The notice to CredTech must be sent to support@credtech.com and 2835 Zelda Road Ste 2, Montgomery, AL 36106. The parties will negotiate in good faith for at least 30 days after the notice is received. No arbitration may be filed during that period, and any time limit is paused while the parties negotiate.
 
 **18.3 Rules and Administrator.** Arbitration will be administered by the American Arbitration Association (“AAA”) under its Commercial Arbitration Rules in effect when the arbitration is started, as modified by this Section. If the AAA is unavailable, the parties will agree on another administrator, or a court will appoint one. The arbitration will be heard by a single neutral arbitrator who is a licensed attorney.
 
@@ -206,9 +206,9 @@ PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS, INCLUDING YOUR
 
 **18.6 Powers and Costs.** The arbitrator must apply the governing law in Section 17 and the limits in these Terms, including Sections 15 and 16, and may award only relief that a court could award to the individual party. The arbitrator must issue a reasoned written decision. Judgment on the award may be entered in any court with jurisdiction. Each party pays its own attorneys’ fees and costs, and the AAA’s fees and the arbitrator’s compensation will be allocated under the AAA rules, except that the arbitrator may award fees and costs to the prevailing party where the law or these Terms (including Sections 8.4 and 16) allow.
 
-**18.7 Class Action and Jury Waiver.** TO THE FULLEST EXTENT THE LAW ALLOWS, YOU AND SUBSORT EACH AGREE THAT DISPUTES WILL BE BROUGHT ONLY IN AN INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS, COLLECTIVE, CONSOLIDATED, REPRESENTATIVE, OR PRIVATE ATTORNEY GENERAL PROCEEDING. THE ARBITRATOR MAY NOT CONSOLIDATE CLAIMS OF MORE THAN ONE PERSON OR PRESIDE OVER ANY FORM OF CLASS OR REPRESENTATIVE PROCEEDING. IF THIS WAIVER IS FOUND UNENFORCEABLE AS TO A CLAIM, THAT CLAIM (AND ONLY THAT CLAIM) WILL BE SEVERED AND DECIDED IN COURT UNDER SECTION 19, AND ALL OTHER CLAIMS WILL STAY IN ARBITRATION. TO THE FULLEST EXTENT THE LAW ALLOWS, EACH PARTY KNOWINGLY AND VOLUNTARILY WAIVES ANY RIGHT TO A TRIAL BY JURY FOR ANY DISPUTE THAT IS HEARD IN COURT.
+**18.7 Class Action and Jury Waiver.** TO THE FULLEST EXTENT THE LAW ALLOWS, YOU AND CREDTECH EACH AGREE THAT DISPUTES WILL BE BROUGHT ONLY IN AN INDIVIDUAL CAPACITY AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY CLASS, COLLECTIVE, CONSOLIDATED, REPRESENTATIVE, OR PRIVATE ATTORNEY GENERAL PROCEEDING. THE ARBITRATOR MAY NOT CONSOLIDATE CLAIMS OF MORE THAN ONE PERSON OR PRESIDE OVER ANY FORM OF CLASS OR REPRESENTATIVE PROCEEDING. IF THIS WAIVER IS FOUND UNENFORCEABLE AS TO A CLAIM, THAT CLAIM (AND ONLY THAT CLAIM) WILL BE SEVERED AND DECIDED IN COURT UNDER SECTION 19, AND ALL OTHER CLAIMS WILL STAY IN ARBITRATION. TO THE FULLEST EXTENT THE LAW ALLOWS, EACH PARTY KNOWINGLY AND VOLUNTARILY WAIVES ANY RIGHT TO A TRIAL BY JURY FOR ANY DISPUTE THAT IS HEARD IN COURT.
 
-**18.8 Exceptions.** This Section does not require arbitration of: (i) a claim by either party for injunctive or other equitable relief to stop or prevent the actual or threatened infringement or misuse of intellectual property, the Service, or confidential information, or to protect data security; (ii) a claim by SubSort to collect unpaid Fees, which SubSort may bring either in arbitration or in court in the venue stated in Section 19; or (iii) an individual claim that qualifies for small claims court and stays in that court. Either party may ask a court for temporary or interim relief to preserve the status quo while an arbitration is pending without waiving the right to arbitrate.
+**18.8 Exceptions.** This Section does not require arbitration of: (i) a claim by either party for injunctive or other equitable relief to stop or prevent the actual or threatened infringement or misuse of intellectual property, the Service, or confidential information, or to protect data security; (ii) a claim by CredTech to collect unpaid Fees, which CredTech may bring either in arbitration or in court in the venue stated in Section 19; or (iii) an individual claim that qualifies for small claims court and stays in that court. Either party may ask a court for temporary or interim relief to preserve the status quo while an arbitration is pending without waiving the right to arbitrate.
 
 **18.9 Confidentiality.** Except as needed to enforce an award, to comply with law, or to obtain advice from professional advisers, the parties will keep the existence, content, and result of any arbitration confidential.
 
@@ -216,7 +216,7 @@ PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS, INCLUDING YOUR
 
 ## Venue and Jurisdiction for Court Proceedings
 
-For any Dispute that is not subject to arbitration, or any action to compel arbitration, to confirm, vacate, or enforce an award, or to seek interim relief as allowed in Section 18.8, you and SubSort each consent to the exclusive jurisdiction and venue of the state courts located in Montgomery County, Alabama, and the United States District Court for the Middle District of Alabama, and waive any objection based on inconvenient forum or lack of personal jurisdiction.
+For any Dispute that is not subject to arbitration, or any action to compel arbitration, to confirm, vacate, or enforce an award, or to seek interim relief as allowed in Section 18.8, you and CredTech each consent to the exclusive jurisdiction and venue of the state courts located in Montgomery County, Alabama, and the United States District Court for the Middle District of Alabama, and waive any objection based on inconvenient forum or lack of personal jurisdiction.
 
 ## Changes to These Terms and the Service
 
@@ -226,7 +226,7 @@ For any Dispute that is not subject to arbitration, or any action to compel arbi
 
 ## General
 
-**21.1 Entire Agreement.** These Terms, the Privacy Policy, any order or plan, and any data processing addendum we sign with you are the entire agreement between you and SubSort about the Service and replace all earlier agreements and understandings on that subject. If there is a conflict, the order of priority is: (i) any signed addendum, (ii) these Terms, (iii) your order or plan, and (iv) the Privacy Policy, except on privacy matters, where the Privacy Policy controls.
+**21.1 Entire Agreement.** These Terms, the Privacy Policy, any order or plan, and any data processing addendum we sign with you are the entire agreement between you and CredTech about the Service and replace all earlier agreements and understandings on that subject. If there is a conflict, the order of priority is: (i) any signed addendum, (ii) these Terms, (iii) your order or plan, and (iv) the Privacy Policy, except on privacy matters, where the Privacy Policy controls.
 
 **21.2 Notices.** We may give notice to you by email to the address on your account, through the Service, or by mail. You must send legal notices to us at support@credtech.com and 2835 Zelda Road Ste 2, Montgomery, AL 36106.
 
@@ -236,10 +236,10 @@ For any Dispute that is not subject to arbitration, or any action to compel arbi
 
 **21.5 Severability; Waiver.** If any provision is held unenforceable, it will be enforced to the maximum extent permitted and the remaining provisions stay in effect. Failure to enforce a provision is not a waiver.
 
-**21.6 Relationship.** The parties are independent contractors. These Terms create no partnership, joint venture, agency, employment, or fiduciary relationship. There are no third-party beneficiaries, except that SubSort’s affiliates and personnel may enforce Sections 13, 15, and 16.
+**21.6 Relationship.** The parties are independent contractors. These Terms create no partnership, joint venture, agency, employment, or fiduciary relationship. There are no third-party beneficiaries, except that CredTech’s affiliates and personnel may enforce Sections 13, 15, and 16.
 
 **21.7 Electronic Agreement.** You agree to enter into these Terms electronically and to receive notices electronically. Your clicking “I agree” or using the Service is your signature.
 
 **21.8 Export and Sanctions.** You will not use the Service in violation of U.S. export control or sanctions laws.
 
-**21.9 Contact.** Questions about these Terms may be sent to CredTech LLC DBA SubSort, 2835 Zelda Road Ste 2 Montgomery, AL 36106 support@credtech.com. (800) 674-9027
+**21.9 Contact.** Questions about these Terms may be sent to CredTech LLC DBA CredTech, 2835 Zelda Road Ste 2 Montgomery, AL 36106 support@credtech.com. (800) 674-9027

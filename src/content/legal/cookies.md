@@ -1,6 +1,6 @@
 **Effective Date:** December 26, 2026
 
-This Cookie Policy explains how CredTech LLC (“SubSort,” “we,” “us,” or “our”) uses cookies and similar technologies on this website. It covers the public website only. It should be read together with our Privacy Policy.
+This Cookie Policy explains how CredTech LLC (“CredTech,” “we,” “us,” or “our”) uses cookies and similar technologies on this website. It covers the public website only. It should be read together with our Privacy Policy.
 
 **The short version:** this website does not set cookies, and it does not use advertising or analytics trackers. It keeps a small amount of information in your own browser while your tab is open, so that the site works properly.
 
@@ -34,9 +34,9 @@ Like almost every website, ours runs on servers provided by a hosting company. T
 
 Some pages link to other websites, including those of our affiliated companies, Bolt Funding and RentReport. Those websites have their own policies and may use cookies. This Policy does not apply to them.
 
-## The SubSort Platform
+## The CredTech Platform
 
-When customer accounts are available, the SubSort platform will need cookies or similar technologies to log you in, keep your session secure, and remember your settings. Those are necessary for the platform to work. We will update this Policy to describe them before they are used.
+When customer accounts are available, the CredTech platform will need cookies or similar technologies to log you in, keep your session secure, and remember your settings. Those are necessary for the platform to work. We will update this Policy to describe them before they are used.
 
 ## If We Add Other Cookies
 
