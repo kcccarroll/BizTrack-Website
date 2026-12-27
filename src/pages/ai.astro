@@ -6,15 +6,17 @@ import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import { u } from '~/config/site';
 const go = u('/get-started/');
 type Card = [TileName, TileColor, string, string];
-const does: Card[] = [['sign', 'blue', 'Write', 'Emails, client updates, follow-ups and social posts, ready to edit and send.'], ['report', 'purple', 'Read', 'Attach a PDF, Word, Excel or picture file and get the key points in plain words.'], ['live', 'teal', 'Research', 'Search the web for answers, with links to where they came from.'], ['brand', 'pink', 'Create', 'Describe an image and get one made for your ads, posts and presentations.']];
+const pitch = ['“AI-powered” on the website, and nothing to try', 'A help bot that only answers support questions', 'A separate tool with another login'];
+const real = ['A real AI chat inside every person’s account', 'Writes, reads documents, searches the web and creates images', 'One login, in both the Credit Repair and Business Funding CRM'];
+const demos: [string, TileName, TileColor, string, string][] = [['create', 'brand', 'pink', 'Create an Image', 'Make a “Now Open” image for a bakery we just helped fund.'], ['write', 'sign', 'blue', 'Write a Message', 'Write a friendly reminder to a client who still owes us two bank statements.'], ['read', 'report', 'purple', 'Read a Document', 'What stands out in this loan offer?'], ['research', 'live', 'teal', 'Search the Web', 'How long does a credit bureau have to look into a dispute?']];
 const uses: [string, string, string[]][] = [['credit', 'Credit Repair', ['Write a welcome email for a new client', 'Explain a charge-off in plain words', 'Remind a client about missing documents', 'Turn my notes into a progress update']], ['fund', 'Business Funding', ['Compare the terms of three loan offers', 'Follow up with a client who went quiet', 'Summarize a lender’s guidelines', 'Create an image for our next post']]];
 const control: Card[] = [['lock', 'purple', 'Private Conversations', 'Each person sees only their own chats. Conversations and files are encrypted.'], ['check', 'green', 'You Have the Final Say', 'It never sends anything or changes a record. Your team decides what to use.'], ['wallet', 'gold', 'Simple Credits', 'See what your team uses, and set a monthly limit for each person.'], ['shield', 'blue', 'Your Data Stays Yours', 'It sees only what you type or attach, and we don’t use it to train AI models.']];
 const tilt = (i: number) => (i % 2 ? 5 : -5);
 ---
-<Base title="True AI" description="The AI assistant inside your CRM. Write emails, read documents, search the web and create images for your credit repair and business funding work." crumbs={[{ label: 'True AI', href: '/ai/' }]} footer={false}>
+<Base title="True AI" description="Not a marketing pitch. Real AI chat inside every account, in both the Credit Repair and Business Funding CRM: write, read, research and create images." crumbs={[{ label: 'True AI', href: '/ai/' }]} footer={false}>
   <section class="hero wash"><div class="wrap">
-    <div><h1>True AI, <span class="hue">Built Into Your CRM</span></h1>
-      <p class="lede">Ask a question, attach a document or describe an image. Your answer is ready in seconds, right where your team already works.</p>
+    <div><h1>Not a Marketing Pitch. <span class="hue">True AI.</span></h1>
+      <p class="lede">Most companies talk about AI. We put it to work. Everyone on your team gets a real AI chat inside their own account, ready to talk, write, research and create images.</p>
       <a class="btn fill" href={go}>Get Started<Icon name="arrow" size={20} /></a></div>
     <div class="stage" role="img" aria-label="Sample conversation: a request for a follow-up email, and the draft the assistant wrote."><div class="win" aria-hidden="true">
       <p class="bar"><b>Finezo AI</b></p>
@@ -24,13 +26,27 @@ const tilt = (i: number) => (i % 2 ? 5 : -5);
       <span class="fl a"><Tile name="ai" color="purple" size={88} tilt={7} /></span><span class="fl b"><Tile name="chat" color="blue" size={72} tilt={-7} /></span></div>
   </div></section>
 
-  <section class="section"><div class="wrap"><div class="head"><h2>One Assistant. <span class="hue">Four Ways to Save Time.</span></h2></div>
-    <ul class="four">{does.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={82} tilt={tilt(i)} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2>There Is AI in the Ad. <span class="hue">Then There Is True AI.</span></h2></div>
+    <div class="vs"><div class="old"><h3>AI as a Marketing Pitch</h3><ul>{pitch.map((x) => <li>{x}</li>)}</ul></div><div class="new"><h3>True AI in Finezo</h3><ul>{real.map((x) => <li>{x}</li>)}</ul></div></div></div></section>
 
-  <section class="section wash"><div class="wrap"><div class="head"><h2>Just Ask. <span class="hue">Here Are a Few Ideas.</span></h2></div>
+  <section class="section wash" id="see-it"><div class="wrap"><div class="head"><h2>Don’t Take Our Word for It. <span class="hue">See It Work.</span></h2><p class="sub">Pick one to see a sample conversation.</p></div>
+    <div class="demo" data-demo>
+      <div class="picks" role="tablist" aria-label="Sample conversations">{demos.map(([id, n, c, t], i) => <button type="button" role="tab" id={`t-${id}`} aria-controls={`p-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><Tile name={n} color={c} size={52} /><span>{t}</span></button>)}</div>
+      <div class="win"><p class="bar"><b>Finezo AI</b></p>
+        {demos.map(([id, , , , q], i) => <div class="talk" role="tabpanel" id={`p-${id}`} aria-labelledby={`t-${id}`} hidden={i !== 0}>
+          {id === 'read' && <p class="file"><Tile name="report" color="coral" size={34} /><span>Sample Loan Offer.pdf</span></p>}
+          <p class="me">{q}</p><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p>
+          <div class="ai">
+            {id === 'write' && <><b>Subject: Two Quick Items to Keep You Moving</b><p>Hi Maria,</p><p>We’re almost ready to send your application. We just need your last two business bank statements. You can upload them from your phone in about a minute.</p><p>Thank you!</p></>}
+            {id === 'read' && <><p>Three things to look at before your client signs:</p><ul><li><b>Total cost:</b> $50,000 funded, $62,500 paid back.</li><li><b>Payments:</b> taken from the bank account every business day.</li><li><b>Paying early:</b> the offer shows no discount, so ask the lender.</li></ul><p>Want me to write that question to the lender?</p></>}
+            {id === 'research' && <><p>In most cases, 30 days from when the bureau receives the dispute. It can be up to 45 days in some situations, such as when the consumer sends more information during the review.</p><p class="src">Source: Consumer Financial Protection Bureau</p></>}
+            {id === 'create' && <><p>Here’s your image. Want a different color or a square version?</p><svg class="pic" viewBox="0 0 560 300" role="img" aria-label="Sample image of a bakery storefront with a Now Open sign"><defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd9a8"/><stop offset=".5" stop-color="#ffb3c9"/><stop offset="1" stop-color="#b79bff"/></linearGradient></defs><rect width="560" height="300" rx="18" fill="url(#sky)"/><circle cx="462" cy="70" r="34" fill="#fff3c9"/><path d="M0 262h560v20a18 18 0 01-18 18H18a18 18 0 01-18-18z" fill="#6a4bb8"/><rect x="130" y="92" width="300" height="172" rx="6" fill="#fff6ea"/><rect x="150" y="164" width="150" height="76" rx="6" fill="#7fd0ea"/><path d="M150 214h150v20a6 6 0 01-6 6H156a6 6 0 01-6-6z" fill="#c98343"/><g fill="#f3b65f"><ellipse cx="182" cy="207" rx="21" ry="12"/><ellipse cx="226" cy="207" rx="21" ry="12"/><ellipse cx="270" cy="207" rx="21" ry="12"/></g><rect x="326" y="160" width="78" height="104" rx="6" fill="#8a3f7a"/><rect x="338" y="172" width="54" height="52" rx="4" fill="#ffe3b0"/><circle cx="392" cy="240" r="4" fill="#ffd36b"/><g stroke="#d85c86" stroke-width="1"><path d="M116 108h41v24a20 20 0 01-41 0z" fill="#ef5f8f"/><path d="M157 108h41v24a20 20 0 01-41 0z" fill="#fff"/><path d="M198 108h41v24a20 20 0 01-41 0z" fill="#ef5f8f"/><path d="M239 108h41v24a20 20 0 01-41 0z" fill="#fff"/><path d="M280 108h41v24a20 20 0 01-41 0z" fill="#ef5f8f"/><path d="M321 108h41v24a20 20 0 01-41 0z" fill="#fff"/><path d="M362 108h41v24a20 20 0 01-41 0z" fill="#ef5f8f"/><path d="M403 108h41v24a20 20 0 01-41 0z" fill="#fff"/></g><rect x="172" y="42" width="216" height="58" rx="12" fill="#4b1f7a"/><text x="280" y="81" text-anchor="middle" font-size="31" font-weight="800" font-family="sans-serif" fill="#ffe9b8">NOW OPEN</text></svg></>}
+          </div></div>)}</div></div></div></section>
+
+  <section class="section"><div class="wrap"><div class="head"><h2>In Every Account. <span class="hue">In Both CRMs.</span></h2><p class="sub">Each person can ask for things like these, right where they already work.</p></div>
     <div class="two">{uses.map(([id, t, l]) => <div class={id}><h3>{t}</h3><ul>{l.map((x) => <li>“{x}”</li>)}</ul></div>)}</div></div></section>
 
-  <section class="section"><div class="wrap"><div class="head"><h2>Powerful AI. <span class="hue">You Stay in Control.</span></h2></div>
+  <section class="section wash"><div class="wrap"><div class="head"><h2>Powerful AI. <span class="hue">You Stay in Control.</span></h2></div>
     <ul class="four">{control.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={82} tilt={tilt(i)} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
 
   <section class="section end"><div class="wrap"><div class="band"><div><h2>Put True AI to Work for Your Team</h2><a class="btn" href={go}>Get Started<Icon name="arrow" size={20} /></a></div><div class="trio" aria-hidden="true"><Tile name="ai" color="purple" size={132} tilt={-6} /><Tile name="sign" color="blue" size={92} tilt={8} /><Tile name="brand" color="pink" size={92} tilt={-9} /></div></div></div></section>
@@ -42,9 +58,42 @@ const tilt = (i: number) => (i % 2 ? 5 : -5);
   .talk { display: grid; gap: 1.2rem; padding: 1.6rem clamp(1.1rem,2.2vw,1.8rem) 1.2rem; line-height: 1.55; } .me { justify-self: end; max-width: 85%; padding: .85rem 1.15rem; border-radius: 18px 18px 4px 18px; background: #e9dfff; color: #2b1460; font-weight: 550; } .ai p { margin-top: .7rem; } .ask { display: flex; align-items: center; justify-content: space-between; margin: 0 clamp(1.1rem,2.2vw,1.8rem) 1.7rem; padding: .7rem .7rem .7rem 1.2rem; border: 1px solid #d9d4ee; border-radius: 16px; background: #f7f5fe; color: var(--ink-2); } .ask span { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: #6a2be0; color: #fff; }
   .four { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 4.25rem 1.3rem; padding-top: 2.5rem; } .four li { margin: 0; text-align: center; padding: 0 1.3rem 1.9rem; border-radius: 22px; background: radial-gradient(var(--dot) 1.5px, transparent 1.7px) 0 0 / 18px 18px, var(--bg); } .four :global(.tile) { margin-top: -.5em; } .four h3 { margin: 1rem 0 .55rem; } .four p { color: var(--ink-2); line-height: 1.5; text-wrap: balance; }
   .green { --bg: #e3f8ec; --dot: #bfe9d0; } .blue { --bg: #e3effe; --dot: #bfd8fb; } .teal { --bg: #dff6f7; --dot: #b3e4e7; } .gold { --bg: #fff5d6; --dot: #fae0a0; } .purple { --bg: #f0e9ff; --dot: #d6c5ff; } .pink { --bg: #ffe8f4; --dot: #ffc4e1; }
+  .sub { margin-top: .9rem; font-size: 1.1875rem; color: var(--ink-2); }
+  .vs { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); align-items: center; gap: 1.5rem; } .vs > div { border-radius: 28px; padding: 2.2rem clamp(1.3rem,3vw,2.6rem); } .vs h3 { margin-bottom: 1.3rem; font-size: clamp(1.35rem,2vw,1.75rem); text-align: center; } .vs li { position: relative; margin: 0; padding-left: 2.5rem; font-size: 1.125rem; line-height: 1.7rem; } .vs li + li { margin-top: 1rem; } .old { background: #f1f0f6; color: var(--ink-2); } .old h3 { color: var(--ink-2); } .old li::before { content: ''; position: absolute; left: .3rem; top: .75rem; width: 1.1rem; height: 3px; border-radius: 3px; background: #8f8ca6; }
+  .new { padding-block: 3.2rem !important; background: radial-gradient(rgb(255 255 255 / .2) 1.5px, transparent 1.7px) 0 0 / 20px 20px, linear-gradient(120deg, #1a5cff, #7a2bf0 50%, #c4009c); color: #fff; box-shadow: 0 36px 64px -36px rgb(110 20 190 / .85); } .new h3 { color: #fff; } .new li { font-weight: 650; } .new li::before { content: ''; position: absolute; left: 0; top: .05rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: #fff; } .new li::after { content: ''; position: absolute; left: .62rem; top: .4rem; width: .38rem; height: .7rem; border: solid #7a2bf0; border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+  .demo { display: grid; grid-template-columns: minmax(0,20rem) minmax(0,1fr); gap: 1.6rem; align-items: start; max-width: 70rem; margin-inline: auto; } .picks { display: grid; gap: .9rem; } .picks button { display: flex; align-items: center; gap: 1rem; min-height: 5.4rem; padding: .8rem 1.2rem; border: 2px solid transparent; border-radius: 20px; background: #fff; color: var(--ink); font: 700 1.125rem/1.3 var(--display); text-align: left; cursor: pointer; box-shadow: 0 18px 36px -28px rgb(60 40 140 / .6); transition: border-color .15s, transform .15s; } .picks button:hover { transform: translateY(-2px); } .picks [aria-selected='true'] { border-color: #7a2bf0; } .picks :global(.tile) { flex: none; }
+  .demo .talk { align-content: start; min-height: 25.5rem; padding-bottom: 1.8rem; } .demo .talk[hidden] { display: none; } .file { justify-self: end; display: flex; align-items: center; gap: .7rem; padding: .55rem 1rem .55rem .6rem; border: 1px solid #d9d4ee; border-radius: 14px; font-weight: 600; } .file + .me { margin-top: -.5rem; } .ai ul { margin-top: .7rem; } .ai li { margin: 0 0 .5rem; padding-left: 1.1rem; position: relative; } .ai li::before { content: ''; position: absolute; left: 0; top: .6em; width: .45rem; height: .45rem; border-radius: 50%; background: #7a2bf0; } .src { color: #5b21b6; font-weight: 600; } .pic { display: block; width: min(100%,29rem); height: auto; margin-top: .9rem; border-radius: 18px; }
+  .dots { display: none; gap: .4rem; } .dots i { width: .6rem; height: .6rem; border-radius: 50%; background: #7a2bf0; animation: pulse 1s infinite alternate; } .dots i:nth-child(2) { animation-delay: .2s; } .dots i:nth-child(3) { animation-delay: .4s; } .wait .dots { display: flex; } .wait .ai { visibility: hidden; height: 0; overflow: hidden; } .shown .ai { animation: rise .4s ease-out; } @keyframes pulse { from { opacity: .25; } } @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .two > div { padding: 2.4rem clamp(1.3rem,3vw,2.6rem) 2.5rem; border-radius: 28px; color: #fff; } .two h3 { margin-bottom: 1.4rem; color: #fff; font-size: clamp(1.4rem,2vw,1.75rem); text-align: center; } .two li { margin: 0; padding: .95rem 1.25rem; border-radius: 16px; background: #fff; color: var(--ink); font-weight: 600; font-size: 1.0625rem; } .two li + li { margin-top: .8rem; } .credit { background: linear-gradient(130deg, #1a5cff, #6a3cff); } .fund { background: linear-gradient(130deg, #8a2bff, #d1009a); }
   .end { padding-block: 5rem 6rem; } .band { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 2rem; padding: 2.75rem clamp(1.4rem,4vw,4rem); border-radius: 32px; background: radial-gradient(rgb(255 255 255 / .2) 1.5px, transparent 1.7px) 0 0 / 20px 20px, linear-gradient(105deg, #1a5cff, #7a2bf0 48%, #d1009a); color: #fff; box-shadow: 0 40px 70px -40px rgb(110 20 190 / .85); } .band h2 { color: #fff; } .band .btn { margin-top: 1.5rem; background: #fff; color: var(--ink); border-color: #fff; } .trio { display: grid; grid-template-columns: auto auto; align-items: center; gap: .4rem 1rem; } .trio :global(.tile:first-child) { grid-row: span 2; }
   @media (max-width: 64rem) { .hero .wrap { grid-template-columns: minmax(0,1fr); } .stage { width: 100%; max-width: 40rem; margin-inline: auto; } .four { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (max-width: 48rem) { .two, .band { grid-template-columns: minmax(0,1fr); } .band { text-align: center; } .trio { order: -1; justify-self: center; } }
-  @media (max-width: 38rem) { .four { grid-template-columns: minmax(0,1fr); } .hero .btn, .band .btn { width: 100%; } .fl :global(.tile) { font-size: 54px !important; } .stage .a { right: -.5rem; } .stage .b { left: -.5rem; } }
+  @media (max-width: 56rem) { .demo { grid-template-columns: minmax(0,1fr); } .picks { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 48rem) { .two, .band, .vs { grid-template-columns: minmax(0,1fr); } .band { text-align: center; } .trio { order: -1; justify-self: center; } }
+  @media (max-width: 38rem) { .picks { gap: .7rem; } .picks button { flex-direction: column; justify-content: center; gap: .6rem; padding: .9rem .5rem; text-align: center; font-size: 1.0625rem; } .four { grid-template-columns: minmax(0,1fr); } .hero .btn, .band .btn { width: 100%; } .fl :global(.tile) { font-size: 54px !important; } .stage .a { right: -.5rem; } .stage .b { left: -.5rem; } }
 </style>
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-demo]');
+  if (demo) {
+    const tabs = [...demo.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+    const show = (tab: HTMLButtonElement) => {
+      clearTimeout(timer);
+      for (const t of tabs) {
+        const on = t === tab;
+        const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        panel.hidden = !on; panel.classList.remove('wait', 'shown');
+        if (on && !calm) { panel.classList.add('wait'); timer = window.setTimeout(() => { panel.classList.remove('wait'); panel.classList.add('shown'); }, 900); }
+      }
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', (e) => {
+        const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault(); const next = tabs[(i + step + tabs.length) % tabs.length]; next.focus(); show(next);
+      });
+    });
+  }
+</script>
