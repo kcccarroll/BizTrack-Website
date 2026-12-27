@@ -3,12 +3,7 @@
 import Icon from './Icon.astro';
 import Tile from './Tile.astro';
 import { u } from '~/config/site';
-interface Props { kind?: 'credit' | 'both' }
-const { kind = 'both' } = Astro.props;
-const copy = {
-  credit: { h: ['True AI for Credit Repair.', 'Not Just a Buzzword.'], p: 'Everyone on your team has a real AI chat inside their account. Ask it to draft a dispute letter, explain a credit report in plain words, answer a client or create an image for your next post.', ask: 'Explain this charge-off to my client in plain words.', say: 'A charge-off means the lender wrote the account off as a loss after months of missed payments. You may still owe the balance, and it can stay on your report for up to seven years.', list: ['Draft Dispute Letters', 'Explain Credit Reports', 'Write Client Updates', 'Create Images'] },
-  both: { h: ['True AI.', 'Not Just a Buzzword.'], p: 'Other companies talk about AI. We give it to you. Everyone on your team has a real AI chat inside their account, in both the Credit Repair and Business Funding CRM.', ask: 'Write a text to a client whose application was just approved.', say: 'Great news, James! Your application was approved. I’ll call you today to go over the offer and the next steps.', list: ['Write Messages and Letters', 'Read Documents', 'Search the Web', 'Create Images'] },
-}[kind];
+const copy = { h: ['True AI.', 'Not Just a Buzzword.'], p: 'Other companies talk about AI. We give it to you. Everyone on your team has a real AI chat inside their account, in both the Credit Repair and Business Funding CRM.', ask: 'Write a text to a client whose application was just approved.', say: 'Great news, James! Your application was approved. I’ll call you today to go over the offer and the next steps.', list: ['Write Messages and Letters', 'Read Documents', 'Search the Web', 'Create Images'] };
 ---
 <section class="section ta"><div class="wrap"><div class="box">
   <div class="say"><h2>{copy.h[0]} <span>{copy.h[1]}</span></h2><p>{copy.p}</p><ul>{copy.list.map((x) => <li>{x}</li>)}</ul><a class="btn" href={u('/ai/')}>See True AI in Action<Icon name="arrow" size={20} /></a></div>
