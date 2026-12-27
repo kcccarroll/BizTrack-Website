@@ -57,7 +57,7 @@ const tabs = side === 'credit' ? credit : funding, id = side === 'credit' ? 'sc'
   /* Sizes follow the panel, not the screen: the showcase sits beside another panel on wide windows. */
   [data-tabs] { container-type: inline-size; flex: 1; display: flex; flex-direction: column; } .stack { flex: 1; }
   .tl { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 32rem; margin: 0 auto 1.75rem; }
-  .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 12px; border: 2px solid #8cc4ff; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
+  .tl button { min-height: 2.9rem; padding: .4rem 1.05rem; border-radius: 99px; border: 2px solid #cfe0fb; background: #fff; font-weight: 700; transition: border-color .15s, box-shadow .15s; }
   .tl button:not([aria-selected='true']):hover { border-color: var(--credit); } .tl [aria-selected='true'] { border-color: transparent; background: linear-gradient(#fff,#fff) padding-box, var(--rainbow) border-box; color: var(--credit-deep); box-shadow: 0 10px 24px -10px rgb(0 104 255 / .6); }
   .funding .tl button:not([aria-selected='true']) { border-color: #ff9dc0; } .funding .tl button:not([aria-selected='true']):hover { border-color: var(--funding); } .funding .tl [aria-selected='true'] { color: var(--funding-deep); box-shadow: 0 10px 24px -10px rgb(255 47 116 / .6); }
   /* Every panel shares one spot, so the box keeps its height when the tab changes. */
