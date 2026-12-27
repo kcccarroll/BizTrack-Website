@@ -4,10 +4,10 @@
  */
 export const site = {
   name: 'Finezo',
-  legalName: 'CredTech',
+  legalName: 'Finezo',
   tagline: 'Two industries. One powerful platform.',
   /** The line in the logo picture, also used in page titles. */
-  logoLine: 'Financial Services CRM',
+  logoLine: 'One CRM. Limitless Possibilities.',
   description:
     'One CRM for credit repair companies and business funding brokers. Manage clients, disputes, applications, deals and communication from a single client record.',
 
