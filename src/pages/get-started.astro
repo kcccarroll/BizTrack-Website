@@ -5,9 +5,9 @@ import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
 import AgentIcon from '~/components/AgentIcon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
-import { site, u } from '~/config/site';
+import { formsTo, site, u } from '~/config/site';
 import { count, plans, usd } from '~/data/pricing';
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? formsTo;
 const states = 'Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming'.split(',');
 type Step = { id: string; nav: string; icon: TileName; color: TileColor; h: string; p?: string; go: string };
 const steps: Step[] = [
