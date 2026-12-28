@@ -3,7 +3,6 @@ import Base from '~/layouts/Base.astro';
 import Agree from '~/components/Agree.astro';
 import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
-import AgentIcon from '~/components/AgentIcon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import { formsTo, site, u } from '~/config/site';
 import { count, plans, usd } from '~/data/pricing';
@@ -38,7 +37,6 @@ const services = [
     <div class="pitch">
       <p class="get">You’re Getting Access To</p>
       <h2>The Most Innovative <span class="nb">All-in-One</span> Business Solution in Financial Services</h2>
-      <p class="studio"><span class="bots"><AgentIcon of="follow" size={50} /><AgentIcon of="own" size={64} /><AgentIcon of="marketing" size={50} /></span><b>Every Account Comes With an Entire AI Studio,</b> Including Agents automatically assigned to any new users you add, free of charge!</p>
       <ul>{([['bolt', 'gold', 'Two Industries. One Platform.', 'Manage your entire Credit Repair and Business Funding ventures in one place.'], ['mail', 'orange', 'Next-Generation Credit Repair Suite', 'Everything you need to manage, automate and scale your credit repair business.'], ['dollar', 'green', 'Cutting-Edge Business Funding Suite', 'Manage applications, streamline deals and oversee your business funding operation.'], ['portal', 'teal', 'Custom Admin and Client Portals', 'Elevate your client experience with cutting-edge technology and powerful, intuitive self-service tools.'], ['ai', 'purple', 'True AI in Every Account', 'A real AI chat inside every account to write, read documents, research and create images.']] as [TileName, TileColor, string, string][]).map(([n, c, t, d], k) => <li><Tile name={n} color={c} size={50} tilt={k % 2 ? 4 : -4} /><span><strong>{t}</strong>{d}</span></li>)}</ul>
     </div>
     <div class="box">
@@ -119,7 +117,7 @@ const services = [
   .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,4.5vw,4rem) clamp(1.75rem,3.4vw,2.75rem); }
   section:not([hidden]) { animation: slide .4s cubic-bezier(.2,.9,.3,1); } .big { display: grid; justify-items: center; margin-bottom: 1rem; } section:not([hidden]) .big { animation: drop .6s cubic-bezier(.3,1.6,.5,1); }
   h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); text-align: center; } h2:focus { outline: none; } h2 + .flds { margin-top: 1.75rem; } .lede { margin: .5rem auto 1.75rem; text-align: center; }
-  .flds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem 1rem; } .full { grid-column: 1 / -1; } .fld { display: grid; gap: .45rem; align-content: start; } label, legend { font-weight: 650; } label i, legend i { font-style: normal; font-weight: 400; color: var(--ink-2); }
+  .flds { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.3rem 1rem; } .full { grid-column: 1 / -1; } .fld { display: grid; gap: .45rem; align-content: start; } label, legend { font-weight: 720; } .fld > label:not(.chk), legend { width: 100%; text-align: center; } label i, legend i { font-style: normal; font-weight: 400; color: var(--ink-2); }
   fieldset { border: 0; margin: 0; padding: 0; } legend { padding: 0; margin-bottom: .6rem; }
   .fi { display: flex; align-items: center; min-height: 3.5rem; padding: 0 1rem; border: 1.5px solid #b9bcd3; border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; } .fi:hover { border-color: #a78bfa; } .fi:focus-within { border-color: var(--action); box-shadow: 0 0 0 4px rgb(106 43 224 / .2); }
   .fi input, .fi select { flex: 1; width: 100%; min-height: 3.3rem; border: 0; background: none; outline: none; } .fi input::placeholder { color: var(--ink-3); }
@@ -146,7 +144,8 @@ const services = [
   @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } .acts [type=submit] { flex: 1; } }
   /* Every word of a label, choice or button starts with a capital, by request. Full sentences and typed answers are left alone. */
   h2, .pitch strong, label, legend, .cnt, .nm, .acts .btn { text-transform: capitalize; } .pitch h2 { text-transform: none; } .chk, input, select { text-transform: none; }
-  .studio { margin: 1.4rem auto 0; max-width: 25rem; padding: 1.1rem 1.2rem 1.25rem; border-radius: 22px; background: #fff; color: #3b2a6b; font-size: 1.0625rem; font-weight: 600; line-height: 1.45; text-align: center; text-wrap: balance; } .studio b { display: block; margin-bottom: .4rem; color: #4d1bab; font: 770 1.3125rem/1.22 var(--display); } .bots { display: flex; align-items: flex-end; justify-content: center; gap: .7rem; margin-bottom: .8rem; }
+  /* The colored panel ends where the form ends, so neither side has empty room under it. */
+  @media (min-width: 75rem) { .pitch { grid-template-rows: auto auto minmax(0,1fr); padding: 1.75rem 1.6rem 1.25rem; gap: .5rem; } .pitch ul { display: grid; align-content: space-evenly; margin-top: .6rem; } .pitch li { padding: .55rem 0; font-size: .9375rem; line-height: 1.32; } .pitch strong { font-size: 1.0313rem; } .box aside { padding-block: 1.5rem 1.1rem; } .box .card { padding-block: 1.6rem 1.75rem; } h2 + .flds { margin-top: 1.2rem; } .acts { margin-top: 1.2rem; } .en { padding-block: 1.25rem; } .fi { min-height: 3.1rem; } .fi input, .fi select { min-height: 2.9rem; } .flds { gap: .95rem 1rem; } .acts .btn { min-height: 3.2rem; } }
 </style>
 <script>
   import { initEnroll } from '~/scripts/enroll';
