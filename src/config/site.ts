@@ -3,8 +3,8 @@
  * Colours and fonts live in src/styles/tokens.css. The logo is src/components/Logo.astro.
  */
 export const site = {
-  name: 'Finezo',
-  legalName: 'Finezo',
+  name: 'BizTrack',
+  legalName: 'BizTrack',
   tagline: 'Two industries. One powerful platform.',
   /** The line in the logo picture, also used in page titles. */
   logoLine: 'One CRM. Limitless Possibilities.',

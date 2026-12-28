@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Finezo (“Finezo,” “Company,” “we,” “us,” or “our”) uses cookies and similar technologies across its websites, software applications, customer portals and associated digital services (collectively, the “Platform”).
+BizTrack (“BizTrack,” “Company,” “we,” “us,” or “our”) uses cookies and similar technologies across its websites, software applications, customer portals and associated digital services (collectively, the “Platform”).
 
 This Cookie Policy explains how these technologies may be used, the purposes they serve and the choices available to users regarding their use.
 
@@ -14,7 +14,7 @@ Cookies are small data files placed on your computer, mobile device or other int
 
 Cookies allow websites and applications to recognize devices, maintain user sessions, remember preferences, enhance security and improve functionality.
 
-Finezo may also utilize similar technologies, including:
+BizTrack may also utilize similar technologies, including:
 
 - Web beacons and tracking pixels
 - Local and session storage
@@ -27,7 +27,7 @@ For purposes of this Policy, these technologies are collectively referred to as 
 
 ## How We Use Cookies
 
-Finezo may use Cookies for the following purposes:
+BizTrack may use Cookies for the following purposes:
 
 - Maintaining secure user authentication and account access.
 - Supporting Platform functionality and performance.
@@ -66,7 +66,7 @@ These may include remembering user preferences, dashboard configurations, interf
 
 ### 4.3 Performance and Analytics Cookies
 
-Performance and analytics Cookies help Finezo understand how users interact with its websites and software.
+Performance and analytics Cookies help BizTrack understand how users interact with its websites and software.
 
 These technologies may collect information regarding:
 
@@ -83,17 +83,17 @@ This information may be used to improve Platform performance, reliability, funct
 
 Where utilized, advertising and marketing Cookies may assist in measuring advertising effectiveness, understanding campaign performance and delivering relevant content.
 
-Where required by applicable law, Finezo will obtain consent before activating these technologies and provide applicable opt-out mechanisms.
+Where required by applicable law, BizTrack will obtain consent before activating these technologies and provide applicable opt-out mechanisms.
 
 ### 4.5 Security and Fraud Prevention Cookies
 
-Finezo may utilize Cookies and similar technologies to identify suspicious activity, prevent unauthorized access, protect account integrity and maintain the security of its technology infrastructure.
+BizTrack may utilize Cookies and similar technologies to identify suspicious activity, prevent unauthorized access, protect account integrity and maintain the security of its technology infrastructure.
 
 ## First-Party and Third-Party Cookies
 
 ### First-Party Cookies
 
-First-party Cookies are established directly by Finezo to support the operation, functionality, security and performance of its Platform.
+First-party Cookies are established directly by BizTrack to support the operation, functionality, security and performance of its Platform.
 
 ### Third-Party Cookies
 
@@ -111,7 +111,7 @@ These providers may include:
 
 Third-party technologies may be subject to the respective providers’ privacy policies and terms.
 
-Finezo’s use of third-party services remains subject to its applicable privacy obligations.
+BizTrack’s use of third-party services remains subject to its applicable privacy obligations.
 
 ## Cookie Duration and Retention
 
@@ -143,9 +143,9 @@ Information collected through Cookies that constitutes personal information will
 
 ## Financial and Sensitive Information
 
-Given the nature of the industries served by Finezo, the Company recognizes the importance of protecting confidential, financial and personally identifiable information.
+Given the nature of the industries served by BizTrack, the Company recognizes the importance of protecting confidential, financial and personally identifiable information.
 
-Finezo’s use of Cookies is subject to applicable privacy, confidentiality and information security requirements.
+BizTrack’s use of Cookies is subject to applicable privacy, confidentiality and information security requirements.
 
 Cookies used for advertising or general website analytics are not intended to collect credit reports, Social Security numbers, financial account credentials or other sensitive customer financial information.
 
@@ -153,7 +153,7 @@ The processing of sensitive information through the Platform is governed by our 
 
 ## Cookie Consent and Preferences
 
-Where required by applicable law, Finezo will obtain consent before placing or activating non-essential Cookies.
+Where required by applicable law, BizTrack will obtain consent before placing or activating non-essential Cookies.
 
 Users may manage their Cookie preferences through available mechanisms, which may include:
 
@@ -181,7 +181,7 @@ Restricting or disabling certain Cookies may affect the availability, functional
 
 Certain browsers and devices offer privacy preference signals, including Global Privacy Control (GPC) and Do Not Track (DNT).
 
-Finezo will recognize and honor legally applicable opt-out preference signals where required by applicable law.
+BizTrack will recognize and honor legally applicable opt-out preference signals where required by applicable law.
 
 Because there is no universally adopted standard governing traditional Do Not Track signals, responses to such signals may vary.
 
@@ -203,7 +203,7 @@ Additional information regarding these rights and the procedures for exercising 
 
 ## Mobile Information and SMS Communications
 
-Finezo does not sell, rent or share mobile messaging opt-in data or SMS consent information with third parties or affiliates for their marketing or promotional purposes.
+BizTrack does not sell, rent or share mobile messaging opt-in data or SMS consent information with third parties or affiliates for their marketing or promotional purposes.
 
 Cookie preferences and website tracking consent do not constitute consent to receive SMS communications.
 
@@ -211,27 +211,27 @@ Consent to receive SMS communications is obtained separately through applicable 
 
 ## Customer-Controlled Websites and Integrations
 
-Finezo provides software and technology services that may enable business customers to operate websites, customer portals, enrollment pages and other digital experiences.
+BizTrack provides software and technology services that may enable business customers to operate websites, customer portals, enrollment pages and other digital experiences.
 
 Business customers are responsible for ensuring that their independently controlled websites, tracking configurations, third-party integrations and customer-facing activities comply with applicable privacy and Cookie consent requirements.
 
-Where Finezo processes information on behalf of a business customer, such processing is subject to applicable contractual arrangements and data protection obligations.
+Where BizTrack processes information on behalf of a business customer, such processing is subject to applicable contractual arrangements and data protection obligations.
 
-Nothing in this section limits Finezo’s own obligations under applicable law.
+Nothing in this section limits BizTrack’s own obligations under applicable law.
 
 ## Changes to This Cookie Policy
 
-Finezo reserves the right to update or modify this Cookie Policy periodically to reflect changes in technology, business practices, operational requirements or applicable laws and regulations.
+BizTrack reserves the right to update or modify this Cookie Policy periodically to reflect changes in technology, business practices, operational requirements or applicable laws and regulations.
 
 The updated Policy will be made available through the Platform, together with its revised effective date.
 
-Where required by applicable law, Finezo will provide additional notice or obtain renewed consent regarding material changes.
+Where required by applicable law, BizTrack will provide additional notice or obtain renewed consent regarding material changes.
 
 ## Contact Information
 
 For questions regarding this Cookie Policy, Cookie preferences or applicable privacy rights, please contact:
 
-**Finezo**
+**BizTrack**
 
 Email: <support@credtech.com>
 

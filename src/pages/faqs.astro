@@ -10,7 +10,7 @@ const topics: [Faq['topic'], string, TileName, TileColor][] = [['Product', 'Prod
 const all = [...faqs, ...Object.values(serviceFaqs).flat()];
 const boxes: [keyof typeof serviceFaqs, string, TileName, TileColor][] = [['credit', 'Credit', 'report', 'blue'], ['funding', 'Funding', 'dollar', 'pink']];
 ---
-<Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: both CRMs, Finezo AI, moving your data, cost and security.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}
+<Base title="FAQ's" description={`Answers to the questions people ask first about ${site.name}: both CRMs, BizTrack AI, moving your data, cost and security.`} crumbs={[{ label: "FAQ's", href: '/faqs/' }]} footer={false}
   schema={[{ '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
   <section class="fq wash"><div class="wrap split">
     <div class="split-copy"><h1><span class="hue">Common Questions</span></h1>
