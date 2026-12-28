@@ -1,6 +1,7 @@
 ---
 import Base from '~/layouts/Base.astro';
 import TrueAi from '~/components/TrueAi.astro';
+import AgentIcon from '~/components/AgentIcon.astro';
 import Icon from '~/components/Icon.astro';
 import LevelArt from '~/components/LevelArt.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
@@ -21,6 +22,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
         <h2>{p.name}</h2>
         <div class="price"><p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>{p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}</div>
         <ul class="gets">{rows.map(([f, one, many]) => <li><b>{count(p[f])}</b><span>{p[f] === 1 ? one : many}</span></li>)}</ul>
+        {p.agents > 0 && <p class="bot"><AgentIcon of="own" size={54} /><span><b>{p.agents} AI {p.agents === 1 ? 'Agent' : 'Agents'}</b>Included</span></p>}
         {p.perk && <p class="perk">{p.perk}</p>}
         <a class="btn go" href={go(p.id)}><span>{p.trialDays ? `Start ${p.trialDays} Day Free Trial` : 'Choose This Plan'}<span class="sr">: {p.name}</span></span><Icon name="arrow" size={20} /></a>
       </article>))}
@@ -40,6 +42,7 @@ const go = (id: string) => u(`/get-started/?plan=${id}`);
   .wide { max-width: 104rem; } .plans { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); align-items: end; gap: 1.5rem; } .plan { --hi: #0878c9; position: relative; display: grid; justify-items: center; padding: 1.4rem 1.6rem 1.75rem; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px rgb(120 90 220 / .12), 0 40px 70px -40px rgb(60 20 150 / .65); text-align: center; transition: transform .3s cubic-bezier(.3,1.3,.5,1), box-shadow .3s; } .plan:hover { transform: translateY(-8px); box-shadow: 0 0 0 1px rgb(120 90 220 / .2), 0 54px 80px -40px rgb(60 20 150 / .8); } .p2 { --hi: #1f57e8; } .p3 { --hi: #7a22ea; } .p4 { --hi: #c3087f; }
   .art { width: min(100%, 14rem); margin-bottom: -.2rem; } .plan h2 { font-size: 1.75rem; } .price { margin-top: .15rem; } .price p { color: var(--ink-2); font-size: 1.125rem; white-space: nowrap; } .price strong { color: var(--ink); font: 790 4rem/1.05 var(--display); letter-spacing: -.04em; }
   .gets { display: grid; width: 100%; margin-top: 1.1rem; } .gets li { display: flex; align-items: baseline; justify-content: space-between; margin: 0; padding: .62rem .35rem; border-top: 1px solid #ebe6f7; font-size: 1.0625rem; } .gets b { color: var(--hi); font: 780 1.375rem/1.2 var(--display); letter-spacing: -.015em; } .gets span { color: var(--ink-2); font-weight: 600; }
+  .bot { display: flex; align-items: center; justify-content: center; gap: .85rem; width: 100%; margin: .5rem 0 0; padding: .6rem .8rem .55rem; border-radius: 18px; background: linear-gradient(100deg, #e1efff, #efe4ff 55%, #ffe3f3); text-align: left; } .bot span { color: var(--ink-2); font-weight: 600; line-height: 1.3; } .bot b { display: block; color: var(--ink); font: 770 1.1875rem/1.2 var(--display); white-space: nowrap; }
   .perk { width: 100%; margin: .5rem 0 0; padding: .7rem 1rem; border-radius: 14px; background: linear-gradient(100deg, #e7dcff, #ffdcef); color: #5a0d6b; font: 740 1.125rem/1.25 var(--display); } .go { width: 100%; min-height: 3.4rem; margin-top: 1.15rem; padding-inline: .8rem; font-size: 1.0625rem; white-space: nowrap; }
   .all { background: #fff; } .both { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .both > div { padding: 2.2rem clamp(1.2rem,2.6vw,2.4rem) 2.4rem; border-radius: 30px; } .cr { background: radial-gradient(24rem 16rem at 0 0, #c9ecff, transparent 75%), #eaf2ff; } .fu { background: radial-gradient(24rem 16rem at 100% 0, #ffd0ea, transparent 75%), #fff0f7; } .both h3 { margin-bottom: 1.4rem; text-align: center; font-size: 1.75rem; font-weight: 780; } .cr h3 { color: var(--credit-deep); } .fu h3 { color: var(--funding-deep); }
   .both ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem; } .both li { display: grid; justify-items: center; align-content: center; gap: .9rem; min-height: 9.5rem; margin: 0; padding: 1.3rem .8rem 1.1rem; border-radius: 22px; background: #fff; box-shadow: 0 18px 34px -26px rgb(40 30 130 / .6); text-align: center; } .both b { font: 720 1.0938rem/1.3 var(--display); text-wrap: balance; }
