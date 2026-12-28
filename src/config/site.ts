@@ -35,3 +35,6 @@ export const u = (path: string) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return `${base}${path}`;
 };
+
+/** Where the enrollment and contact forms go: the CRM, which accepts them from www.biztrack.com only. They wait there under Master Admin, Sign-Ups. */
+export const formsTo = import.meta.env.PROD ? 'https://app.biztrack.com/api/v1/website' : '';

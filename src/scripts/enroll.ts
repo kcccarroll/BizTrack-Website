@@ -147,6 +147,7 @@ export function initEnroll(root: HTMLElement) {
           source: { page: location.pathname, referrer: document.referrer || undefined, utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_'))) },
         }),
       });
+      if (res.status === 422) { say(((await res.json()) as { error?: string }).error ?? 'Please check your answers.', true); return; }
       if (!res.ok) throw new Error(String(res.status));
       root.dataset.finished = '';
       const done = form.querySelector<HTMLElement>('[data-done]')!;

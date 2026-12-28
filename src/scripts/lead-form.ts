@@ -88,6 +88,7 @@ export function initLeadForm(form: HTMLFormElement) {
           source: { page: location.pathname, referrer: document.referrer || undefined, utm },
         }),
       });
+      if (res.status === 422) { say(((await res.json()) as { error?: string }).error ?? 'Please check your message.', 'bad'); return; }
       if (!res.ok) throw new Error(String(res.status));
       form.reset(); tried = false;
       say('Thank you. We have your details and will reply by email.', 'ok');

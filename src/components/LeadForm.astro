@@ -1,10 +1,11 @@
 ---
 /** Shared lead form. Field names are the API contract: see docs/forms.md before renaming. */
+import { formsTo } from '~/config/site';
 import Agree from './Agree.astro';
 import Icon from './Icon.astro';
 interface Props { kind: 'contact'; submit: string }
 const { kind, submit } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? formsTo;
 const id = (n: string) => `${kind}-${n}`;
 ---
 <form method="post" novalidate data-lead-form data-kind={kind} data-endpoint={endpoint}>
