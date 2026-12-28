@@ -2,10 +2,10 @@
 /** The BizTrack logo, name and line in one picture. `size` is its height in rem. */
 import { site, u } from '~/config/site';
 interface Props { size?: number; lazy?: boolean }
-const { size = 3.6, lazy = false } = Astro.props;
+const { size = 2.95, lazy = false } = Astro.props;
 ---
-<img src={u('/biztrack-logo.webp')} width="1046" height="300" alt={`${site.name} CRM`} loading={lazy ? 'lazy' : undefined} style={`height:${size}rem`} />
+<img src={u('/biztrack-logo-2.webp')} width="1400" height="293" alt={`${site.name} CRM`} loading={lazy ? 'lazy' : undefined} style={`height:${size}rem`} />
 <style>
   img { display: block; width: auto; max-width: none; margin-inline: auto; }
-  @media (max-width: 24rem) { img { max-height: 2.85rem; } }
+  @media (max-width: 24rem) { img { max-height: 2.3rem; } }
 </style>
