@@ -2,52 +2,49 @@
 import Base from '~/layouts/Base.astro';
 import TrueAi from '~/components/TrueAi.astro';
 import Icon from '~/components/Icon.astro';
-import Tile from '~/components/Tile.astro';
+import LevelArt from '~/components/LevelArt.astro';
+import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import { count, planFeatures, plans, usd } from '~/data/pricing';
 import { u } from '~/config/site';
 const yearly = plans.some((p) => p.yearly !== null);
 /** What differs between plans. */
-const rows: ['users' | 'leads' | 'clients', string, string, string][] = [['users', 'User', 'Users', 'purple'], ['leads', 'Lead', 'Leads', 'blue'], ['clients', 'Client', 'Clients', 'pink']];
+const rows: ['users' | 'leads' | 'clients', string, string][] = [['users', 'User', 'Users'], ['leads', 'Lead', 'Leads'], ['clients', 'Client', 'Clients']];
 const go = (id: string) => u(`/get-started/?plan=${id}`);
 ---
 <Base title="Pricing" description={`BizTrack plans start at ${usd(Math.min(...plans.map((p) => p.monthly)))} a month. Choose your plan and create your account.`} crumbs={[{ label: 'Pricing', href: '/pricing/' }]} footer={false}>
-  <section class="top wash"><div class="wrap wide">
-    <div class="head"><h1>Your Next Level <span class="hue">Starts Here</span></h1></div>
+  <section class="top"><div class="sky" aria-hidden="true"></div><div class="wrap wide">
+    <div class="head"><h1>Your Next Level Starts Here</h1></div>
     {yearly && <fieldset class="sw" data-period><legend class="sr">Billing period</legend><label><input type="radio" name="period" value="monthly" checked /><span>Monthly</span></label><label><input type="radio" name="period" value="yearly" /><span>Yearly</span></label></fieldset>}
-    <div class="plans">{plans.map((p) => (
-      <article class="plan">
+    <div class="plans">{plans.map((p, k) => (
+      <article class={`plan p${k + 1}`}>
+        <div class="art"><LevelArt level={(k + 1) as 1 | 2 | 3 | 4} /></div>
         <h2>{p.name}</h2>
         <div class="price"><p data-show="monthly"><strong>{usd(p.monthly)}</strong> / mo</p>{p.yearly !== null && <p data-show="yearly" hidden><strong>{usd(p.yearly)}</strong> / yr</p>}</div>
-        <ul class="gets">{rows.map(([k, one, many, color]) => <li class={color}><span class:list={['num', { word: p[k] === Infinity }]}>{count(p[k])}</span><span class="what">{p[k] === 1 ? one : many}</span></li>)}</ul>
-        <div class="halves">
-          <div class="cr"><h3>Credit</h3><ul class="inc">{planFeatures.credit.map((x) => <li>{x}</li>)}</ul></div>
-          <div class="fu"><h3>Funding</h3><ul class="inc">{planFeatures.funding.map((x) => <li>{x}</li>)}</ul></div>
-        </div>
-        {p.perk && <p class="perk"><Tile name="brand" color="orange" size={38} tilt={-5} />{p.perk}</p>}
-        <div class="ft"><a class="btn" href={go(p.id)}><span>{p.trialDays ? `Start ${p.trialDays} Day Free Trial` : 'Choose This Plan'}<span class="sr">: {p.name}</span></span><Icon name="arrow" size={20} /></a></div>
+        <ul class="gets">{rows.map(([f, one, many]) => <li><b>{count(p[f])}</b><span>{p[f] === 1 ? one : many}</span></li>)}</ul>
+        {p.perk && <p class="perk">{p.perk}</p>}
+        <a class="btn go" href={go(p.id)}><span>{p.trialDays ? `Start ${p.trialDays} Day Free Trial` : 'Choose This Plan'}<span class="sr">: {p.name}</span></span><Icon name="arrow" size={20} /></a>
       </article>))}
     </div>
+  </div></section>
+  <section class="section all"><div class="wrap">
+    <div class="head"><h2>Every Plan <span class="hue">Includes It All</span></h2></div>
+    <div class="both">{([['Credit', 'cr', planFeatures.credit, [['report', 'blue'], ['dispute', 'purple'], ['mail', 'teal'], ['portal', 'blue']]], ['Funding', 'fu', planFeatures.funding, [['deal', 'pink'], ['form', 'orange'], ['chart', 'purple'], ['coins', 'green']]]] as [string, string, string[], [TileName, TileColor][]][]).map(([t, c, list, icons]) => <div class={c}><h3>{t}</h3><ul>{list.map((x, n) => <li><Tile name={icons[n % 4]![0]} color={icons[n % 4]![1]} size={56} tilt={n % 2 ? 4 : -4} /><b>{x}</b></li>)}</ul></div>)}</div>
   </div></section>
   <TrueAi />
 </Base>
 <style>
-  .top { min-height: calc(100dvh - var(--header) - 1px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(2rem,4vw,3.5rem); } .top .head { max-width: none; margin-bottom: clamp(1.75rem,3.2vw,2.75rem); }
-  .sw { display: flex; width: fit-content; margin: -1rem auto 2.25rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line-2); } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
-  .wide { max-width: 124rem; } .plans { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.25rem; } .plan { container-type: inline-size; position: relative; display: flex; flex-direction: column; border: 3px solid transparent; border-radius: var(--r3); background: linear-gradient(#fff,#fff) padding-box, var(--blue-pink) border-box; box-shadow: 0 30px 60px -30px rgb(106 43 224 / .5); padding: 2rem 1.6rem 1.6rem; }
-  h2 { font-size: 2rem; text-align: center; } .price { margin-top: .5rem; text-align: center; } .price p { font-size: 1.1875rem; color: var(--ink-2); white-space: nowrap; } .price strong { font: 790 clamp(3.4rem, 15cqi, 4.4rem)/1.05 var(--display); letter-spacing: -.035em; color: var(--ink); }
-  .gets { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin-top: 1.4rem; } .gets li { --bg: #ece3ff; --hi: #4d1bab; position: relative; display: grid; justify-items: center; gap: .15rem; padding: .95rem .3rem .9rem; border-radius: 16px; background: var(--bg); text-align: center; } .gets .blue { --bg: #dcebff; --hi: #0b47c9; } .gets .pink { --bg: #ffe0ee; --hi: #a00b58; }
-  .num { display: flex; align-items: baseline; gap: .3rem; font: 790 clamp(1.5rem, 6.6cqi, 1.9rem)/1.1 var(--display); letter-spacing: -.02em; color: var(--hi); white-space: nowrap; } .word { font-size: clamp(1.125rem, 5.2cqi, 1.45rem); line-height: calc(clamp(1.5rem, 6.6cqi, 1.9rem) * 1.1); } .what { font-weight: 700; line-height: 1.25; }
-  /* Credit repair on the left, business funding on the right, a line between them. Every feature stays on one line. */
-  .halves { display: grid; grid-template-columns: repeat(2, minmax(max-content, 1fr)); margin-top: 1.5rem; } .halves > div { padding: .2rem 0 .3rem; } .cr { padding-right: clamp(.6rem, 3.4cqi, 1.4rem) !important; } .fu { padding-left: clamp(.6rem, 3.4cqi, 1.4rem) !important; border-left: 2px solid #d5d7ea; }
-  .halves h3 { margin-bottom: 1rem; text-align: center; font-size: clamp(1.25rem, 5.2cqi, 1.625rem); font-weight: 760; white-space: nowrap; } .cr h3 { color: var(--credit-deep); } .fu h3 { color: var(--funding-deep); }
-  .inc { display: grid; gap: .75em; font-size: clamp(.8125rem, 3.3cqi, 1.0625rem); } .inc li { position: relative; padding-left: 1.9em; font-weight: 600; line-height: 1.4em; white-space: nowrap; }
-  /* Green circle with a white x, by request, in place of a check mark. */
-  .inc li::before { content: ''; position: absolute; left: 0; top: 0; width: 1.4em; height: 1.4em; border-radius: 50%; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%) center / .68em .68em no-repeat, #0f9d4f; }
-  .perk { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1rem; padding: .4rem 1rem; border-radius: 16px; background: linear-gradient(110deg, #ffe9bf, #ffdfd6 55%, #ffdcec); font: 760 clamp(1.125rem, 4.4cqi, 1.375rem)/1.2 var(--display); color: var(--ink); }
-  .ft { margin-top: auto; padding-top: 1.5rem; text-align: center; } .ft .btn { min-height: 3.1rem; max-width: 100%; padding-inline: clamp(.75rem, 5cqi, 1.6rem); white-space: nowrap; } .ft .btn :global(svg) { color: #c0108a; }
-  @media (max-width: 120rem) { .plan { padding-inline: 1rem; } }
-  @media (max-width: 84rem) { .plans { grid-template-columns: repeat(2, minmax(0,1fr)); } } @media (max-width: 52rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 42rem; margin-inline: auto; } }
-  @container (max-width: 22.5rem) { .num { font-size: clamp(1.15rem, 7.6cqi, 1.375rem); gap: .2rem; } .word { font-size: clamp(.94rem, 5.4cqi, 1.05rem); line-height: calc(clamp(1.15rem, 7.6cqi, 1.375rem) * 1.1); } .gets { gap: .45rem; grid-template-columns: .75fr 1.2fr 1.05fr; } .halves { grid-template-columns: minmax(0,1fr); } .inc { font-size: 1rem; } .halves h3 { font-size: 1.375rem; } .cr { padding: 0 0 1.4rem !important; } .fu { padding: 1.4rem 0 0 !important; border: 0; border-top: 2px solid #d5d7ea; } }
+  /* The plans climb from left to right, like the levels they stand for. */
+  .top { position: relative; overflow: clip; padding-block: clamp(2.5rem,4vw,3.75rem) clamp(3rem,5vw,5rem); background: linear-gradient(#fff, #f6f3ff); } .sky { position: absolute; inset: 0 0 38%; background: radial-gradient(40rem 26rem at 82% 0, rgb(255 70 170 / .75), transparent 70%), radial-gradient(44rem 30rem at 8% 10%, rgb(0 200 255 / .75), transparent 70%), linear-gradient(105deg, #1a5cff, #7a2bff 52%, #d1009a); clip-path: polygon(0 0, 100% 0, 100% 66%, 0 100%); } .sky::after { content: ''; position: absolute; inset: 0; background: radial-gradient(rgb(255 255 255 / .22) 1.5px, transparent 1.8px) 0 0 / 26px 26px; -webkit-mask: linear-gradient(#000, transparent 85%); mask: linear-gradient(#000, transparent 85%); }
+  .top .wrap { position: relative; } .top .head { max-width: none; margin-bottom: clamp(1.5rem,2.6vw,2.25rem); } h1 { color: #fff; font-size: clamp(2.35rem,4.6vw,4rem); }
+  .sw { display: flex; width: fit-content; margin: -.5rem auto 2rem; border: 0; padding: .3rem; background: #fff; border-radius: 12px; } .sw label { cursor: pointer; } .sw input { position: absolute; opacity: 0; } .sw span { display: block; padding: .6rem 1.4rem; border-radius: 9px; font-weight: 650; } .sw :checked + span { background: var(--action); color: #fff; } .sw :focus-visible + span { outline: 3px solid var(--credit); outline-offset: 2px; }
+  .wide { max-width: 104rem; } .plans { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); align-items: end; gap: 1.5rem; } .plan { --hi: #0878c9; position: relative; display: grid; justify-items: center; padding: 1.4rem 1.6rem 1.75rem; border-radius: 30px; background: #fff; box-shadow: 0 0 0 1px rgb(120 90 220 / .12), 0 40px 70px -40px rgb(60 20 150 / .65); text-align: center; transition: transform .3s cubic-bezier(.3,1.3,.5,1), box-shadow .3s; } .plan:hover { transform: translateY(-8px); box-shadow: 0 0 0 1px rgb(120 90 220 / .2), 0 54px 80px -40px rgb(60 20 150 / .8); } .p2 { --hi: #1f57e8; } .p3 { --hi: #7a22ea; } .p4 { --hi: #c3087f; }
+  .art { width: min(100%, 14rem); margin-bottom: -.2rem; } .plan h2 { font-size: 1.75rem; } .price { margin-top: .15rem; } .price p { color: var(--ink-2); font-size: 1.125rem; white-space: nowrap; } .price strong { color: var(--ink); font: 790 4rem/1.05 var(--display); letter-spacing: -.04em; }
+  .gets { display: grid; width: 100%; margin-top: 1.1rem; } .gets li { display: flex; align-items: baseline; justify-content: space-between; margin: 0; padding: .62rem .35rem; border-top: 1px solid #ebe6f7; font-size: 1.0625rem; } .gets b { color: var(--hi); font: 780 1.375rem/1.2 var(--display); letter-spacing: -.015em; } .gets span { color: var(--ink-2); font-weight: 600; }
+  .perk { width: 100%; margin: .5rem 0 0; padding: .7rem 1rem; border-radius: 14px; background: linear-gradient(100deg, #e7dcff, #ffdcef); color: #5a0d6b; font: 740 1.125rem/1.25 var(--display); } .go { width: 100%; min-height: 3.4rem; margin-top: 1.15rem; padding-inline: .8rem; font-size: 1.0625rem; white-space: nowrap; }
+  .all { background: #fff; } .both { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.5rem; } .both > div { padding: 2.2rem clamp(1.2rem,2.6vw,2.4rem) 2.4rem; border-radius: 30px; } .cr { background: radial-gradient(24rem 16rem at 0 0, #c9ecff, transparent 75%), #eaf2ff; } .fu { background: radial-gradient(24rem 16rem at 100% 0, #ffd0ea, transparent 75%), #fff0f7; } .both h3 { margin-bottom: 1.4rem; text-align: center; font-size: 1.75rem; font-weight: 780; } .cr h3 { color: var(--credit-deep); } .fu h3 { color: var(--funding-deep); }
+  .both ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .9rem; } .both li { display: grid; justify-items: center; align-content: center; gap: .9rem; min-height: 9.5rem; margin: 0; padding: 1.3rem .8rem 1.1rem; border-radius: 22px; background: #fff; box-shadow: 0 18px 34px -26px rgb(40 30 130 / .6); text-align: center; } .both b { font: 720 1.0938rem/1.3 var(--display); text-wrap: balance; }
+  @media (max-width: 76rem) { .plans { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; } .plan { align-content: end; } .sky { inset: 0 0 60%; } } @media (max-width: 52rem) { .both { grid-template-columns: minmax(0,1fr); } } @media (max-width: 40rem) { .plans { grid-template-columns: minmax(0,1fr); max-width: 24rem; margin-inline: auto; } .sky { inset: 0 0 82%; } .both li { min-height: 8.5rem; } .both b { font-size: 1rem; } }
+  @media (prefers-reduced-motion: reduce) { .plan { transition: none; } }
 </style>
 <script>
   document.querySelector('[data-period]')?.addEventListener('change', (e) => {

@@ -11,7 +11,7 @@ export const tabs: Tab[] = [
     { label: 'Credit Repair', href: '/credit-repair-crm/', icon: 'report', color: 'blue' },
     { label: 'Business Funding', href: '/business-funding-crm/', icon: 'dollar', color: 'pink' },
   ] },
-  { label: 'True AI', href: '/ai/' },
+  { label: 'TrueAI & Agents', href: '/ai/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: "FAQ's", href: '/faqs/' },
 ];
