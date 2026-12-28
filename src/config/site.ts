@@ -27,7 +27,7 @@ export const site = {
   tourVideo: null as string | null,
 
   /** Address of the CRM. It is also in public/staticwebapp.config.json. */
-  appUrl: 'https://app.credtech.com' as string | null,
+  appUrl: 'https://app.biztrack.com' as string | null,
 };
 
 /** Prefix an internal path with the configured base folder. */
