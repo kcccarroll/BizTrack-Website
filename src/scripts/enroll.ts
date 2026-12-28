@@ -112,7 +112,6 @@ export function initEnroll(root: HTMLElement) {
   const query = new URLSearchParams(location.search);
   form.querySelectorAll<HTMLInputElement>('[name=plan],[name=service]').forEach((r) => { if (r.value === query.get(r.name)) r.checked = true; });
   history.replaceState({ enroll: 0 }, '');
-  if (query.get('paid') === 'no') say('Your payment was not finished, and you were not charged. You can try again any time.');
   addEventListener('popstate', (e) => { const i = (e.state as { enroll?: number } | null)?.enroll; if (i !== undefined && i <= reached && !root.dataset.finished) render(i); });
   form.addEventListener('input', (e) => {
     const f = e.target as Field;
@@ -151,9 +150,9 @@ export function initEnroll(root: HTMLElement) {
       });
       if (res.status === 422) { say(((await res.json()) as { error?: string }).error ?? 'Please check your answers.', true); return; }
       if (!res.ok) throw new Error(String(res.status));
-      // With payments on, the next page is Stripe's secure payment page. The account opens the moment it is finished.
+      // With payments on, the next page is the last step in the CRM: a card and a password. The account opens the moment it is finished.
       const { pay } = (await res.json().catch(() => ({}))) as { pay?: string };
-      if (pay?.startsWith('https://checkout.stripe.com/')) { say('Opening the secure payment page…'); try { sessionStorage.removeItem(KEY); } catch { /* fine */ } location.href = pay; return; }
+      if (pay?.startsWith('https://app.biztrack.com/join/')) { say('Opening the last step…'); try { sessionStorage.removeItem(KEY); } catch { /* fine */ } location.href = pay; return; }
       root.dataset.finished = '';
       const done = form.querySelector<HTMLElement>('[data-done]')!;
       done.querySelector('[data-name]')!.textContent = `, ${val('firstName')}`;
