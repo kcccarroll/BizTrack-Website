@@ -45,7 +45,7 @@ export const chatFaqs: QA[] = [
   { q: 'How do I contact a person?', a: 'Call us at (800) 674-9027, or leave your name, email and phone number in this chat and our team will reach out.' },
   { q: 'Where are you located?', a: 'Our office is at 2835 Zelda Road Ste 2, Montgomery, AL 36106.' },
   { q: 'How do I log in?', a: 'Go to https://app.credtech.com/login and enter your email and password. If you forgot your password, call us at (800) 674-9027.' },
-  { q: 'How do I sign up or create an account?', a: 'Choose Get Started on our website at https://www.credtech.com/get-started/. You answer a few short steps about you, your business and your plan. There is nothing to pay that day.' },
+  { q: 'How do I sign up or create an account?', a: 'Choose Get Started on our website at https://www.biztrack.com/get-started/. You answer a few short steps about you, your business and your plan. There is nothing to pay that day.' },
   { q: 'Is BizTrack the same as Finezo or CredTech?', a: 'Yes. BizTrack is the new name for CredTech, which was also called Finezo for a short time. It is the same product.' },
   { q: 'Can you give me legal or credit advice?', a: 'No. BizTrack is software for credit repair and business funding companies. We do not give legal, credit, tax or lending advice.' },
 ];
