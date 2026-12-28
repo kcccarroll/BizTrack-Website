@@ -32,6 +32,7 @@ BizTrack may use Cookies for the following purposes:
 - Maintaining secure user authentication and account access.
 - Supporting Platform functionality and performance.
 - Remembering user preferences and configurations.
+- Remembering, for up to 60 days, which referral link brought you to our website, so the person who referred you gets credit.
 - Protecting against fraud, unauthorized access and security threats.
 - Monitoring system performance and identifying technical issues.
 - Understanding how users interact with our Platform.

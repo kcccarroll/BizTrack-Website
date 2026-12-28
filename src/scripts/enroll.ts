@@ -22,6 +22,9 @@ function burst(from: Element, count: number) {
   void Promise.allSettled(flights).then(() => box.remove());
 }
 
+/** The referral code from a link opened in the last 60 days. */
+function referrer(): string | undefined { try { const x = JSON.parse(localStorage.getItem('bt-ref') ?? 'null') as { r: string; at: number } | null; return x && Date.now() - x.at < 60 * 864e5 ? x.r : undefined; } catch { return undefined; } }
+
 export function initEnroll(root: HTMLElement) {
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
   const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
@@ -138,7 +141,7 @@ export function initEnroll(root: HTMLElement) {
       const res = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          schemaVersion: 1, form: 'enrollment',
+          schemaVersion: 1, form: 'enrollment', ref: referrer(),
           contact: { firstName: val('firstName'), lastName: val('lastName'), email: val('email'), phone: opt('phone'), company: val('company') },
           details: { state: val('state'), stage: val('stage'), website: opt('site'), services: val('service') === 'both' ? ['credit-repair', 'business-funding'] : [val('service')], teamSize: val('teamSize'), activeClients: val('clients'), currentSoftware: opt('current'), needs: vals('needs'), plan: val('plan') },
           consent: {

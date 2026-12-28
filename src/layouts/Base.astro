@@ -76,6 +76,8 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
     {!focus && <Header />}
     <main id="main" tabindex="-1"><slot /></main>
     {!focus && footer && <Footer />}
+    {/* Remembers who sent this visitor, for 60 days, so the person who referred them gets credit when they sign up. */}
+    <script is:inline>try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^[a-z0-9]{6,20}$/.test(r)) localStorage.setItem('bt-ref', JSON.stringify({ r, at: Date.now() })); } catch { /* storage is optional */ }</script>
     <script is:inline src="//code.tidio.co/buafe4c2ogz6vtxogrkwmd0seddlriqx.js" async></script>
   </body>
 </html>
