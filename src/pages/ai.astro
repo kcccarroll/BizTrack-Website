@@ -2,6 +2,7 @@
 /** True AI: what BizTrack AI does inside the CRM today. Only features that exist belong here. */
 import Base from '~/layouts/Base.astro';
 import Icon from '~/components/Icon.astro';
+import AgentIcon, { type Agent } from '~/components/AgentIcon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
 import { u } from '~/config/site';
 const go = u('/get-started/');
@@ -9,9 +10,9 @@ type Card = [TileName, TileColor, string, string];
 const pitch = ['“AI-powered” on the website, and nothing to try', 'A help bot that only answers support questions', 'A separate tool with another login'];
 const real = ['A real AI chat inside every person’s account', 'Writes, reads documents, searches the web and creates images', 'One login, in both the Credit Repair and Business Funding CRM'];
 const demos: [string, TileName, TileColor, string, string][] = [['create', 'brand', 'pink', 'Create an Image', 'Make a “Now Open” image for a bakery we just helped fund.'], ['write', 'sign', 'blue', 'Write a Message', 'Write a friendly reminder to a client who still owes us two bank statements.'], ['read', 'report', 'purple', 'Read a Document', 'What stands out in this loan offer?'], ['research', 'live', 'teal', 'Search the Web', 'How long does a credit bureau have to look into a dispute?']];
-const agents: [string, string, [TileName, TileColor, string, string][]][] = [
-  ['credit', 'Your Credit Agents', [['sign', 'blue', 'Dispute Letter Agent', 'Drafts letters for you to approve'], ['chat', 'teal', 'Follow-Up Agent', 'Finds clients who went quiet'], ['report', 'orange', 'Document Agent', 'Lists what each client still owes you'], ['agent', 'purple', 'Your Own Agent', 'Describe any job in your own words']]],
-  ['fund', 'Your Funding Agents', [['dollar', 'green', 'Funding Agent', 'Spots stuck deals and compares offers'], ['live', 'blue', 'Research Agent', 'Looks up lenders and industries'], ['brand', 'pink', 'Marketing Agent', 'Writes your posts, emails and ads'], ['agent', 'purple', 'Your Own Agent', 'Describe any job in your own words']]],
+const agents: [string, string, [Agent, string, string][]][] = [
+  ['credit', 'Your Credit Agents', [['dispute', 'Dispute Letter Agent', 'Drafts letters for you to approve'], ['follow', 'Follow-Up Agent', 'Finds clients who went quiet'], ['document', 'Document Agent', 'Lists what each client still owes you'], ['own', 'Your Own Agent', 'Describe any job in your own words']]],
+  ['fund', 'Your Funding Agents', [['funding', 'Funding Agent', 'Spots stuck deals and compares offers'], ['research', 'Research Agent', 'Looks up lenders and industries'], ['marketing', 'Marketing Agent', 'Writes your posts, emails and ads'], ['own', 'Your Own Agent', 'Describe any job in your own words']]],
 ];
 const control: Card[] = [['lock', 'purple', 'Private Conversations', 'Each person sees only their own chats. Conversations and files are encrypted.'], ['check', 'green', 'You Have the Final Say', 'Nothing goes out to a client until a person on your team approves it.'], ['wallet', 'gold', 'Simple Credits', 'See what your team uses, and set a monthly limit for each person.'], ['shield', 'blue', 'Your Data Stays Yours', 'An agent sees only what its owner may see, and we don’t use your data to train AI models.']];
 const tilt = (i: number) => (i % 2 ? 5 : -5);
@@ -47,12 +48,12 @@ const tilt = (i: number) => (i % 2 ? 5 : -5);
           </div></div>)}</div></div></div></section>
 
   <section class="section"><div class="wrap"><div class="head"><h2>Your Account, <span class="hue">Your Agents, Your Power.</span></h2><p class="sub">Build your own AI agents, give them tasks and approve what they do.</p></div>
-    <div class="two">{agents.map(([id, t, l]) => <div class={id}><h3>{t}</h3><ul>{l.map(([n, c, name, d]) => <li><Tile name={n} color={c} size={46} /><span><b>{name}</b>{d}</span></li>)}</ul></div>)}</div></div></section>
+    <div class="two">{agents.map(([id, t, l]) => <div class={id}><h3>{t}</h3><ul>{l.map(([k, name, d]) => <li><AgentIcon of={k} size={58} /><span><b>{name}</b>{d}</span></li>)}</ul></div>)}</div></div></section>
 
   <section class="section wash"><div class="wrap"><div class="head"><h2>Powerful AI. <span class="hue">You Stay in Control.</span></h2></div>
     <ul class="four">{control.map(([n, c, t, d], i) => <li class={c}><Tile name={n} color={c} size={82} tilt={tilt(i)} /><h3>{t}</h3><p>{d}</p></li>)}</ul></div></section>
 
-  <section class="section end"><div class="wrap"><div class="band"><div><h2>Put True AI to Work for Your Team</h2><a class="btn" href={go}>Get Started<Icon name="arrow" size={20} /></a></div><div class="trio" aria-hidden="true"><Tile name="ai" color="purple" size={132} tilt={-6} /><Tile name="sign" color="blue" size={92} tilt={8} /><Tile name="brand" color="pink" size={92} tilt={-9} /></div></div></div></section>
+  <section class="section end"><div class="wrap"><div class="band"><div><h2>Put True AI to Work for Your Team</h2><a class="btn" href={go}>Get Started<Icon name="arrow" size={20} /></a></div><div class="trio" aria-hidden="true"><AgentIcon of="research" size={150} /><AgentIcon of="follow" size={108} /><AgentIcon of="marketing" size={108} /></div></div></div></section>
 </Base>
 <style>
   .section + .section { padding-top: var(--section) !important; } .head { max-width: 64rem; } .btn { min-height: 3.5rem; font-size: 1.125rem; padding-inline: 2rem; } h3 { font-size: 1.3125rem; font-weight: 750; } .fl { position: absolute; z-index: 3; line-height: 1; }
@@ -73,6 +74,7 @@ const tilt = (i: number) => (i % 2 ? 5 : -5);
   @media (max-width: 56rem) { .demo { grid-template-columns: minmax(0,1fr); } .picks { grid-template-columns: repeat(2, minmax(0,1fr)); } }
   @media (max-width: 48rem) { .two, .band, .vs { grid-template-columns: minmax(0,1fr); } .band { text-align: center; } .trio { order: -1; justify-self: center; } }
   @media (max-width: 38rem) { .picks { gap: .7rem; } .picks button { flex-direction: column; justify-content: center; gap: .6rem; padding: .9rem .5rem; text-align: center; font-size: 1.0625rem; } .four { grid-template-columns: minmax(0,1fr); } .hero .btn, .band .btn { width: 100%; } .fl :global(.tile) { font-size: 54px !important; } .stage .a { right: -.5rem; } .stage .b { left: -.5rem; } }
+  .band .trio { display: flex; align-items: flex-end; gap: 1.1rem; filter: drop-shadow(0 18px 20px rgb(30 0 80 / .4)); } @media (max-width: 38rem) { .band .trio :global(svg) { width: 84px; height: 84px; } }
 </style>
 <script>
   const demo = document.querySelector<HTMLElement>('[data-demo]');
