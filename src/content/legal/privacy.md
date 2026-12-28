@@ -733,7 +733,7 @@ For questions, concerns, privacy requests or inquiries regarding this Privacy Po
 
 Website: <https://www.biztrack.com>
 
-Privacy Inquiries: <privacy@credtech.com>
+Privacy Inquiries: <support@credtech.com>
 
 General Support: <support@credtech.com>
 
