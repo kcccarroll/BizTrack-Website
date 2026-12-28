@@ -74,6 +74,7 @@ export function initEnroll(root: HTMLElement) {
       ['Setup', [`Team: ${caps(val('teamSize'))}`, `Active Clients: ${caps(val('clients'))}`, val('current') && `Using Now: ${val('current')}`, vals('needs').length ? `Help With: ${caps(vals('needs').join(', '))}` : ''].filter(Boolean).join('\n'), 'setup'],
       ['Plan', form.querySelector<HTMLInputElement>('[name=plan]:checked')?.dataset.label ?? '', 'plan'],
     ];
+    form.querySelector('p[data-cost]')!.textContent = form.querySelector<HTMLInputElement>('[name=plan]:checked')?.dataset.cost ?? '';
     const dl = form.querySelector('[data-summary]')!;
     dl.replaceChildren(...rows.map(([t, d, id]) => {
       const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), edit = document.createElement('dd'), b = document.createElement('button');
@@ -149,6 +150,9 @@ export function initEnroll(root: HTMLElement) {
       });
       if (res.status === 422) { say(((await res.json()) as { error?: string }).error ?? 'Please check your answers.', true); return; }
       if (!res.ok) throw new Error(String(res.status));
+      // With payments on, the next page is the last step in the CRM: a card and a password. The account opens the moment it is finished.
+      const { pay } = (await res.json().catch(() => ({}))) as { pay?: string };
+      if (pay?.startsWith('https://app.biztrack.com/join/')) { say('Opening the last step…'); try { sessionStorage.removeItem(KEY); } catch { /* fine */ } location.href = pay; return; }
       root.dataset.finished = '';
       const done = form.querySelector<HTMLElement>('[data-done]')!;
       done.querySelector('[data-name]')!.textContent = `, ${val('firstName')}`;
