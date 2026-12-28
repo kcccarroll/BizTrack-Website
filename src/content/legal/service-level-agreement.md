@@ -1,6 +1,6 @@
 **Effective Date:** December 27, 2026
 
-In this Service Level Agreement, the “Company” means CodeStack LLC, doing business as Finezo.
+In this Service Level Agreement, the “Company” means CodeStack LLC, doing business as BizTrack.
 
 ## Purpose
 

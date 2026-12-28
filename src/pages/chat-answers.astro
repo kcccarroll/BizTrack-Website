@@ -2,10 +2,10 @@
 /** A plain page of every question and answer, for the website chat's AI to read. Nothing links to it. */
 import Base from '~/layouts/Base.astro';
 import { chatFaqs, faqs, serviceFaqs } from '~/data/faqs';
-const groups: [string, { q: string; a: string }[]][] = [['About Finezo', faqs], ['Credit Repair', serviceFaqs.credit], ['Business Funding', serviceFaqs.funding], ['Contact and Accounts', chatFaqs]];
+const groups: [string, { q: string; a: string }[]][] = [['About BizTrack', faqs], ['Credit Repair', serviceFaqs.credit], ['Business Funding', serviceFaqs.funding], ['Contact and Accounts', chatFaqs]];
 ---
-<Base title="Questions and Answers" description="Every Finezo question and answer on one plain page, for our website chat to read." noindex crumbs={[{ label: 'Questions and Answers', href: '/chat-answers/' }]}>
-  <section class="section"><div class="wrap qa"><h1>Finezo Questions and Answers</h1>
+<Base title="Questions and Answers" description="Every BizTrack question and answer on one plain page, for our website chat to read." noindex crumbs={[{ label: 'Questions and Answers', href: '/chat-answers/' }]}>
+  <section class="section"><div class="wrap qa"><h1>BizTrack Questions and Answers</h1>
     {groups.map(([name, list]) => <><h2>{name}</h2>{list.map((f) => <div><h3>{f.q}</h3><p>{f.a}</p></div>)}</>)}</div></section>
 </Base>
 <style>.qa { max-width: 52rem; } h2 { margin-top: 2.5rem; } h3 { margin-top: 1.5rem; font-size: 1.2rem; } p { margin-top: .4rem; }</style>

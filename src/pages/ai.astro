@@ -1,5 +1,5 @@
 ---
-/** True AI: what Finezo AI does inside the CRM today. Only features that exist belong here. */
+/** True AI: what BizTrack AI does inside the CRM today. Only features that exist belong here. */
 import Base from '~/layouts/Base.astro';
 import Icon from '~/components/Icon.astro';
 import Tile, { type TileColor, type TileName } from '~/components/Tile.astro';
@@ -22,20 +22,20 @@ const tilt = (i: number) => (i % 2 ? 5 : -5);
       <p class="lede">Most companies talk about AI. We put it to work. Everyone on your team gets a real AI chat inside their own account, ready to talk, write, research and create images.</p>
       <a class="btn fill" href={go}>Get Started<Icon name="arrow" size={20} /></a></div>
     <div class="stage" role="img" aria-label="Sample conversation: a request for a follow-up email, and the draft the assistant wrote."><div class="win" aria-hidden="true">
-      <p class="bar"><b>Finezo AI</b></p>
+      <p class="bar"><b>BizTrack AI</b></p>
       <div class="talk"><p class="me">Write a friendly reminder to a client who still owes us two bank statements.</p>
         <div class="ai"><b>Subject: Two Quick Items to Keep You Moving</b><p>Hi Maria,</p><p>We’re almost ready to send your application. We just need your last two business bank statements. You can upload them from your phone in about a minute.</p><p>Thank you!</p></div></div>
-      <p class="ask">Ask Finezo AI Anything<span><Icon name="arrow" size={20} /></span></p></div>
+      <p class="ask">Ask BizTrack AI Anything<span><Icon name="arrow" size={20} /></span></p></div>
       <span class="fl a"><Tile name="ai" color="purple" size={88} tilt={7} /></span><span class="fl b"><Tile name="chat" color="blue" size={72} tilt={-7} /></span></div>
   </div></section>
 
   <section class="section"><div class="wrap"><div class="head"><h2>There Is AI in the Ad. <span class="hue">Then There Is True AI.</span></h2></div>
-    <div class="vs"><div class="old"><h3>AI as a Marketing Pitch</h3><ul>{pitch.map((x) => <li>{x}</li>)}</ul></div><div class="new"><h3>True AI in Finezo</h3><ul>{real.map((x) => <li>{x}</li>)}</ul></div></div></div></section>
+    <div class="vs"><div class="old"><h3>AI as a Marketing Pitch</h3><ul>{pitch.map((x) => <li>{x}</li>)}</ul></div><div class="new"><h3>True AI in BizTrack</h3><ul>{real.map((x) => <li>{x}</li>)}</ul></div></div></div></section>
 
   <section class="section wash" id="see-it"><div class="wrap"><div class="head"><h2>Don’t Take Our Word for It. <span class="hue">See It Work.</span></h2><p class="sub">Pick one to see a sample conversation.</p></div>
     <div class="demo" data-demo>
       <div class="picks" role="tablist" aria-label="Sample conversations">{demos.map(([id, n, c, t], i) => <button type="button" role="tab" id={`t-${id}`} aria-controls={`p-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><Tile name={n} color={c} size={52} /><span>{t}</span></button>)}</div>
-      <div class="win"><p class="bar"><b>Finezo AI</b></p>
+      <div class="win"><p class="bar"><b>BizTrack AI</b></p>
         {demos.map(([id, , , , q], i) => <div class="talk" role="tabpanel" id={`p-${id}`} aria-labelledby={`t-${id}`} hidden={i !== 0}>
           {id === 'read' && <p class="file"><Tile name="report" color="coral" size={34} /><span>Sample Loan Offer.pdf</span></p>}
           <p class="me">{q}</p><p class="dots" aria-hidden="true"><i></i><i></i><i></i></p>
