@@ -13,7 +13,7 @@ const agents: { of: Agent; name: string; ask: string; say: string; title: string
 ];
 ---
 <section class="section ta"><div class="wrap">
-  <div class="top"><h2><span class="hue">True AI.</span><span>Not Just a Buzzword.</span></h2><p>Other companies talk about AI. We give it to you. Everyone on your team gets a real AI chat and their own AI agents, right inside their account.</p></div>
+  <div class="top"><h2><span class="hue">True AI.</span><span>Not Just a Buzzword.</span></h2><p>Other companies talk about AI. We give it to you. Everyone on your team gets their own AI agents, right inside their account.</p></div>
   <fieldset class="show"><legend class="sr">Choose an AI agent to see what it does</legend>
     {agents.map((a, k) => <input class="sr pick" type="radio" name="ta-agent" id={`ta-${a.of}`} value={a.of} checked={k === 0} />)}
     <div class="crew">{agents.map((a) => <label for={`ta-${a.of}`} class={`m-${a.of}`}><span class="bot"><AgentIcon of={a.of} size={92} /></span><b>{a.name}</b></label>)}</div>
