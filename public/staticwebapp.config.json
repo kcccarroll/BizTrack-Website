@@ -3,7 +3,7 @@
   "routes": [
     {
       "route": "/login",
-      "redirect": "https://app.credtech.com/login",
+      "redirect": "https://app.biztrack.com/login",
       "statusCode": 302
     }
   ],
