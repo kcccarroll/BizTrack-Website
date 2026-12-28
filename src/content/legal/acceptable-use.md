@@ -1,6 +1,6 @@
 **Effective Date:** December 26, 2026
 
-This Acceptable Use Policy (the “Policy”) explains what you may and may not do with the Finezo platform. It applies to every Subscriber and Authorized User. It adds to our Terms of Service, and words defined there have the same meaning here. If this Policy and the Terms of Service conflict, the Terms of Service control.
+This Acceptable Use Policy (the “Policy”) explains what you may and may not do with the BizTrack platform. It applies to every Subscriber and Authorized User. It adds to our Terms of Service, and words defined there have the same meaning here. If this Policy and the Terms of Service conflict, the Terms of Service control.
 
 You are responsible for everyone who uses the Service through your account, including your employees, your contractors, and any automation you turn on.
 
@@ -40,7 +40,7 @@ Your advertising, website, calls, and messages must be accurate. You must not:
 1. promise or guarantee a credit score, a score increase, the removal of accurate information, a loan approval, a funding amount, or a timeline;
 2. use fake reviews, invented results, or testimonials that are misleading;
 3. claim to be, or to be approved by, a government agency, credit bureau, bank, or lender; or
-4. state or imply that Finezo endorses, supervises, or guarantees your services.
+4. state or imply that BizTrack endorses, supervises, or guarantees your services.
 
 ## Business Funding
 

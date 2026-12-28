@@ -1,9 +1,9 @@
 import { priceSentence } from './pricing';
 export type Faq = { q: string; a: string; topic: 'Product' | 'Using both services' | 'Migration and integrations' | 'Pricing and access' | 'Compliance and security' };
 export const faqs: Faq[] = [
-  { topic: 'Product', q: 'What is Finezo?', a: 'Finezo is two CRMs under one login: one for credit repair and one for business funding. Each has its own menu, clients and numbers, and you switch between them in one click.' },
+  { topic: 'Product', q: 'What is BizTrack?', a: 'BizTrack is two CRMs under one login: one for credit repair and one for business funding. Each has its own menu, clients and numbers, and you switch between them in one click.' },
   { topic: 'Product', q: 'Can I start using it today?', a: 'Almost. The CRM is built and our own team is using it now. We open accounts to other companies after final security testing is finished.' },
-  { topic: 'Product', q: 'What is Finezo AI?', a: 'It is true AI, not just a buzzword: a real AI chat inside every account, for both credit repair and business funding. It can write emails, answer questions, read documents you attach, search the web and create images. It only sees what you type or attach, and a person on your team should always check its work.' },
+  { topic: 'Product', q: 'What is BizTrack AI?', a: 'It is true AI, not just a buzzword: a real AI chat inside every account, for both credit repair and business funding. It can write emails, answer questions, read documents you attach, search the web and create images. It only sees what you type or attach, and a person on your team should always check its work.' },
   { topic: 'Product', q: 'Do you repair credit or arrange funding?', a: 'We do not repair credit. We make software for the companies that do. Business funding is offered through Bolt Funding, our sister company.' },
   { topic: 'Product', q: 'Can we add our own brand?', a: 'Adding your own logo is part of the WhiteLabel plan. It is not ready yet, and we plan to add it before accounts open to other companies.' },
   { topic: 'Using both services', q: 'Do I need to use both CRMs?', a: 'No. You can run only credit repair or only business funding. If you add the other one later, your clients and records stay where they are.' },
@@ -15,11 +15,11 @@ export const faqs: Faq[] = [
   { topic: 'Migration and integrations', q: 'Can my website send leads into the CRM?', a: 'Yes. You build a web form in the CRM and share its link. Each person who fills it out becomes a lead right away.' },
   { topic: 'Pricing and access', q: 'How much does it cost?', a: `${priceSentence}. Every plan includes both CRMs. The plans differ in how many logins, leads and clients you get.` },
   { topic: 'Pricing and access', q: 'Will I be charged when I sign up?', a: 'No. You choose a plan when you enroll, and there is nothing to pay that day. We will confirm your plan and price before your first payment.' },
-  { topic: 'Pricing and access', q: 'How do AI credits work?', a: 'Finezo AI runs on credits. Short messages use only a few, while images and long documents use more. Your company can see its balance and set a monthly limit for each person.' },
+  { topic: 'Pricing and access', q: 'How do AI credits work?', a: 'BizTrack AI runs on credits. Short messages use only a few, while images and long documents use more. Your company can see its balance and set a monthly limit for each person.' },
   { topic: 'Pricing and access', q: 'Is there help getting started?', a: 'Yes. Your dashboard shows simple steps to set up your company, team, prices and first clients, and checks each one off as you finish. You can also call us at (800) 674-9027.' },
   { topic: 'Compliance and security', q: 'How is my data protected?', a: 'Each company’s records are kept apart in the database. Social Security numbers and documents are encrypted, and each person sees only what their role allows. You can also turn on a login code from your phone.' },
-  { topic: 'Compliance and security', q: 'Is Finezo certified for security?', a: 'Not at this time. An independent security test comes before we open accounts to other companies.' },
-  { topic: 'Compliance and security', q: 'Does the software make my company compliant?', a: 'No software can do that. Finezo helps with good habits, like recording client consent and confirming credit repair work is finished before it is billed. Your company is still responsible for following the law.' },
+  { topic: 'Compliance and security', q: 'Is BizTrack certified for security?', a: 'Not at this time. An independent security test comes before we open accounts to other companies.' },
+  { topic: 'Compliance and security', q: 'Does the software make my company compliant?', a: 'No software can do that. BizTrack helps with good habits, like recording client consent and confirming credit repair work is finished before it is billed. Your company is still responsible for following the law.' },
   { topic: 'Compliance and security', q: 'Do you guarantee better credit or funding approval?', a: 'No, and no software provider should. Credit bureaus and lenders make their own decisions.' },
 ];
 
@@ -46,6 +46,6 @@ export const chatFaqs: QA[] = [
   { q: 'Where are you located?', a: 'Our office is at 2835 Zelda Road Ste 2, Montgomery, AL 36106.' },
   { q: 'How do I log in?', a: 'Go to https://app.credtech.com/login and enter your email and password. If you forgot your password, call us at (800) 674-9027.' },
   { q: 'How do I sign up or create an account?', a: 'Choose Get Started on our website at https://www.credtech.com/get-started/. You answer a few short steps about you, your business and your plan. There is nothing to pay that day.' },
-  { q: 'Is Finezo the same as CredTech?', a: 'Yes. CredTech is now Finezo. It is the same product with a new name.' },
-  { q: 'Can you give me legal or credit advice?', a: 'No. Finezo is software for credit repair and business funding companies. We do not give legal, credit, tax or lending advice.' },
+  { q: 'Is BizTrack the same as Finezo or CredTech?', a: 'Yes. BizTrack is the new name for CredTech, which was also called Finezo for a short time. It is the same product.' },
+  { q: 'Can you give me legal or credit advice?', a: 'No. BizTrack is software for credit repair and business funding companies. We do not give legal, credit, tax or lending advice.' },
 ];
