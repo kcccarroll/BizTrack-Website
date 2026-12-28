@@ -15,8 +15,8 @@ const steps: Step[] = [
   { id: 'business', nav: 'Your Business', icon: 'deal', color: 'orange', h: 'Tell Us About Your Business', p: 'This becomes your company profile.', go: 'Keep Going' },
   { id: 'services', nav: 'Your Services', icon: 'bolt', color: 'purple', h: 'What Do You Want to Run?', p: 'Pick one now. You can add the other later.', go: 'Keep Going' },
   { id: 'setup', nav: 'Your Setup', icon: 'team', color: 'teal', h: 'How Big Are We Building?', p: 'So we can set things up at the right size.', go: 'Almost There' },
-  { id: 'plan', nav: 'Your Plan', icon: 'trend', color: 'pink', h: 'Choose Your Plan', p: 'You will not be charged today.', go: 'See It All' },
-  { id: 'review', nav: 'Review', icon: 'check', color: 'green', h: 'Ready to Finish?', p: 'Check your details, then send them in.', go: 'Finish Enrollment' },
+  { id: 'plan', nav: 'Your Plan', icon: 'trend', color: 'pink', h: 'Choose Your Plan', p: 'Base, Scale and Pro are free for 14 days. WhiteLabel starts today.', go: 'See It All' },
+  { id: 'review', nav: 'Review', icon: 'check', color: 'green', h: 'Ready to Finish?', p: 'Check your details, then step inside.', go: 'Finish Enrollment' },
 ];
 /** Tap-to-choose answers: value, icon, colour. */
 type Choice = [string, TileName, TileColor];
@@ -76,9 +76,9 @@ const services = [
             <div class="fld full"><label for="e-current">What software do you use now? <i>(optional)</i></label><div class="fi"><input id="e-current" name="current" maxlength="160" /></div></div>
             <fieldset class="fld full"><legend>What do you need help with? <i>(optional)</i></legend><div class="opts">{needs.map(([x, ic, co]) => <label><input type="checkbox" name="needs" value={x} /><Tile name={ic} color={co} size={30} />{x}</label>)}</div></fieldset>
           </div>}
-          {s.id === 'plan' && <fieldset class="fld" data-group="plan"><legend class="sr">Plan</legend><div class="cards amts">{plans.map((p) => <label class="pick"><input type="radio" name="plan" value={p.id} data-label={`${p.name}, ${usd(p.monthly)} A Month`} /><Tile name={planIcon[p.id][0]} color={planIcon[p.id][1]} size={64} tilt={-4} /><strong>{p.name}</strong><span class="amt"><b>{usd(p.monthly)}</b> / mo</span><span class="muted">{`${p.users} ${p.users === 1 ? 'user' : 'users'}, ${count(p.leads)} leads, ${count(p.clients).toLowerCase()} clients, ${p.agents} AI ${p.agents === 1 ? 'agent' : 'agents'}${p.perk ? ', plus your own logo' : ''}`}</span></label>)}</div></fieldset>}
+          {s.id === 'plan' && <fieldset class="fld" data-group="plan"><legend class="sr">Plan</legend><div class="cards amts">{plans.map((p) => <label class="pick"><input type="radio" name="plan" value={p.id} data-label={`${p.name}, ${usd(p.monthly)} A Month`} data-cost={p.trialDays ? `Free for ${p.trialDays} days. After that, ${usd(p.monthly)} is charged each month until you cancel. Cancel any time under Settings.` : `${usd(p.monthly)} is charged today, then each month until you cancel. Cancel any time under Settings.`} /><Tile name={planIcon[p.id][0]} color={planIcon[p.id][1]} size={64} tilt={-4} /><strong>{p.name}</strong><span class="amt"><b>{usd(p.monthly)}</b> / mo</span><span class="muted">{`${p.users} ${p.users === 1 ? 'user' : 'users'}, ${count(p.leads)} leads, ${count(p.clients).toLowerCase()} clients, ${p.agents} AI ${p.agents === 1 ? 'agent' : 'agents'}${p.perk ? ', plus your own logo' : ''}`}</span></label>)}</div></fieldset>}
           {s.id === 'review' && <>
-            <dl data-summary></dl>
+            <dl data-summary></dl><p class="cost" data-cost></p>
             {steps.slice(0, 5).map((x) => <template data-icon={x.id}><Tile name={x.icon} color={x.color} size={40} /></template>)}
             <div class="fld"><label class="chk"><input type="checkbox" name="consent" value="yes" required /> <span>You may contact me about my enrollment. I have read the <a href={u('/legal/privacy/')} target="_blank" rel="noopener">Privacy Policy<span class="sr"> (opens in a new tab)</span></a>.</span></label></div>
           </>}
@@ -113,6 +113,7 @@ const services = [
   li:global(.done) .dot { border-color: var(--action); color: transparent; background: var(--action) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-8.7'/%3E%3C/svg%3E") center / 1.6rem no-repeat; }
   .cnt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+  .cost { margin: 0 0 1.25rem; padding: .9rem 1.1rem; border-radius: 14px; background: #f0e8ff; font-weight: 600; text-align: center; }
   .legal { display: grid; gap: .9rem; margin-top: .35rem; } .legal i { font-style: normal; color: var(--ink-2); }
   .box { border-radius: 0 0 14px 14px; box-shadow: 0 40px 80px -36px rgb(60 40 140 / .55); } @media (min-width: 75rem) { .box { border-radius: 0 14px 14px 0; } }
   .card { position: relative; background: #fff; border-radius: 0 0 14px 14px; padding: clamp(1.75rem,3.4vw,2.5rem) clamp(1.15rem,4.5vw,4rem) clamp(1.75rem,3.4vw,2.75rem); }

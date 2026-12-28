@@ -74,6 +74,7 @@ export function initEnroll(root: HTMLElement) {
       ['Setup', [`Team: ${caps(val('teamSize'))}`, `Active Clients: ${caps(val('clients'))}`, val('current') && `Using Now: ${val('current')}`, vals('needs').length ? `Help With: ${caps(vals('needs').join(', '))}` : ''].filter(Boolean).join('\n'), 'setup'],
       ['Plan', form.querySelector<HTMLInputElement>('[name=plan]:checked')?.dataset.label ?? '', 'plan'],
     ];
+    form.querySelector('p[data-cost]')!.textContent = form.querySelector<HTMLInputElement>('[name=plan]:checked')?.dataset.cost ?? '';
     const dl = form.querySelector('[data-summary]')!;
     dl.replaceChildren(...rows.map(([t, d, id]) => {
       const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), edit = document.createElement('dd'), b = document.createElement('button');
@@ -111,6 +112,7 @@ export function initEnroll(root: HTMLElement) {
   const query = new URLSearchParams(location.search);
   form.querySelectorAll<HTMLInputElement>('[name=plan],[name=service]').forEach((r) => { if (r.value === query.get(r.name)) r.checked = true; });
   history.replaceState({ enroll: 0 }, '');
+  if (query.get('paid') === 'no') say('Your payment was not finished, and you were not charged. You can try again any time.');
   addEventListener('popstate', (e) => { const i = (e.state as { enroll?: number } | null)?.enroll; if (i !== undefined && i <= reached && !root.dataset.finished) render(i); });
   form.addEventListener('input', (e) => {
     const f = e.target as Field;
@@ -149,6 +151,9 @@ export function initEnroll(root: HTMLElement) {
       });
       if (res.status === 422) { say(((await res.json()) as { error?: string }).error ?? 'Please check your answers.', true); return; }
       if (!res.ok) throw new Error(String(res.status));
+      // With payments on, the next page is Stripe's secure payment page. The account opens the moment it is finished.
+      const { pay } = (await res.json().catch(() => ({}))) as { pay?: string };
+      if (pay?.startsWith('https://checkout.stripe.com/')) { say('Opening the secure payment page…'); try { sessionStorage.removeItem(KEY); } catch { /* fine */ } location.href = pay; return; }
       root.dataset.finished = '';
       const done = form.querySelector<HTMLElement>('[data-done]')!;
       done.querySelector('[data-name]')!.textContent = `, ${val('firstName')}`;
