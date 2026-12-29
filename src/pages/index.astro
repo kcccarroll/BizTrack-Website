@@ -6,7 +6,6 @@ import Showcase from '~/components/Showcase.astro';
 import LaunchBand from '~/components/LaunchBand.astro';
 import TrueAi from '~/components/TrueAi.astro';
 import Icon from '~/components/Icon.astro';
-import Tile from '~/components/Tile.astro';
 import { site, u } from '~/config/site';
 ---
 <Base title={`${site.name} | ${site.logoLine}`} description={site.description}
@@ -21,7 +20,7 @@ import { site, u } from '~/config/site';
 
   <TrueAi />
 
-  <section class="section sides"><div class="wrap pair"><div class="pa l"><h2 class="bx"><Tile name="report" color="blue" size={52} tilt={-4} />Credit</h2><Showcase side="credit" /></div><div class="pa r"><h2 class="bx"><Tile name="dollar" color="pink" size={52} tilt={4} />Funding</h2><Showcase side="funding" /></div></div></section>
+  <section class="section sides"><div class="wrap pair"><div class="pa l"><h2 class="bx">Credit</h2><Showcase side="credit" /></div><div class="pa r"><h2 class="bx">Funding</h2><Showcase side="funding" /></div></div></section>
 
   <LaunchBand />
 </Base>
