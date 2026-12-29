@@ -26,6 +26,8 @@ function burst(from: Element, count: number) {
 function referrer(): string | undefined { try { const x = JSON.parse(localStorage.getItem('bt-ref') ?? 'null') as { r: string; at: number } | null; return x && Date.now() - x.at < 60 * 864e5 ? x.r : undefined; } catch { return undefined; } }
 
 export function initEnroll(root: HTMLElement) {
+  // WhiteLabel is by appointment, so an old link to it goes to its own page.
+  if (new URLSearchParams(location.search).get('plan') === 'white-label') { location.replace('/white-label/'); return; }
   const form = root.querySelector<HTMLFormElement>('[data-form]')!;
   const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
   const nav = [...root.querySelectorAll<HTMLElement>('[data-nav]')];
