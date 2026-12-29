@@ -11,7 +11,7 @@ const agents: { of: Agent; name: string; ask: string; say: string; title: string
 ];
 ---
 <section class="section ta"><div class="wrap">
-  <div class="top"><h2><span class="hue">Superintelligence. Built In.</span><span>Meet Your New Digital Workforce.</span></h2><p>Purpose-built AI Agents working alongside your team, transforming everyday operations into intelligent, automated workflows.</p></div>
+  <div class="top"><h2><span class="hue">Meet Your New Digital Workforce</span></h2><p>Purpose-built AI Agents working alongside your team, transforming everyday operations into intelligent, automated workflows.</p></div>
   <fieldset class="show"><legend class="sr">Choose an AI agent to see what it does</legend>
     {agents.map((a, k) => <input class="sr pick" type="radio" name="ta-agent" id={`ta-${a.of}`} value={a.of} checked={k === 0} />)}
     <div class="crew">{agents.map((a) => <label for={`ta-${a.of}`} class={`m-${a.of}`}><span class="bot"><AgentIcon of={a.of} size={92} /></span><b>{a.name}</b></label>)}</div>
@@ -23,7 +23,7 @@ const agents: { of: Agent; name: string; ask: string; say: string; title: string
 </div></section>
 <style>
   .ta { position: relative; overflow: clip; background: radial-gradient(46rem 30rem at 12% 30%, #e2f3ff, transparent 70%), radial-gradient(50rem 32rem at 88% 46%, #f6e4ff, transparent 72%), #fff; } .ta .wrap { display: grid; justify-items: center; text-align: center; }
-  .top { max-width: 66rem; } h2 { display: grid; gap: .38em; font-size: clamp(1.75rem, 3.9vw, 3.1rem); line-height: 1.05; letter-spacing: -.028em; } h2 > span { display: block; } h2 .hue { justify-self: center; padding-bottom: .06em; font-size: 1.28em; line-height: 1; } .top p { max-width: 44rem; margin: 1.6rem auto 0; color: var(--ink-2); font-size: 1.1875rem; }
+  .top { max-width: 66rem; } h2 { font-size: clamp(2.1rem, 4.6vw, 3.75rem); line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; } h2 .hue { padding-bottom: .06em; } .top p { max-width: 44rem; margin: 1.6rem auto 0; color: var(--ink-2); font-size: 1.1875rem; }
   .show { width: 100%; min-width: 0; margin: 2.75rem 0 0; padding: 0; border: 0; } .crew { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: .75rem; } .crew label { display: grid; justify-items: center; align-content: start; gap: .8rem; padding: 1.1rem .5rem 1rem; border-radius: 24px; cursor: pointer; transition: background .2s, box-shadow .2s; } .crew b { color: var(--ink-2); font: 700 1.0313rem/1.25 var(--display); transition: color .2s; } .bot { display: block; filter: drop-shadow(0 14px 14px rgb(50 30 130 / .22)); transition: transform .3s cubic-bezier(.3,1.5,.5,1); } .crew label:hover .bot { transform: translateY(-6px); }
   .stage { position: relative; margin-top: 1.25rem; padding: 2px; border-radius: 30px; background: linear-gradient(110deg, #18c8ff, #6a3cff 45%, #f0179f); box-shadow: 0 44px 80px -46px rgb(90 30 190 / .75); } .view { display: none; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); align-items: center; gap: clamp(1.5rem,4vw,3.5rem); min-height: 22rem; padding: clamp(1.5rem,3.4vw,3rem); border-radius: 28px; background: #fff; text-align: left; }
   .talk { display: grid; gap: 1.5rem; } .me { justify-self: end; max-width: 92%; margin: 0; padding: .95rem 1.3rem; border-radius: 20px 20px 5px 20px; background: linear-gradient(100deg, #1a5cff, #7a2bff); color: #fff; font-size: 1.0938rem; font-weight: 600; line-height: 1.45; } .it { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; gap: .9rem; } .it p { margin: 0; padding: .95rem 1.3rem; border-radius: 5px 20px 20px 20px; background: #f3f0fd; color: #241a4d; font-size: 1.0938rem; line-height: 1.5; }
@@ -36,6 +36,6 @@ const agents: { of: Agent; name: string; ask: string; say: string; title: string
   .view > * { animation: come .4s ease-out both; } .view > .work { animation-delay: .1s; }
   @keyframes come { from { opacity: 0; transform: translateY(10px); } }
   @media (max-width: 60rem) { .crew { grid-template-columns: repeat(3, minmax(0,1fr)); } .view { grid-template-columns: minmax(0,1fr); min-height: 0; } }
-  @media (max-width: 38rem) { h2 { gap: .6em; } .crew { gap: .4rem; } .crew label { padding: .8rem .2rem; gap: .55rem; border-radius: 18px; } .crew .bot :global(svg) { width: 66px; height: 66px; } .crew b { font-size: .9063rem; } li { grid-template-columns: minmax(0,1fr) auto; padding: .6rem 0; } li span { grid-column: 1; } li i { grid-column: 2; grid-row: 1 / span 2; } .work { padding: 1.2rem 1.1rem; } }
+  @media (max-width: 38rem) { .crew { gap: .4rem; } .crew label { padding: .8rem .2rem; gap: .55rem; border-radius: 18px; } .crew .bot :global(svg) { width: 66px; height: 66px; } .crew b { font-size: .9063rem; } li { grid-template-columns: minmax(0,1fr) auto; padding: .6rem 0; } li span { grid-column: 1; } li i { grid-column: 2; grid-row: 1 / span 2; } .work { padding: 1.2rem 1.1rem; } }
   @media (prefers-reduced-motion: reduce) { .view > * { animation: none !important; } .bot { transition: none; } }
 </style>
