@@ -4,7 +4,7 @@ Set by the owner on December 29, 2026. Use these exact names in requests, plans,
 ## The portals
 | Name | Who uses it | Address |
 |---|---|---|
-| **Admin Portal** | The owner of BizTrack and corporate staff | app.biztrack.com/admin |
+| **Admin Portal** | The owner of BizTrack and its Team Members | app.biztrack.com/admin |
 | **Company CRM** | Companies that pay for BizTrack, and their teams | app.biztrack.com |
 | **Member Portal** | The clients of those companies | app.biztrack.com/portal |
 | **Affiliate Portal** | People who refer clients to those companies, by invitation | app.biztrack.com/portal/affiliate |
