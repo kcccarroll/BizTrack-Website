@@ -1,5 +1,5 @@
 # BizTrack page design guidelines
-Set by the owner on December 28, 2026. These are rules, not ideas. Read them before you add or change any page, in the CRM, the member portal, Master Admin or the website. People judge the software by how it looks before they learn how good it is.
+Set by the owner on December 28, 2026. These are rules, not ideas. Read them before you add or change any page, in the CRM, the member portal, Admin Portal or the website. People judge the software by how it looks before they learn how good it is.
 
 1. **The page ends where the menu ends.** On a computer nothing runs past the bottom of the left menu, and nobody scrolls to find a box. Decide what fits first, then design. Never fill a page because there is room.
 2. **One view at a time.** A page never shows everything it knows. Related information goes behind tabs, and a click changes the view. If boxes do not fit, that is a new tab, not a longer page. Long lists show only the rows that fit, with "Page 1 Of 12", arrows and numbers at the bottom.
@@ -10,7 +10,7 @@ Set by the owner on December 28, 2026. These are rules, not ideas. Read them bef
 7. **The Credit side almost never talks about Funding.** No funding tab, box or page there. A link between the two may be a small quiet sign, and only when the owner asks for it.
 8. **Center is the default.** Titles, numbers, tables, tabs and buttons are centered, so the eye lands in one place. Typed text and long reading stay on the left.
 9. **No filler words.** No sentence that explains the obvious. Every word sits inside the box it belongs to.
-10. **The bottom of the menu is only the person.** Alerts, Help, Master Admin and Log Out open from their name.
+10. **The bottom of the menu is only the person.** Alerts, Help, Admin Portal and Log Out open from their name.
 
 ## On the public website
 - A page people read may scroll. A form, a sign-up step or a login fits one screen on a computer.
