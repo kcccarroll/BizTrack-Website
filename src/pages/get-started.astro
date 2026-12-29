@@ -1,5 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
+import AgentIcon, { type Agent } from '~/components/AgentIcon.astro';
 import Agree from '~/components/Agree.astro';
 import Tone from '~/components/Tone.astro';
 import Icon from '~/components/Icon.astro';
@@ -88,6 +89,8 @@ const services = [
       <p class="msg" role="status" data-msg></p>
       <section data-done hidden><span class="big"><Tile name="check" color="green" size={116} tilt={-5} /></span><h2 tabindex="-1">You’re In<span data-name></span>! <span class="hue">Welcome to {site.name}.</span></h2><p class="lede">We have your details. We will email you when your account is ready to open.</p><div class="acts"><a class="btn" href={u('/tour/')}>Take The Tour</a><a class="btn quiet" href={u('/')}>Back To Home</a></div></section>
     </form>
+    <div class="agents"><AgentIcon of="own" size={76} /><h3>Every Account Comes With <span class="hue">at Least 1 AI Agent</span></h3>
+      <ul>{([['Base', ['own'], '1 Agent'], ['Scale', ['follow', 'marketing'], '2 Agents'], ['Pro', ['follow', 'marketing', 'research', 'funding'], '4 Agents'], ['WhiteLabel', ['follow', 'marketing', 'own', 'research', 'funding'], 'An Agent Army']] as [string, Agent[], string][]).map(([p, bots, n]) => <li><b>{p}</b><span class="bots" aria-hidden="true">{bots.map((b) => <AgentIcon of={b} size={26} />)}</span><span class="n">{n}</span></li>)}</ul></div>
     </div>
   </div></div>
 </Base>
@@ -144,6 +147,9 @@ const services = [
   @media (max-width: 40rem) { .cards, .flds, .opts { grid-template-columns: minmax(0,1fr); } dl :global(div) { grid-template-columns: auto minmax(0,1fr) auto; } dl :global(dt) { grid-column: 2; } dl :global(dd) { grid-column: 2; } dl :global(dd:last-child) { grid-column: 3; grid-row: 1 / span 2; } dl :global(.tile) { grid-row: 1 / span 2; } .acts .btn { min-width: 0; } .acts [type=submit] { flex: 1; } }
   /* Every word of a label, choice or button starts with a capital, by request. Full sentences and typed answers are left alone. */
   h2, .pitch strong, label, legend, .cnt, .nm, .acts .btn { text-transform: capitalize; } .pitch h2 { text-transform: none; } .chk, input, select { text-transform: none; }
+  /* Sits in the empty room beside the form, just over its edge, and only where there is room for it. */
+  .agents { display: none; } @media (min-width: 104rem) and (min-height: 44rem) { .agents { position: absolute; z-index: 2; top: 50%; left: calc(100% - 2.6rem); display: grid; justify-items: center; width: min(16.5rem, calc((100vw - 76rem) / 2 + 1.4rem)); padding: 1.15rem 1rem 1rem; translate: 0 -54%; border: 1px solid rgb(255 255 255 / .9); border-radius: 22px; background: rgb(255 255 255 / .82); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgb(120 90 220 / .12), 0 28px 54px -30px rgb(60 20 150 / .6); text-align: center; } }
+  .agents h3 { margin: .35rem 0 .7rem; font: 760 1.125rem/1.22 var(--display); text-wrap: balance; } .agents ul { display: grid; width: 100%; margin: 0; padding: 0; list-style: none; } .agents li { display: grid; justify-items: center; gap: .1rem; margin: 0; padding: .5rem 0; border-top: 1px solid rgb(120 90 220 / .16); } .agents li b { font: 720 .9688rem/1.2 var(--display); } .agents .bots { display: flex; } .agents .bots :global(svg + svg) { margin-left: -.2rem; } .agents .n { color: var(--ink-2); font-size: .9063rem; font-weight: 620; line-height: 1.25; }
   /* The colored panel ends where the form ends, so neither side has empty room under it. */
   @media (min-width: 75rem) { .pitch { grid-template-rows: auto auto minmax(0,1fr); padding: 1.75rem 1.6rem 1.25rem; gap: .5rem; } .pitch ul { display: grid; align-content: space-evenly; margin-top: .6rem; } .pitch li { padding: .55rem 0; font-size: .9375rem; line-height: 1.32; } .pitch strong { font-size: 1.0313rem; } .box aside { padding-block: 1.5rem 1.1rem; } .box .card { padding-block: 1.6rem 1.75rem; } h2 + .flds { margin-top: 1.2rem; } .acts { margin-top: 1.2rem; } .en { padding-block: 1.25rem; } .fi { min-height: 3.1rem; } .fi input, .fi select { min-height: 2.9rem; } .flds { gap: .95rem 1rem; } .acts .btn { min-height: 3.2rem; } }
 </style>
