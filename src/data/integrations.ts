@@ -1,11 +1,26 @@
-export const integrations = [
-  { name: 'Credit monitoring', does: 'Import three-bureau reports with the client’s permission.', needs: 'Provider approval and data agreement', side: 'credit' },
-  { name: 'Print and mail', does: 'Send approved letters and receive tracking updates.', needs: 'Mail partner', side: 'credit' },
-  { name: 'Funding providers', does: 'Send complete files and receive status or offers.', needs: 'Agreement with each provider', side: 'funding' },
-  { name: 'Email', does: 'Send and receive through Gmail or Microsoft Outlook.', needs: 'Google and Microsoft app review', side: 'shared' },
-  { name: 'Text messaging and calling', does: 'Two-way texts, call history and consent records.', needs: 'Telephony provider and sender registration', side: 'shared' },
-  { name: 'Payments', does: 'Card and ACH payments under your billing rules.', needs: 'Payment processor that accepts your industry', side: 'shared' },
-  { name: 'Accounting', does: 'Pass invoices, payments and commissions to your books.', needs: 'Accounting platform approval', side: 'shared' },
-  { name: 'Calendars', does: 'Book consultations and send reminders.', needs: 'Google and Microsoft app review', side: 'shared' },
-  { name: 'API and webhooks', does: 'Connect your own systems and automation tools.', needs: 'Our own development', side: 'shared' },
-] as const;
+import type { TileColor, TileName } from '~/components/Tile.astro';
+/**
+ * Everything on the Integrations page. `direct` is what the CRM connects to by itself today (Agent Connections, and Website Chat).
+ * `apps` connect through Zapier or Make. Move an app to `direct` only once the CRM really has its own connection.
+ * `logo` is a file in public/logos. Without one, the name's first letters show in `color`.
+ */
+export type App = { name: string; logo?: string; color?: string; mark?: string };
+export const direct: (App & { does: string })[] = [
+  { name: 'Zapier', logo: 'zapier', does: 'Thousands of apps, one connection' },
+  { name: 'GoHighLevel', mark: 'HL', color: '#1f6fd6', does: 'Contacts, notes, tasks and opportunities' },
+  { name: 'HubSpot', logo: 'hubspot', does: 'Contacts, notes and deals' },
+  { name: 'Slack', logo: 'slack', does: 'Messages to your team’s channel' },
+  { name: 'Monday', logo: 'monday', does: 'Boards, items and updates' },
+  { name: 'Make', logo: 'make', does: 'Start any scenario you build' },
+  { name: 'Tidio', mark: 'Ti', color: '#0566ff', does: 'Website chats become leads' },
+];
+export type Group = { id: string; name: string; icon: TileName; color: TileColor; apps: App[] };
+export const groups: Group[] = [
+  { id: 'phone', name: 'Calls & Texting', icon: 'chat', color: 'blue', apps: [{ name: 'Twilio', logo: 'twilio' }, { name: 'RingCentral', mark: 'RC', color: '#0a5eb8' }, { name: 'CallRail', mark: 'CR', color: '#0b6fb5' }, { name: 'WhatsApp', logo: 'whatsapp' }, { name: 'Telegram', logo: 'telegram' }, { name: 'Zoom', logo: 'zoom' }, { name: 'Microsoft Teams', logo: 'teams' }] },
+  { id: 'email', name: 'Email & Marketing', icon: 'mail', color: 'pink', apps: [{ name: 'Gmail', logo: 'gmail' }, { name: 'Outlook', logo: 'outlook' }, { name: 'Mailchimp', logo: 'mailchimp' }, { name: 'ActiveCampaign', logo: 'activecampaign' }, { name: 'SendGrid', logo: 'sendgrid' }, { name: 'Brevo', logo: 'brevo' }, { name: 'Klaviyo', mark: 'K', color: '#232426' }, { name: 'Constant Contact', mark: 'CC', color: '#0a4fc0' }] },
+  { id: 'leads', name: 'Leads & Social', icon: 'trend', color: 'orange', apps: [{ name: 'Facebook Lead Ads', logo: 'facebook' }, { name: 'Instagram', logo: 'instagram' }, { name: 'LinkedIn', logo: 'linkedin' }, { name: 'TikTok', logo: 'tiktok' }, { name: 'Google Ads', logo: 'google-ads' }, { name: 'Typeform', logo: 'typeform' }, { name: 'Jotform', mark: 'J', color: '#d9480f' }] },
+  { id: 'crm', name: 'CRM & Support', icon: 'client', color: 'purple', apps: [{ name: 'Salesforce', logo: 'salesforce' }, { name: 'Pipedrive', logo: 'pipedrive' }, { name: 'Zoho CRM', logo: 'zoho' }, { name: 'Keap', mark: 'K', color: '#1f7a34' }, { name: 'Intercom', logo: 'intercom' }, { name: 'Zendesk', logo: 'zendesk' }] },
+  { id: 'files', name: 'Calendar & Files', icon: 'report', color: 'teal', apps: [{ name: 'Google Calendar', logo: 'google-calendar' }, { name: 'Calendly', logo: 'calendly' }, { name: 'Google Drive', logo: 'google-drive' }, { name: 'Google Sheets', logo: 'google-sheets' }, { name: 'Dropbox', logo: 'dropbox' }, { name: 'OneDrive', logo: 'onedrive' }, { name: 'DocuSign', logo: 'docusign' }, { name: 'PandaDoc', mark: 'PD', color: '#248567' }] },
+  { id: 'work', name: 'Books & Projects', icon: 'chart', color: 'green', apps: [{ name: 'QuickBooks', logo: 'quickbooks' }, { name: 'Xero', logo: 'xero' }, { name: 'FreshBooks', mark: 'FB', color: '#0668c7' }, { name: 'Airtable', logo: 'airtable' }, { name: 'Notion', logo: 'notion' }, { name: 'Asana', logo: 'asana' }, { name: 'Trello', logo: 'trello' }, { name: 'ClickUp', logo: 'clickup' }] },
+  { id: 'web', name: 'Websites', icon: 'portal', color: 'gold', apps: [{ name: 'WordPress', logo: 'wordpress' }, { name: 'Shopify', logo: 'shopify' }, { name: 'Webflow', logo: 'webflow' }, { name: 'Squarespace', logo: 'squarespace' }] },
+];

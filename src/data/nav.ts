@@ -12,6 +12,7 @@ export const tabs: Tab[] = [
     { label: 'Business Funding', href: '/business-funding-crm/', icon: 'dollar', color: 'pink' },
   ] },
   { label: 'AI Agents', href: '/ai/' },
+  { label: 'Integrations', href: '/integrations/' },
   { label: 'Pricing', href: '/pricing/' },
   { label: "FAQ's", href: '/faqs/' },
 ];
