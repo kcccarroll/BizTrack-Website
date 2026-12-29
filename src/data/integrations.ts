@@ -2,17 +2,17 @@ import type { TileColor, TileName } from '~/components/Tile.astro';
 /**
  * Everything on the Integrations page. `direct` is what the CRM connects to by itself today (Agent Connections, and Website Chat).
  * `apps` connect through Zapier or Make. Move an app to `direct` only once the CRM really has its own connection.
- * `logo` is a file in public/logos. Without one, the name's first letters show in `color`.
+ * `logo` is a file in public/logos (.svg unless it says otherwise). Without one, the name's first letters show in `color`.
  */
 export type App = { name: string; logo?: string; color?: string; mark?: string };
 export const direct: (App & { does: string })[] = [
   { name: 'Zapier', logo: 'zapier', does: 'Thousands of apps, one connection' },
-  { name: 'GoHighLevel', mark: 'HL', color: '#1f6fd6', does: 'Contacts, notes, tasks and opportunities' },
+  { name: 'GoHighLevel', logo: 'gohighlevel.png', does: 'Contacts, notes, tasks and opportunities' },
   { name: 'HubSpot', logo: 'hubspot', does: 'Contacts, notes and deals' },
   { name: 'Slack', logo: 'slack', does: 'Messages to your team’s channel' },
   { name: 'Monday', logo: 'monday', does: 'Boards, items and updates' },
   { name: 'Make', logo: 'make', does: 'Start any scenario you build' },
-  { name: 'Tidio', mark: 'Ti', color: '#0566ff', does: 'Website chats become leads' },
+  { name: 'Tidio', logo: 'tidio.png', does: 'Website chats become leads' },
 ];
 export type Group = { id: string; name: string; icon: TileName; color: TileColor; apps: App[] };
 export const groups: Group[] = [
