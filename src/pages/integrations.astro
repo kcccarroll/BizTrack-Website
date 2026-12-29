@@ -6,7 +6,7 @@ import Tile from '~/components/Tile.astro';
 import { direct, groups, type App } from '~/data/integrations';
 import { u } from '~/config/site';
 const float = ['slack', 'twilio', 'gmail', 'quickbooks', 'zapier', 'google-calendar', 'hubspot', 'salesforce'];
-const Logo = (a: App) => (a.logo ? { src: u(`/logos/${a.logo}.svg`) } : null);
+const Logo = (a: App) => (a.logo ? { src: u(`/logos/${a.logo.includes(".") ? a.logo : `${a.logo}.svg`}`) } : null);
 ---
 <Base title="Integrations" description="BizTrack connects to Zapier, GoHighLevel, HubSpot, Slack, Monday, Make and Tidio, and through Zapier to Twilio, QuickBooks, Google, Microsoft and thousands more." crumbs={[{ label: 'Integrations', href: '/integrations/' }]} footer={false}>
   <section class="top"><div class="sky" aria-hidden="true"></div>
