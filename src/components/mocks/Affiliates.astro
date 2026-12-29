@@ -1,9 +1,9 @@
 ---
 const rows = [['Okafor Tax & Books', 24, 11, 'Flat per enrollment', '$550'], ['Rosa Marín Realty', 15, 6, 'Flat per enrollment', '$300'], ['Pinecrest Insurance', 9, 5, 'Funding only, %', '$1,120'], ['J. Tolliver', 4, 1, 'Paused in this state', 'Held']] as const;
 ---
-<div class="top"><span class="t">Referral partners</span><span class="fx"><span class="mbtn xn">Payout report</span><span class="mbtn on">Invite partner</span></span></div>
+<div class="top"><span class="t">Affiliates</span><span class="fx"><span class="mbtn xn">Payout report</span><span class="mbtn on">Invite affiliate</span></span></div>
 <div class="rows" style="--c:minmax(0,1.4fr) 3.5rem 4rem minmax(0,1.2fr) 4rem;--cn:minmax(0,1.4fr) 4rem 4rem">
-  <div class="h"><span>Partner</span><span class="x r">Leads</span><span class="r">Clients</span><span class="x">Commission rule</span><span class="r">Owed</span></div>
+  <div class="h"><span>Affiliate</span><span class="x r">Leads</span><span class="r">Clients</span><span class="x">Commission rule</span><span class="r">Owed</span></div>
   {rows.map(([n, l, c, r, o]) => <div><b>{n}</b><span class="x r">{l}</span><span class="r">{c}</span><span class="x dim">{r}</span><b class="r">{o}</b></div>)}
 </div>
-<div class="pad fx" style="border-top:1px solid var(--line);flex-wrap:wrap"><span class="dim">Partner link</span><span class="tag">yourcompany.com/r/okafor</span></div>
+<div class="pad fx" style="border-top:1px solid var(--line);flex-wrap:wrap"><span class="dim">Affiliate link</span><span class="tag">yourcompany.com/r/okafor</span></div>

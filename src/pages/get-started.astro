@@ -24,7 +24,7 @@ const choices: Record<'stage' | 'teamSize' | 'clients', Choice[]> = {
   teamSize: [['Just me', 'client', 'blue'], ['2 to 5', 'team', 'teal'], ['6 to 20', 'team', 'purple'], ['21 to 100', 'deal', 'orange'], ['More than 100', 'bank', 'pink']],
   clients: [['None yet', 'seed', 'green'], ['1 to 50', 'client', 'blue'], ['51 to 200', 'chart', 'purple'], ['201 to 1,000', 'trend', 'orange'], ['More than 1,000', 'fast', 'pink']],
 };
-const needs: Choice[] = [['Moving my clients over', 'send', 'blue'], ['Setting up my branding', 'brand', 'pink'], ['Client portal', 'portal', 'green'], ['Texting and email', 'chat', 'gold'], ['Referral partners', 'affiliate', 'purple'], ['Training my team', 'team', 'teal']];
+const needs: Choice[] = [['Moving my clients over', 'send', 'blue'], ['Setting up my branding', 'brand', 'pink'], ['Client portal', 'portal', 'green'], ['Texting and email', 'chat', 'gold'], ['Affiliates', 'affiliate', 'purple'], ['Training my team', 'team', 'teal']];
 const planIcon: Record<string, [TileName, TileColor]> = { base: ['seed', 'green'], scale: ['trend', 'blue'], pro: ['rocket', 'purple'], 'white-label': ['brand', 'pink'] };
 const services = [
   ['credit-repair', 'Credit Repair', 'report', 'blue', ['Reports and disputes', 'Letters and mailing', 'Client portal']],

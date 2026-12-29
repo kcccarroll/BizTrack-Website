@@ -18,7 +18,7 @@ Lead dashboard | See who is new, who is waiting and who went quiet. | Sort by sc
 Lead scoring | Put the most promising calls at the top, with the reasons shown. | Rules you set; Separate scores per service; Reasons in plain words; Triggers for follow-up
 Automatic assignment | New leads find an owner without a meeting. | By service or location; By language; By workload; Backup when someone is away
 Booking links | Let people choose a time from your website or an email. | Your colors; Link or website embed; Reminders; One link per team member
-Source tracking | Know which ads, partners and pages bring clients. | Partner links; Campaign tags; Conversion by source; Cost notes
+Source tracking | Know which ads, affiliates and pages bring clients. | Affiliate links; Campaign tags; Conversion by source; Cost notes
 One-step conversion | Turn a lead into a client without typing it again. | One service or both; History carried over; Onboarding starts; Duplicate check`),
   area('clients', 'Clients', '/features/client-management/', 'file', 'One screen for everything you know about a client.', `
 Client file | Contact details, services, documents and messages in one place. | People and businesses; Both services; Open tasks; Full timeline
@@ -65,7 +65,7 @@ Provider database | Keep criteria, contacts and guidelines in one place. | Progr
 Program matching | Compare a file with each provider’s written criteria. | What fits; What is missing; Broker decides; Not an approval
 Multiple submissions | Send one deal to several providers without losing track. | Separate status each; Questions kept apart; Declines with reasons; Resubmit
 Offer comparison | Put different offers in the same terms. | Payment and term; Guarantees and expiry; Share with the client; Record the choice
-Commissions | Know what is due, to whom and when. | Splits; Partner share; Paid or pending; Statements
+Commissions | Know what is due, to whom and when. | Splits; Affiliate share; Paid or pending; Statements
 Renewals | Go back to funded clients at the right moment. | Date or milestone; Task for the owner; Earlier documents ready; Renewal pipeline`),
   area('messages', 'Messages', '/features/communications-center/', 'inbox', 'Every channel in one conversation.', `
 Shared inbox | The whole team sees the same conversation. | Assign a thread; Internal comments; Unanswered filter; Both services
@@ -81,10 +81,10 @@ Agreements and signing | Get paperwork signed from a phone. | Draw or type; Copy
 Billing page | Clients can see and pay what they owe. | Invoices; Update a card; Receipts; Failed payment notice
 Learning library | Answer common questions with your own content. | Articles and video; By service; Sent by workflow; You choose what shows
 Mobile apps | Branded apps are planned as a later step. | Push alerts; Camera uploads; Your logo; Subject to app store approval`),
-  area('affiliates', 'Affiliates', '/features/affiliate-management/', 'affiliates', 'Partners who always know where they stand.', `
+  area('affiliates', 'Affiliates', '/features/affiliate-management/', 'affiliates', 'Affiliates who always know where they stand.', `
 Partner portal | Partners check referral status themselves. | Your branding; Limited view; Payout history; Messages
-Tracking links | Credit the right partner every time. | Link per partner; Web form per partner; Manual entry; Source kept on the client
-Commission rules | Pay each partner the way you agreed. | Flat or percentage; By service; By location; Pause a rule
+Tracking links | Credit the right affiliate every time. | Link per affiliate; Web form per affiliate; Manual entry; Source kept on the client
+Commission rules | Pay each affiliate the way you agreed. | Flat or percentage; By service; By location; Pause a rule
 Payout reports | Close the month without a spreadsheet. | Owed and paid; Approval step; Export; Partner statements`),
   area('billing', 'Billing', '/features/billing-and-payments/', 'billing', 'Charges that follow the work.', `
 Invoices | One-off or scheduled, with your branding. | Recurring; Set start and end; Pay in the portal; Receipts
@@ -119,7 +119,7 @@ Agreement templates | Keep one approved version for the whole team. | Auto-fille
 Online notarization | Planned through a partner, for documents that need it. | Video session; ID check; Finished copy saved; Started from the client file`),
   area('brand', 'White label', '/features/white-label/', 'portals', 'Your name on everything a client sees.', `
 Your logo and colors | Set them once and they apply everywhere. | Portals; Emails; Forms; Documents
-Your web address | Clients sign in at your domain. | Portal; Partner portal; Forms; Secure connection
+Your web address | Clients sign in at your domain. | Portal; Affiliate portal; Forms; Secure connection
 Branded emails | Messages that look like they came from you. | Templates; Your sender name; Signatures; Preview first
 Branded documents | Letters, reports and agreements that match. | Letterhead; Footer details; By location; Saved as PDF`),
   area('team', 'Team and security', '/features/security/', 'team', 'The right access for each person, on the record.', `

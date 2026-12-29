@@ -36,7 +36,7 @@ export const serviceFaqs: Record<'credit' | 'funding', QA[]> = {
     { q: 'What types of funding can I manage?', a: 'Lines of credit, term loans, SBA loans, equipment financing, invoice financing, revenue based financing, commercial real estate and more.' },
     { q: 'Can I compare lender offers?', a: 'Yes. Record each offer on the deal and see them side by side before your client decides. The CRM also keeps your lenders and their rules in one place.' },
     { q: 'How do clients send their documents?', a: 'You send a private link that lists what you need. They upload from a phone or computer, and you accept each file or ask for a better copy.' },
-    { q: 'Can I track what I owe referral partners?', a: 'Yes. Set how each partner is paid, and the CRM works out their commission. Partners have their own login to see the people they referred and what they earned.' },
+    { q: 'Can I track what I owe my affiliates?', a: 'Yes. Set how each affiliate is paid, and the CRM works out their commission. Affiliates have their own login to see the people they referred and what they earned.' },
   ],
 };
 
