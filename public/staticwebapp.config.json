@@ -5,6 +5,20 @@
       "route": "/login",
       "redirect": "https://app.biztrack.com/login",
       "statusCode": 302
+    },
+    {
+      "route": "/support-chat",
+      "headers": {
+        "X-Frame-Options": "",
+        "Content-Security-Policy": "frame-ancestors https://portal.biztrack.com https://app.biztrack.com"
+      }
+    },
+    {
+      "route": "/support-chat/*",
+      "headers": {
+        "X-Frame-Options": "",
+        "Content-Security-Policy": "frame-ancestors https://portal.biztrack.com https://app.biztrack.com"
+      }
     }
   ],
   "responseOverrides": {

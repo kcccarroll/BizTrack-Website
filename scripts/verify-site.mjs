@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 const root = new URL('../dist/', import.meta.url).pathname;
 const base = (process.env.BASE_PATH || '/').replace(/\/$/, '');
-const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html'));
+const files = readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('support-chat')) /* Shown only inside the CRM, never on its own. */;
 const html = new Map(files.map((f) => [f, readFileSync(join(root, f), 'utf8')]));
 const problems = [];
 const titles = new Map(), descs = new Map();
