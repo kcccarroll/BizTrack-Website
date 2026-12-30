@@ -1,0 +1,23 @@
+---
+/** The live chat, on a page of its own. The CRM shows it in a small window, so the chat's code never runs on a page that holds client details. */
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><title>Live Chat | BizTrack</title>
+<style>html, body { height: 100%; margin: 0; background: #fff; font: 600 1rem/1.5 system-ui, sans-serif; color: #17152b; } main { display: grid; place-content: center; justify-items: center; gap: .6rem; height: 100%; padding: 1.5rem; box-sizing: border-box; text-align: center; } p { margin: 0; } small { color: #55576f; font-weight: 400; } a { color: #4b1fc0; }</style></head>
+<body><main><p id="say" role="status">Opening Live Chat</p><small id="more"></small></main>
+<script is:inline>
+(function () {
+  var homes = ['https://portal.biztrack.com', 'https://app.biztrack.com', 'http://localhost:3092'], home = null, api = null, asked = false;
+  function tell(what) { if (home) window.parent.postMessage({ biztrackChat: what }, home); }
+  function ready() { api = window.tidioChatApi; document.getElementById('say').textContent = ''; document.getElementById('more').textContent = ''; api.on('close', function () { tell('close'); }); api.on('messageFromOperator', function () { tell('reply'); }); api.open(); }
+  function load() { if (asked) return; asked = true; document.addEventListener('tidioChat-ready', ready); var c = document.createElement('script'); c.src = 'https://code.tidio.co/buafe4c2ogz6vtxogrkwmd0seddlriqx.js'; c.async = true; c.onerror = sorry; document.body.appendChild(c); setTimeout(function () { if (!api) sorry(); }, 15000); }
+  function sorry() { if (api) return; document.getElementById('say').textContent = 'The Chat Could Not Open'; document.getElementById('more').innerHTML = 'Turn off any ad blocker and try again, or call <a href="tel:+18006749027">(800) 674-9027</a>.'; }
+  // Only the CRM may say who is chatting, and only a name, an email and a company are taken. It has to come first, so one person keeps one conversation.
+  window.addEventListener('message', function (e) {
+    if (homes.indexOf(e.origin) < 0 || e.source !== window.parent || !e.data) return; var d = e.data, s = function (v) { return typeof v === 'string' ? v.slice(0, 120) : ''; };
+    if (d.biztrackChat === 'open' && api) api.open(); if (d.biztrackChat !== 'hello' || asked) return; home = e.origin;
+    document.tidioIdentify = { distinct_id: s(d.id), email: s(d.email), name: s(d.name) + (s(d.company) ? ' (' + s(d.company) + ')' : '') }; load();
+  });
+  if (window.parent === window) load(); else setTimeout(load, 6000);
+})();
+</script></body></html>
