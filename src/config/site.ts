@@ -7,7 +7,7 @@ export const site = {
   legalName: 'BizTrack',
   tagline: 'Two industries. One powerful platform.',
   /** The line in the logo picture, also used in page titles. */
-  logoLine: 'A New Era of CRM Superintelligence',
+  logoLine: 'CRM Platform For Financial Services',
   description:
     'One CRM for credit repair companies and business funding brokers. Manage clients, disputes, applications, deals and communication from a single client record.',
 
