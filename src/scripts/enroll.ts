@@ -157,7 +157,7 @@ export function initEnroll(root: HTMLElement) {
       if (!res.ok) throw new Error(String(res.status));
       // With payments on, the next page is the last step in the CRM: a card and a password. The account opens the moment it is finished.
       const { pay } = (await res.json().catch(() => ({}))) as { pay?: string };
-      if (pay?.startsWith('https://app.biztrack.com/join/')) { say('Opening the last step…'); try { sessionStorage.removeItem(KEY); } catch { /* fine */ } location.href = pay; return; }
+      if (pay && /^https:\/\/(app|portal)\.biztrack\.com\/join\//.test(pay)) { say('Opening the last step…'); try { sessionStorage.removeItem(KEY); } catch { /* fine */ } location.href = pay; return; }
       root.dataset.finished = '';
       const done = form.querySelector<HTMLElement>('[data-done]')!;
       done.querySelector('[data-name]')!.textContent = `, ${val('firstName')}`;
